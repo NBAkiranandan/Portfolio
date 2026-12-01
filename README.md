@@ -1,176 +1,123 @@
-# NBAkiranandan Portfolio
+# 🌐 Akira — Portfolio
 
-A modern, responsive portfolio website built with Next.js 14, TypeScript, and Tailwind CSS. Features dark/light mode, blog with MDX support, project showcase, and contact form.
+A modern, responsive developer portfolio built with Next.js, TypeScript, and Tailwind CSS, showcasing my projects, technical skills, experience, and journey as a developer.
 
-## 🚀 Tech Stack
+<p align="center">
+  <a href="YOUR_DEPLOYED_URL">
+    <img src="https://img.shields.io/badge/View%20Portfolio-Live-00C896?style=for-the-badge" alt="Live Portfolio" />
+  </a>
+</p>
 
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **Blog**: Gray-matter + Remark (Markdown/MDX)
-- **Deployment**: Vercel (recommended)
+---
 
 ## ✨ Features
 
-- 🌓 Dark/Light mode with system preference detection
-- 📱 Fully responsive design
-- 🎨 Modern UI with smooth animations
-- 📝 Blog with Markdown/MDX support
-- 🖼️ Project showcase with tech stacks
-- 📊 Skills visualization with progress bars
-- 📧 Contact form (ready for Formspree/EmailJS)
-- ♿ Accessible (ARIA labels, semantic HTML)
-- 🔍 SEO optimized (meta tags, sitemap, robots.txt)
-- 📄 Resume download support
-- 📱 PWA ready (manifest.json)
+- Responsive design across desktop, tablet, and mobile.
+- Dark and light theme with system preference detection.
+- Modern UI with smooth animations and transitions.
+- Dedicated project showcase.
+- Blog with Markdown support.
+- Skills and technology showcase.
+- Contact section.
+- Resume download.
+- SEO-friendly metadata.
+- Accessibility-conscious design.
+- PWA-ready structure.
 
-## 📦 Getting Started
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Next.js | Frontend framework |
+| TypeScript | Type safety |
+| Tailwind CSS | Styling |
+| Lucide React | Icons |
+| Markdown / MDX | Blog content |
+| Vercel | Deployment |
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 
-- Node.js 18.17 or later
-- npm, yarn, or pnpm
+- Node.js 18.17+
+- npm
 
-### Installation
+### Clone the Repository
 
 ```bash
-# Clone the repository
 git clone https://github.com/NBAkiranandan/portfolio.git
 cd portfolio
+```
 
-# Install dependencies
+### Install Dependencies
+
+```bash
 npm install
+```
 
-# Start development server
+### Start Development Server
+
+```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open [http://localhost:3000](http://localhost:3000) to view the website.
 
-### Build for Production
+### Production Build
 
 ```bash
-# Build the application
 npm run build
-
-# Preview production build locally
-npm run start
 ```
 
-## 📁 Project Structure
+---
 
-```
+## 📂 Project Structure
+
+```text
 portfolio/
-├── public/                 # Static assets
-│   ├── manifest.json      # PWA manifest
-│   ├── robots.txt         # SEO robots
-│   └── resume.pdf         # Your resume (replace this)
+├── public/
+│   ├── manifest.json
+│   ├── robots.txt
+│   └── resume.pdf
 ├── src/
-│   ├── app/               # Next.js App Router pages
-│   │   ├── blog/          # Blog pages
-│   │   │   ├── [slug]/    # Individual blog post
-│   │   │   └── page.tsx   # Blog listing
-│   │   ├── globals.css    # Global styles
-│   │   ├── layout.tsx     # Root layout
-│   │   ├── page.tsx       # Home page
-│   │   └── sitemap.ts     # Auto-generated sitemap
-│   ├── components/        # React components
-│   │   ├── header.tsx     # Navigation header
-│   │   ├── hero.tsx       # Hero section
-│   │   ├── about.tsx      # About section
-│   │   ├── skills.tsx     # Skills section
-│   │   ├── projects.tsx   # Projects showcase
-│   │   ├── blog.tsx       # Blog preview
-│   │   ├── contact.tsx    # Contact form
-│   │   ├── footer.tsx     # Footer
-│   │   └── providers.tsx  # Context providers
-│   └── lib/               # Utility functions
-│       └── blog.ts        # Blog data fetching
+│   ├── app/
+│   ├── components/
+│   └── lib/
 ├── content/
-│   └── blog/              # Markdown blog posts
+│   └── blog/
 ├── package.json
-├── tsconfig.json
-├── next.config.js
-├── tailwind.config.ts
-└── postcss.config.js
+└── README.md
 ```
-
-## ✍️ Adding Blog Posts
-
-Create `.md` or `.mdx` files in `content/blog/`:
-
-```markdown
----
-title: 'Your Post Title'
-date: '2024-12-01'
-excerpt: 'A brief description for previews and SEO'
-tags: ['Tag1', 'Tag2', 'Tag3']
-readTime: '5 min read'
-coverImage: '/path/to/image.png'  # optional
----
-
-Your content here with **Markdown** support.
-```
-
-## 🎨 Customization
-
-### Colors
-
-Edit `tailwind.config.ts` to customize the color palette:
-
-```typescript
-theme: {
-  extend: {
-    colors: {
-      primary: {
-        // Your custom primary colors
-      },
-    },
-  },
-}
-```
-
-### Content
-
-Update the following components with your information:
-- `src/components/hero.tsx` - Hero section content
-- `src/components/about.tsx` - About me details
-- `src/components/skills.tsx` - Skills and proficiency levels
-- `src/components/projects.tsx` - Project showcase
-- `src/components/contact.tsx` - Contact information
-
-### Resume
-
-Replace `public/resume.pdf` with your actual resume PDF.
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-
-1. Push your code to GitHub
-2. Import the repository in [Vercel](https://vercel.com)
-3. Vercel will auto-detect Next.js settings
-4. Add environment variables if needed
-5. Deploy!
-
-### Other Platforms
-
-The project is configured for static export (`output: 'export'` in `next.config.js`), so it can be deployed to:
-- Netlify
-- GitHub Pages
-- Cloudflare Pages
-- Firebase Hosting
-- Any static hosting service
-
-## 📄 License
-
-MIT License - feel free to use this as a template for your own portfolio!
-
-## 🤝 Contributing
-
-Feel free to fork this project and customize it for your own use. If you find bugs or have suggestions, please open an issue.
 
 ---
 
-Built with ❤️ by [NBAkiranandan](https://github.com/NBAkiranandan)
+## 📌 Featured Projects
+
+- **DevPilot** — AI-powered GitHub repository analysis platform.
+- **Outcome Based Curriculum Planning & Mapping Portal** — A web platform supporting curriculum planning and mapping workflows.
+- **Sentiment Analysis using Ensemble Learning** — Machine learning-based sentiment classification.
+- **NLP Text Summarisation** — Text summarization using NLP techniques.
+
+---
+
+## 🌍 Deployment
+
+This portfolio is deployed using Vercel.
+
+Every push to the connected GitHub repository can trigger an automatic deployment.
+
+---
+
+## 📬 Connect
+
+- GitHub: [NBAkiranandan](https://github.com/NBAkiranandan)
+
+---
+
+<p align="center">
+  Designed and developed by Akira.
+</p>
