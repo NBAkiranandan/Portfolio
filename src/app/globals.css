@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 150 14% 3%;
+    --foreground: 140 14% 95%;
+    --card: 150 15% 6%;
+    --card-foreground: 140 14% 95%;
+    --primary: 160 84% 39%;
+    --primary-foreground: 150 20% 4%;
+    --secondary: 150 12% 10%;
+    --secondary-foreground: 140 12% 88%;
+    --muted: 150 10% 11%;
+    --muted-foreground: 150 7% 58%;
+    --accent: 160 45% 12%;
+    --accent-foreground: 156 72% 67%;
+    --border: 150 10% 14%;
+    --input: 150 10% 16%;
+    --ring: 160 84% 39%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #060807;
+    color: #f2f5f3;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: rgba(16, 185, 129, 0.28);
+    color: #ecfdf5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Subtle architectural grid background */
+.bg-tech-grid {
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.bg-dot-matrix {
+  background-size: 24px 24px;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+}
+
+/* Editorial typography for Markdown blog articles */
+.prose-editorial {
+  color: #cbd5d0;
+  line-height: 1.8;
+  font-size: 1.0625rem;
+}
+
+.prose-editorial h1,
+.prose-editorial h2,
+.prose-editorial h3 {
+  font-family: var(--font-space-grotesk), system-ui, sans-serif;
+  color: #f2f5f3;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.prose-editorial h1 {
+  font-size: 2rem;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  display: none;
+}
+
+.prose-editorial h2 {
+  font-size: 1.5rem;
+  margin-top: 2.5rem;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.prose-editorial h3 {
+  font-size: 1.1875rem;
+  margin-top: 1.75rem;
+  margin-bottom: 0.625rem;
+  color: #34d399;
+}
+
+.prose-editorial p {
+  margin-bottom: 1.25rem;
+}
+
+.prose-editorial ul,
+.prose-editorial ol {
+  margin-bottom: 1.25rem;
+  padding-left: 1.5rem;
+}
+
+.prose-editorial ul {
+  list-style-type: disc;
+}
+
+.prose-editorial ol {
+  list-style-type: decimal;
+}
+
+.prose-editorial li {
+  margin-bottom: 0.5rem;
+}
+
+.prose-editorial li strong {
+  color: #f2f5f3;
+  font-weight: 600;
+}
+
+.prose-editorial code {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 0.875em;
+  background: rgba(16, 185, 129, 0.1);
+  color: #6ee7b7;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.prose-editorial pre {
+  background: #0b0f0d;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0.625rem;
+  padding: 1.25rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.prose-editorial pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: #d1dbd6;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.prose-editorial a {
+  color: #34d399;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.prose-editorial blockquote {
+  border-left: 2px solid #10b981;
+  padding-left: 1rem;
+  color: #9ca6a1;
+  font-style: italic;
+  margin: 1.5rem 0;
+}

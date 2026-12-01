@@ -1,0 +1,12 @@
+# Robots.txt for NBAkiranandan Portfolio
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://portfolio.nbakiranandan.dev/sitemap.xml
+
+# Disallow private/admin areas (if any)
+Disallow: /api/
+Disallow: /_next/
+Disallow: /*.json$
+Disallow: /*.xml$
