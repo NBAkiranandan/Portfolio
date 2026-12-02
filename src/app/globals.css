@@ -169,3 +169,15 @@
   font-style: italic;
   margin: 1.5rem 0;
 }
+
+
+.resume-pdf-page canvas {
+  display: block !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resume-loading-pulse,
+  .resume-loading-pulse * {
+    animation: none !important;
+  }
+}

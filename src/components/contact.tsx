@@ -70,7 +70,7 @@ export function Contact() {
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          index="06"
+          index="07"
           label="Contact"
           title="Let's build something together."
           description="Open to Software Engineer / SDE internships, full-time roles, and full-stack collaborations. Reach out by phone, email, or LinkedIn."

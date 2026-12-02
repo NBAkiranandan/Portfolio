@@ -14,6 +14,7 @@ const navItems = [
   { id: 'skills', href: '#skills', label: 'Skills' },
   { id: 'projects', href: '#projects', label: 'Projects' },
   { id: 'education', href: '#education', label: 'Education' },
+  { id: 'resume', href: '#resume', label: 'Resume' },
   { id: 'blog', href: '#blog', label: 'Writing' },
   { id: 'contact', href: '#contact', label: 'Contact' },
 ]
@@ -121,7 +122,7 @@ export function Header() {
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center gap-1 rounded-full border border-white/[0.07] bg-[#0b0f0d]/80 px-1.5 py-1 backdrop-blur-sm">
+          <div className="hidden lg:flex items-center gap-1 rounded-full border border-white/[0.07] bg-[#0b0f0d]/80 px-1.5 py-1 backdrop-blur-sm">
             {navItems.map((item) => {
               const isActive = activeSection === item.id
               const linkHref = isHome ? item.href : `/${item.href}`
@@ -149,7 +150,7 @@ export function Header() {
             })}
           </div>
 
-          <div className="hidden md:flex items-center gap-2">
+          <div className="hidden lg:flex items-center gap-2">
             <a
               href={siteConfig.github}
               target="_blank"
@@ -181,7 +182,7 @@ export function Header() {
           <button
             type="button"
             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-            className="md:hidden inline-flex items-center justify-center p-2 rounded-md border border-white/[0.08] bg-[#0b0f0d] text-[#cbd5d0] hover:text-[#f2f5f3] hover:border-emerald-500/35 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+            className="lg:hidden inline-flex items-center justify-center p-2 rounded-md border border-white/[0.08] bg-[#0b0f0d] text-[#cbd5d0] hover:text-[#f2f5f3] hover:border-emerald-500/35 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
             aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-navigation"
@@ -198,7 +199,7 @@ export function Header() {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-              className="md:hidden overflow-hidden border-t border-white/[0.08]"
+              className="lg:hidden overflow-hidden border-t border-white/[0.08]"
             >
               <div className="py-4 space-y-1">
                 {navItems.map((item) => {

@@ -16,7 +16,7 @@ export async function Blog() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
           <div className="[&>div]:mb-0">
             <SectionHeader
-              index="05"
+              index="06"
               label="Technical Writing"
               title="Notes, Guides & Engineering Logs"
               description="Documenting full-stack architecture patterns, Data Structures & Algorithms study paths, and software engineering notes."
