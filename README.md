@@ -3,7 +3,7 @@
 A modern, responsive developer portfolio built with **Next.js, TypeScript, and Tailwind CSS**, showcasing my projects, technical skills, achievements, and journey as a software developer.
 
 <p align="center">
-  <a href="https://portfolio-eight-woad-rk3z79how8.vercel.app/">
+  <a href="https://akiranandan-portfolio.vercel.app/">
     <img src="https://img.shields.io/badge/🚀_View_Live_Portfolio-00C896?style=for-the-badge" alt="Live Portfolio" />
   </a>
   <a href="https://github.com/NBAkiranandan">
@@ -208,7 +208,7 @@ Every push to the connected `main` branch automatically triggers a new deploymen
   <a href="https://github.com/NBAkiranandan">
     <img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
   </a>
-  <a href="https://portfolio-eight-woad-rk3z79how8.vercel.app/">
+  <a href="https://akiranandan-portfolio.vercel.app/">
     <img src="https://img.shields.io/badge/Portfolio-00C896?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" />
   </a>
 </p>
