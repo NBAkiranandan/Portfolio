@@ -13,7 +13,7 @@ const navItems = [
   { id: 'about', href: '#about', label: 'About' },
   { id: 'skills', href: '#skills', label: 'Skills' },
   { id: 'projects', href: '#projects', label: 'Projects' },
-  { id: 'education', href: '#education', label: 'Education' },
+  { id: 'education', href: '#education', label: 'Experience' },
   { id: 'resume', href: '#resume', label: 'Resume' },
   { id: 'blog', href: '#blog', label: 'Writing' },
   { id: 'contact', href: '#contact', label: 'Contact' },
@@ -118,7 +118,7 @@ export function Header() {
               NBA
             </span>
             <span className="hidden sm:inline-block font-mono text-xs tracking-wide text-[#9ca6a1] group-hover:text-[#f2f5f3] transition-colors">
-              akiranandan<span className="text-emerald-400">.dev</span>
+              akiranandan<span className="text-emerald-400">.cv</span>
             </span>
           </Link>
 

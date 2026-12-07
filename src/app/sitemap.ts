@@ -1,8 +1,9 @@
 import { MetadataRoute } from 'next'
 import { getAllPostSlugs } from '@/lib/blog'
+import { siteConfig } from '@/data/portfolio'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://portfolio.nbakiranandan.dev'
+  const baseUrl = siteConfig.siteUrl
   const blogSlugs = getAllPostSlugs()
 
   const staticRoutes = [

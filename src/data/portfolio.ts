@@ -37,8 +37,20 @@ export interface EngineeringPillar {
 export interface EducationItem {
   institution: string
   degree: string
+  period?: string
   scoreLabel: string
   scoreValue: string
+  highlights: string[]
+}
+
+export interface ExperienceItem {
+  role: string
+  organization: string
+  type: string
+  period: string
+  projectTitle: string
+  github: string
+  live: string
   highlights: string[]
 }
 
@@ -46,7 +58,7 @@ export const siteConfig = {
   name: 'NB Akiranandan',
   handle: 'NBAkiranandan',
   initials: 'NBA',
-  role: 'Software Engineer · MERN Stack Developer',
+  role: 'Software Engineer · Full-Stack & AI Systems',
   location: 'Kurnool, Andhra Pradesh, India',
   phone: '+91 8143588196',
   phoneHref: 'tel:+918143588196',
@@ -56,63 +68,64 @@ export const siteConfig = {
   githubRepos: 'https://github.com/NBAkiranandan?tab=repositories',
   linkedin: 'https://linkedin.com/in/nb-akiranandan',
   linkedinHandle: 'nb-akiranandan',
-  siteUrl: 'https://portfolio.nbakiranandan.dev',
+  domain: 'akiranandan.cv',
+  siteUrl: 'https://akiranandan.cv',
   availability: [
-    'Seeking Software Engineer / SDE internships or full-time roles',
-    'MERN Stack & full-stack web application development',
-    'REST APIs, JWT authentication & database schema design',
-    'Data Structures & Algorithms (C++ / Java) & Agile SDLC',
+    'Seeking Software Engineering and SDE internship opportunities',
+    'Full-stack web apps with React, Next.js, Node.js, and Spring Boot',
+    'REST API development with PostgreSQL and MongoDB',
+    'AI-powered systems with RAG and Agentic AI workflows',
   ],
 }
 
 export const heroRoles = [
-  'MERN Stack Developer',
-  'Computer Science Engineering Student',
-  'Full-Stack & REST API Engineer',
-  'DSA & Core CS Practitioner (C++ / Java)',
+  'Full-Stack & Java Backend Developer',
+  'Computer Science Student (Expected 2028)',
+  'Next.js, Spring Boot & MERN Engineer',
+  'RAG & Agentic AI Builder',
 ]
 
 export const engineeringPillars: EngineeringPillar[] = [
   {
     index: '01',
-    title: 'Full-Stack MERN Engineering',
-    subtitle: 'MongoDB · Express.js · React.js · Node.js',
+    title: 'Full-Stack & MERN Engineering',
+    subtitle: 'Next.js · React.js · Node.js · Express.js',
     description:
-      'Designing and building role-based web applications end-to-end—from MongoDB/Mongoose schemas and JWT-authenticated REST APIs to responsive TypeScript interfaces.',
-    tags: ['React.js', 'TypeScript', 'Node.js', 'MongoDB'],
+      'Leading and building role-based web applications end-to-end—combining TypeScript, React, Next.js, and Tailwind CSS with Express REST APIs, JWT authentication, and MongoDB.',
+    tags: ['React.js', 'Next.js', 'TypeScript', 'MERN Stack'],
   },
   {
     index: '02',
-    title: 'Backend & Enterprise Foundations',
-    subtitle: 'Spring Boot · .NET · Hibernate · SQL',
+    title: 'Java Backend & Databases',
+    subtitle: 'Java · Spring Boot · PostgreSQL · MongoDB',
     description:
-      'Working across backend ecosystems including Node.js/Express, Java (Spring, Spring Boot, Hibernate, JPA, JDBC, Maven), and .NET with relational and document databases.',
-    tags: ['Spring Boot', 'REST APIs', 'SQL & Mongoose', 'JWT Auth'],
+      'Designing structured backend services and REST APIs using Java, Spring Boot, PostgreSQL, and MongoDB/Mongoose with clean schema design and data seeding.',
+    tags: ['Java', 'Spring Boot', 'PostgreSQL', 'SQL & MongoDB'],
   },
   {
     index: '03',
-    title: 'Core CS & Problem Solving',
-    subtitle: 'DSA · OOP · DBMS · OS · Networks',
+    title: 'AI & Intelligent Systems',
+    subtitle: 'RAG · Agentic AI · Codebase Indexing',
     description:
-      'Building strong foundations in Data Structures and Algorithms using C++ and Java alongside Object-Oriented Programming, DBMS, Operating Systems, and Computer Networks.',
-    tags: ['C++ & Java', 'DSA', 'OOP & DBMS', 'Agile SDLC'],
+      'Exploring Retrieval-Augmented Generation (RAG) and Agentic AI to index source repositories, retrieve relevant context, and generate code-aware developer responses.',
+    tags: ['RAG', 'Agentic AI', 'AI Integration'],
   },
   {
     index: '04',
-    title: 'Engineering Workflows',
-    subtitle: 'Git · GitHub · Postman · Linux',
+    title: 'Core CS & Engineering Tooling',
+    subtitle: 'DSA · OOP · DBMS · OS · Networks',
     description:
-      'Practicing clean version control with Git/GitHub, API validation with Postman, and Linux-based development workflows across Agile software lifecycles.',
-    tags: ['Git & GitHub', 'Postman', 'VS Code', 'Linux'],
+      'Strong grounding in Object-Oriented Programming, Data Structures & Algorithms, DBMS, Operating Systems, and Computer Networks with Git, GitHub, and Postman.',
+    tags: ['DSA & OOP', 'DBMS & OS', 'Git & GitHub', 'Postman'],
   },
 ]
 
 export const profileMetadata = [
-  { label: 'Education', value: 'B.Tech in CSE · Aditya University (8.46 CGPA)' },
-  { label: 'Target Role', value: 'Software Engineer / SDE (Intern & Full-Time)' },
-  { label: 'Primary Stack', value: 'MERN (React, TypeScript, Node, Express, MongoDB)' },
-  { label: 'Backend & Java', value: 'Spring, Spring Boot, Hibernate, JPA, JDBC, .NET' },
-  { label: 'Core Languages', value: 'C, C++, Java, C#, Python, JS, TypeScript' },
+  { label: 'Education', value: 'B.Tech CSE · Aditya University (2028) · 8.46 CGPA' },
+  { label: 'Internship', value: 'Software Development Intern · Aditya University' },
+  { label: 'Backend Stack', value: 'Java, Spring Boot, Node.js, Express.js, REST APIs' },
+  { label: 'Frontend Stack', value: 'React.js, Next.js, TypeScript, Tailwind CSS' },
+  { label: 'AI & Data', value: 'RAG, Agentic AI, PostgreSQL, MongoDB, SQL' },
   { label: 'Location', value: 'Kurnool, Andhra Pradesh, India' },
 ]
 
@@ -120,89 +133,90 @@ export const skillCategories: SkillCategory[] = [
   {
     id: 'languages',
     title: 'Languages',
-    subtitle: 'Core programming languages for systems, DSA, backend, and web',
+    subtitle: 'Core programming languages for backend services, DSA, and web apps',
     skills: [
-      { name: 'C', context: 'Procedural & memory fundamentals' },
+      { name: 'Java', context: 'Spring Boot backends, Swing & OOP' },
       { name: 'C++', context: 'Data Structures & Algorithms' },
-      { name: 'Java', context: 'OOP, DSA & backend services' },
-      { name: 'C#', context: '.NET application development' },
-      { name: 'Python', context: 'Scripting & problem solving' },
+      { name: 'Python', context: 'Scripting & AI workflows' },
       { name: 'JavaScript', context: 'Full-stack web development' },
-      { name: 'TypeScript', context: 'Type-safe frontend & backend' },
+      { name: 'TypeScript', context: 'Type-safe frontend & APIs' },
     ],
   },
   {
     id: 'frontend',
     title: 'Frontend',
-    subtitle: 'Component-driven interfaces, state management, and responsive UI',
+    subtitle: 'Modern React and Next.js interfaces with responsive utility styling',
     skills: [
       { name: 'React.js', context: 'Component architecture & hooks' },
-      { name: 'Angular', context: 'Structured SPA framework' },
-      { name: 'HTML5', context: 'Semantic web markup' },
-      { name: 'CSS3', context: 'Responsive layouts & styling' },
-      { name: 'Tailwind CSS', context: 'Utility-first UI systems' },
-      { name: 'Zustand', context: 'Lightweight client state' },
+      { name: 'Next.js', context: 'Full-stack React framework' },
+      { name: 'HTML', context: 'Semantic document structure' },
+      { name: 'CSS', context: 'Responsive layout & styling' },
+      { name: 'Tailwind CSS', context: 'Design systems & UI polish' },
     ],
   },
   {
     id: 'backend',
     title: 'Backend',
-    subtitle: 'Server runtimes, frameworks, REST APIs, and access control',
+    subtitle: 'Production Java and JavaScript server frameworks and API design',
     skills: [
+      { name: 'Spring Boot', context: 'Java REST services & architecture' },
       { name: 'Node.js', context: 'JavaScript server runtime' },
-      { name: 'Express.js', context: 'REST API routing & middleware' },
-      { name: 'Spring', context: 'Java enterprise framework' },
-      { name: 'Spring Boot', context: 'Production Java microservices' },
-      { name: '.NET', context: 'C# backend platform' },
-      { name: 'REST APIs', context: 'Resource & endpoint architecture' },
-      { name: 'JWT Authentication', context: 'Role-based access control' },
+      { name: 'Express.js', context: 'REST routing, middleware & JWT auth' },
+      { name: 'REST APIs', context: 'Structured endpoints & contracts' },
     ],
   },
   {
-    id: 'java-backend',
-    title: 'Java Backend',
-    subtitle: 'JVM persistence, ORM mapping, database connectivity, and builds',
+    id: 'ai',
+    title: 'AI & Intelligent Systems',
+    subtitle: 'Context-aware retrieval pipelines and intelligent developer tooling',
     skills: [
-      { name: 'Hibernate', context: 'Object-relational mapping' },
-      { name: 'JPA', context: 'Java Persistence API' },
-      { name: 'JDBC', context: 'Direct SQL database connectivity' },
-      { name: 'Maven', context: 'Build & dependency management' },
+      { name: 'Retrieval-Augmented Generation (RAG)', context: 'Context indexing & code-aware retrieval' },
+      { name: 'Agentic AI', context: 'Autonomous multi-step analysis workflows' },
+      { name: 'AI Integration', context: 'Embedding intelligence into full-stack apps' },
     ],
   },
   {
     id: 'databases',
     title: 'Databases',
-    subtitle: 'Relational and document data modeling, schemas, and queries',
+    subtitle: 'Relational and document persistence, schema modeling, and queries',
     skills: [
-      { name: 'MongoDB', context: 'NoSQL document database' },
-      { name: 'SQL', context: 'Relational queries & schema design' },
-      { name: 'Mongoose', context: 'MongoDB ODM, schemas & seeding' },
+      { name: 'PostgreSQL', context: 'Relational modeling & structured queries' },
+      { name: 'MongoDB', context: 'NoSQL schemas, Mongoose & seeding' },
+      { name: 'SQL', context: 'Relational database operations & JDBC' },
     ],
   },
   {
-    id: 'core-cs',
-    title: 'Core CS Concepts',
-    subtitle: 'Computer science fundamentals and software engineering lifecycle',
-    skills: [
-      { name: 'Data Structures & Algorithms', context: 'Problem solving in C++ & Java' },
-      { name: 'OOP', context: 'Modular object-oriented design' },
-      { name: 'DBMS', context: 'Relational modeling & normalization' },
-      { name: 'Operating Systems', context: 'Processes, memory & concurrency' },
-      { name: 'Computer Networks', context: 'Protocols & network architecture' },
-      { name: 'SDLC', context: 'End-to-end software lifecycle' },
-      { name: 'Agile Methodology', context: 'Iterative collaborative delivery' },
-    ],
-  },
-  {
-    id: 'tools',
-    title: 'Tools & Platforms',
-    subtitle: 'Version control, API verification, editors, and OS workflows',
+    id: 'tools-cs',
+    title: 'Tools & Core CS',
+    subtitle: 'Computer science fundamentals and everyday engineering tooling',
     skills: [
       { name: 'Git', context: 'Distributed version control' },
-      { name: 'GitHub', context: 'Source hosting & collaboration' },
-      { name: 'Postman', context: 'REST API testing & inspection' },
-      { name: 'VS Code', context: 'Primary development environment' },
-      { name: 'Linux', context: 'CLI & development workflows' },
+      { name: 'GitHub', context: 'Repository hosting & collaboration' },
+      { name: 'Postman', context: 'REST API inspection & testing' },
+      { name: 'OOP', context: 'Encapsulation, inheritance & modularity' },
+      { name: 'DSA', context: 'Algorithmic problem solving' },
+      { name: 'DBMS', context: 'Database design & transactions' },
+      { name: 'Operating Systems', context: 'Processes, memory & scheduling' },
+      { name: 'Computer Networks', context: 'Protocols & web communication' },
+    ],
+  },
+]
+
+export const experienceItems: ExperienceItem[] = [
+  {
+    role: 'Software Development Intern',
+    organization: 'Aditya University',
+    type: 'In-house Internship',
+    period: 'May 2026 – June 2026',
+    projectTitle: 'Outcome-Based Curriculum Planning and Mapping Portal (OBCPMP)',
+    github: 'https://github.com/NBAkiranandan/OutcomeBasedCurriculumPlanningandMappingPortal',
+    live: 'https://curriculumportal.adityauniversity.in/',
+    highlights: [
+      'Led development of a role-based full-stack MERN application supporting Admin, HOD, Course Coordinator, and Faculty workflows.',
+      'Developed REST APIs and JWT-based authentication for secure, role-specific access control.',
+      'Implemented curriculum management, syllabus versioning, and CO-PO (Course Outcome–Program Outcome) mapping modules.',
+      'Designed MongoDB schemas using Mongoose; implemented CRUD operations, data seeding scripts, and semester-wise dynamic rendering.',
+      'Built responsive frontend components using React.js, TypeScript, Zustand, and Tailwind CSS.',
     ],
   },
 ]
@@ -211,45 +225,48 @@ export const projects: ProjectItem[] = [
   {
     id: 'devpilot',
     index: '01',
-    title: 'DevPilot',
-    category: 'Currently Building',
+    title: 'DevPilot – AI-Powered GitHub Repository Analysis Platform',
+    category: 'In Progress · Full-Stack & AI',
     status: 'active',
-    tagline: 'Active software engineering project currently in development',
+    tagline:
+      'AI-powered platform indexing GitHub source code with RAG and Agentic AI to help developers understand unfamiliar codebases',
     problem:
-      'Currently designing and building DevPilot as my active engineering focus—iterating on architecture, core workflows, and developer experience.',
+      'Onboarding onto unfamiliar GitHub repositories takes significant time when developers have to manually trace cross-file dependencies, entry points, and domain logic.',
     solution:
-      'In active development. Repository and live deployment details will be linked here once the initial release milestone is ready.',
+      'Building a full-stack platform with a Next.js/React frontend, Java Spring Boot backend, and PostgreSQL database—implementing Retrieval-Augmented Generation (RAG) to index source code and retrieve repository context while exploring Agentic AI workflows for intelligent repository analysis.',
     longDescription:
-      'DevPilot is an active project I am currently working on. I am focusing on building a clean, modular architecture and dependable engineering foundation before publishing the release.',
-    tech: ['TypeScript', 'React.js', 'Node.js', 'In Development'],
+      'DevPilot is an AI-powered GitHub repository analysis platform currently in active development. It indexes GitHub source code and uses Retrieval-Augmented Generation (RAG) alongside Agentic AI exploration to retrieve relevant repository context and generate code-aware responses on top of a Next.js/React frontend, Java Spring Boot backend, and PostgreSQL database.',
+    tech: ['Next.js', 'React', 'Java', 'Spring Boot', 'PostgreSQL', 'RAG', 'Agentic AI'],
     features: [
-      'Currently under active design and implementation',
-      'Built with clean modular engineering practices',
-      'Release & source repository updates forthcoming',
+      'Indexes GitHub source code to help developers understand unfamiliar codebases',
+      'Retrieval-Augmented Generation (RAG) pipeline for relevant repository context',
+      'Code-aware AI responses grounded in indexed repository files',
+      'Exploring Agentic AI capabilities for intelligent repository analysis',
+      'Full-stack architecture with Next.js/React, Java Spring Boot, and PostgreSQL',
     ],
     architectureNotes: [
-      'Active development milestone in progress',
-      'Architecture details will be published on release',
+      'Next.js & React frontend communicating with Java Spring Boot REST APIs',
+      'PostgreSQL persistence paired with RAG context retrieval & Agentic AI flows',
     ],
-    github: null,
+    github: 'https://github.com/NBAkiranandan',
     live: null,
     featured: false,
   },
   {
     id: 'outcome-based-curriculum-portal',
     index: '02',
-    title: 'Outcome-Based Curriculum Planning & Mapping Portal',
-    category: 'Deployed · MERN Stack',
+    title: 'Outcome-Based Curriculum Planning & Mapping Portal (OBCPMP)',
+    category: 'Live Production · In-house Internship',
     status: 'deployed',
     featured: true,
     tagline:
-      'Role-based institutional curriculum, syllabus versioning, and CO–PO mapping platform live at Aditya University',
+      'Role-based full-stack MERN platform powering curriculum management, syllabus versioning, and CO–PO mapping at Aditya University',
     problem:
-      'Academic institutions managing Outcome-Based Education (OBE) need structured coordination across Admins, HODs, Course Coordinators, and Faculty to version syllabi and map Course Outcomes to Program Outcomes accurately across semesters.',
+      'Academic departments managing Outcome-Based Education (OBE) require coordinated workflows across Admins, HODs, Course Coordinators, and Faculty to version syllabi and map Course Outcomes to Program Outcomes across semesters.',
     solution:
-      'Built and deployed a role-based full-stack MERN application supporting Admin, HOD, Course Coordinator, and Faculty workflows—featuring JWT-protected REST APIs, syllabus versioning, CO–PO mapping modules, Mongoose schema modeling with data seeding, and semester-wise dynamic rendering in React, TypeScript, Zustand, and Tailwind CSS.',
+      'Led development of a role-based MERN application featuring JWT-authenticated REST APIs, curriculum management, syllabus versioning, CO–PO mapping modules, Mongoose schemas with CRUD and data seeding scripts, and semester-wise dynamic rendering with React.js, TypeScript, Zustand, and Tailwind CSS.',
     longDescription:
-      'A production-deployed full-stack MERN platform powering Outcome-Based Education (OBE) workflows at Aditya University. Supports four distinct academic roles (Admin, HOD, Course Coordinator, and Faculty) with JWT-based access control, structured curriculum management, syllabus versioning, CO–PO (Course Outcome–Program Outcome) mapping, Mongoose-backed CRUD and data seeding, and semester-wise dynamic UI rendering.',
+      'Developed during my Software Development Internship at Aditya University (May 2026 – June 2026) and deployed live at curriculumportal.adityauniversity.in. Supports Admin, HOD, Course Coordinator, and Faculty workflows with JWT-based role-specific access control, syllabus versioning, CO-PO mapping modules, Mongoose data modeling & seeding scripts, and responsive Zustand + Tailwind CSS views.',
     tech: [
       'React.js',
       'TypeScript',
@@ -263,16 +280,15 @@ export const projects: ProjectItem[] = [
     ],
     features: [
       'Role-based workflows for Admin, HOD, Course Coordinator, and Faculty',
-      'REST APIs with JWT-based authentication and role-specific access control',
-      'Curriculum management & syllabus versioning modules',
-      'CO–PO (Course Outcome–Program Outcome) mapping workflows',
-      'MongoDB schemas with Mongoose, data seeding & CRUD operations',
+      'REST APIs and JWT-based authentication for secure access control',
+      'Curriculum management, syllabus versioning, and CO–PO mapping modules',
+      'MongoDB schemas with Mongoose, CRUD operations & data seeding scripts',
       'Semester-wise dynamic rendering with React.js, TypeScript, Zustand & Tailwind CSS',
     ],
     architectureNotes: [
-      'Live deployment hosted at curriculumportal.adityauniversity.in',
-      '4-tier academic RBAC enforced across Express REST endpoints via JWT',
-      'Zustand state stores synchronized with semester-wise dynamic views',
+      'Deployed live at curriculumportal.adityauniversity.in',
+      '4-role academic RBAC enforced across Express REST APIs via JWT',
+      'Built during In-house Software Development Internship (May – June 2026)',
     ],
     github: 'https://github.com/NBAkiranandan/OutcomeBasedCurriculumPlanningandMappingPortal',
     live: 'https://curriculumportal.adityauniversity.in/',
@@ -280,27 +296,29 @@ export const projects: ProjectItem[] = [
   {
     id: 'avvj-cart',
     index: '03',
-    title: 'AVVJ Cart — Online Shopping Cart',
-    category: 'Java · Swing · SQL',
+    title: 'AVVJ Cart – Shopping Cart Application',
+    category: 'Java · Swing · JDBC · SQL',
     status: 'completed',
     featured: false,
-    tagline: 'Object-oriented Java Swing desktop shopping cart & order management system',
+    tagline:
+      'Java Swing desktop shopping application with JDBC/SQL persistence, cart operations, and modular OOP architecture',
     problem:
-      'Desktop retail and order workflows require reliable product browsing, stateful cart management, and persistent order recording backed by relational storage.',
+      'Desktop commerce workflows require an intuitive graphical interface for product browsing, shopping cart management, and reliable relational persistence for customer selections and orders.',
     solution:
-      'Developed a Java Swing desktop application backed by a SQL database via JDBC connectivity, implementing product browsing, cart operations, and persistent order storage with a modular Object-Oriented architecture.',
+      'Developed a Java Swing desktop application integrated with a relational SQL database via JDBC, applying Object-Oriented Programming principles—encapsulation, inheritance, and modular class design—to support product browsing, cart management, and order processing workflows.',
     longDescription:
-      'A Java Swing desktop application for shopping cart and order management backed by a relational SQL database. Uses JDBC connectivity for product browsing, cart state management, and persistent order storage, structured around Object-Oriented Programming principles for maintainability.',
-    tech: ['Java', 'Swing', 'SQL', 'JDBC', 'OOP'],
+      'A Java-based desktop shopping application built with Java Swing and backed by a relational SQL database through JDBC. Implements product management, interactive shopping cart operations, and order processing workflows structured around OOP principles including encapsulation, inheritance, and modular class design.',
+    tech: ['Java', 'Java Swing', 'JDBC', 'SQL', 'OOP'],
     features: [
-      'Interactive Java Swing desktop interface for product browsing',
-      'Shopping cart item & quantity management',
-      'Persistent order storage backed by SQL via JDBC connectivity',
-      'Modular Object-Oriented architecture for clean separation of concerns',
+      'Interactive Java Swing GUI for browsing products and managing cart contents',
+      'Product management, item selection, and shopping cart operations',
+      'Relational SQL database integration via JDBC',
+      'OOP architecture using encapsulation, inheritance, and modular class design',
+      'Order processing workflows for customer selections and transactions',
     ],
     architectureNotes: [
-      'JDBC persistence layer connecting Java Swing UI to relational SQL tables',
-      'OOP encapsulation across product, cart, and order domain classes',
+      'JDBC database connectivity layer backed by relational SQL tables',
+      'Modular OOP class hierarchy separating UI, cart state, and order workflows',
     ],
     github: 'https://github.com/NBAkiranandan/AVVJ_CART',
     live: null,
@@ -311,11 +329,12 @@ export const educationItems: EducationItem[] = [
   {
     institution: 'Aditya University',
     degree: 'B.Tech in Computer Science Engineering',
+    period: 'Expected 2028',
     scoreLabel: 'CGPA',
     scoreValue: '8.46',
     highlights: [
-      'Focused on Data Structures & Algorithms, OOP, DBMS, Operating Systems, and Computer Networks',
-      'Built & deployed the Outcome-Based Curriculum Planning and Mapping Portal for university workflows',
+      'Coursework & focus across DSA, OOP, DBMS, Operating Systems, and Computer Networks',
+      'Completed in-house Software Development Internship building and deploying OBCPMP',
     ],
   },
   {
@@ -327,12 +346,6 @@ export const educationItems: EducationItem[] = [
       'Strong analytical foundation in mathematics and quantitative problem solving',
     ],
   },
-]
-
-export const achievements = [
-  'Maintained a CGPA of 8.46 in Computer Science Engineering at Aditya University.',
-  'Built strong proficiency in Data Structures & Algorithms through consistent problem solving in C++ and Java.',
-  'Designed, built, and maintained end-to-end MERN stack applications from MongoDB schema design to React UI.',
 ]
 
 export const certifications = [

@@ -2,15 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import {
-  Code2,
-  Globe,
-  Server,
-  Coffee,
-  Database,
-  Cpu,
-  Wrench,
-} from 'lucide-react'
+import { Code2, Globe, Server, Sparkles, Database, Cpu } from 'lucide-react'
 import { skillCategories } from '@/data/portfolio'
 import { SectionHeader, Reveal, EASE_OUT_EXPO } from './motion'
 
@@ -18,20 +10,18 @@ const categoryIcons: Record<string, React.ComponentType<{ className?: string }>>
   languages: Code2,
   frontend: Globe,
   backend: Server,
-  'java-backend': Coffee,
+  ai: Sparkles,
   databases: Database,
-  'core-cs': Cpu,
-  tools: Wrench,
+  'tools-cs': Cpu,
 }
 
 const shortLabels: Record<string, string> = {
   languages: 'Languages',
   frontend: 'Frontend',
   backend: 'Backend',
-  'java-backend': 'Java Backend',
+  ai: 'AI & RAG',
   databases: 'Databases',
-  'core-cs': 'Core CS',
-  tools: 'Tools',
+  'tools-cs': 'Tools & CS',
 }
 
 export function Skills() {
@@ -54,8 +44,8 @@ export function Skills() {
             <SectionHeader
               index="02"
               label="Technical Skills"
-              title="Languages, Frameworks & Core CS"
-              description="Technologies and computer science foundations spanning full-stack MERN engineering, Java/Spring & .NET backends, relational/NoSQL databases, and Agile tooling."
+              title="Languages, Frameworks, AI & Databases"
+              description="Technologies and computer science fundamentals across Next.js/React, Java Spring Boot, Node.js, RAG & Agentic AI, PostgreSQL, and MongoDB."
               id="skills-heading"
             />
           </div>

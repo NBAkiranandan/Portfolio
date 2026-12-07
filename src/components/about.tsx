@@ -18,32 +18,32 @@ export function About() {
             <SectionHeader
               index="01"
               label="About & Mindset"
-              title="Engineering full-stack systems from core CS fundamentals."
+              title="Full-stack systems, Java backends, and AI-powered tooling."
               id="about-heading"
             />
 
             <Reveal delay={0.08} className="space-y-4 text-[#9ca6a1] text-[15.5px] leading-[1.75]">
               <p>
                 I am a Computer Science Engineering student at{' '}
-                <span className="text-[#f2f5f3] font-medium">Aditya University</span> (8.46 CGPA)
-                and a MERN stack developer focused on designing role-based, production-ready web
-                applications.
+                <span className="text-[#f2f5f3] font-medium">Aditya University</span> (Expected
+                2028, CGPA 8.46) with hands-on experience in full-stack development, Java backend
+                engineering, and AI-powered application development.
               </p>
               <p>
-                From building and deploying the{' '}
+                During my in-house Software Development Internship at Aditya University, I led
+                development of the{' '}
                 <span className="text-[#f2f5f3] font-medium">
-                  Outcome-Based Curriculum Planning and Mapping Portal
-                </span>{' '}
-                for university academic workflows to developing{' '}
-                <span className="text-[#f2f5f3] font-medium">AVVJ Cart</span> in Java Swing and
-                SQL, I enjoy owning the full engineering path—from database schemas and REST APIs
-                to responsive user interfaces.
+                  Outcome-Based Curriculum Planning and Mapping Portal (OBCPMP)
+                </span>
+                —building JWT-secured REST APIs, Mongoose schemas, and role-based React/TypeScript
+                interfaces for institutional workflows.
               </p>
               <p>
-                Grounded in Data Structures &amp; Algorithms (C++ and Java), OOP, DBMS, Operating
-                Systems, and Agile SDLC workflows, I am currently building{' '}
-                <span className="text-[#f2f5f3] font-medium">DevPilot</span> and seeking Software
-                Engineer / SDE internship or full-time opportunities at product-based companies.
+                I am currently building{' '}
+                <span className="text-[#f2f5f3] font-medium">DevPilot</span> with Next.js, Java
+                Spring Boot, and PostgreSQL—exploring Retrieval-Augmented Generation (RAG) and
+                Agentic AI for repository analysis—while seeking Software Engineering and SDE
+                internship opportunities.
               </p>
             </Reveal>
 

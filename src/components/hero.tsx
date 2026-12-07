@@ -65,7 +65,7 @@ export function Hero() {
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400" />
               </span>
               <span className="font-mono text-[11px] sm:text-xs tracking-wide text-emerald-300">
-                Seeking SWE / SDE Intern &amp; Full-Time Roles · {siteConfig.location}
+                Seeking Software Engineering &amp; SDE Internships · {siteConfig.location}
               </span>
             </motion.div>
 
@@ -76,7 +76,7 @@ export function Hero() {
               className="space-y-4"
             >
               <p className="font-mono text-xs uppercase tracking-[0.22em] text-[#8b9590]">
-                00 // Software Engineering · MERN Stack &amp; Core CS
+                00 // Full-Stack · Java Backend · RAG &amp; Agentic AI
               </p>
 
               <h1
@@ -111,9 +111,8 @@ export function Hero() {
               transition={{ duration: 0.55, delay: 0.16, ease: EASE_OUT_EXPO }}
               className="max-w-xl text-base sm:text-[1.0625rem] text-[#9ca6a1] leading-[1.7]"
             >
-              MERN Stack Developer and Computer Science Engineering student building role-based,
-              full-stack web applications with React.js, TypeScript, Node.js, Express.js, and
-              MongoDB—backed by strong foundations in OOP, DBMS, and DSA in C++ and Java.
+              Computer Science Engineering student building full-stack web apps, Java Spring Boot
+              APIs, and AI-powered systems with PostgreSQL, MongoDB, RAG, and Agentic AI.
             </motion.p>
 
             <motion.div
@@ -135,14 +134,14 @@ export function Hero() {
               </Link>
 
               <Link
-                href="#contact"
+                href="#resume"
                 onClick={(e) => {
                   e.preventDefault()
-                  scrollToSection('#contact')
+                  scrollToSection('#resume')
                 }}
                 className="inline-flex items-center gap-2 rounded-lg border border-white/[0.12] bg-[#0b0f0d] px-6 py-3 text-sm font-medium text-[#f2f5f3] hover:border-emerald-500/45 hover:bg-[#101613] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
               >
-                <span>Get In Touch</span>
+                <span>View Resume</span>
               </Link>
             </motion.div>
 

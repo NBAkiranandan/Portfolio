@@ -13,40 +13,41 @@ const tabs: { key: TabKey; filename: string; rawText: string }[] = [
     filename: 'developer.ts',
     rawText: `export const developer = {
   name: "NB Akiranandan",
-  degree: "B.Tech CSE · Aditya University (8.46 CGPA)",
+  education: "B.Tech CSE (Expected 2028) · 8.46 CGPA",
+  internship: "Software Development Intern @ Aditya University",
   location: "Kurnool, Andhra Pradesh, India",
   focus: [
-    "MERN Stack Web Applications",
-    "REST APIs & JWT Authentication",
-    "MongoDB / SQL Schema Design",
-    "DSA in C++ & Java · Agile SDLC",
+    "Full-Stack (Next.js, React, Node.js, MERN)",
+    "Java Backend (Spring Boot, REST APIs)",
+    "Databases (PostgreSQL, MongoDB, SQL)",
+    "AI Systems (RAG & Agentic AI)",
   ],
-  seeking: "Software Engineer / SDE (Intern & Full-Time)",
+  seeking: "Software Engineering & SDE Internships",
 }`,
   },
   {
     key: 'stack',
     filename: 'stack.json',
     rawText: `{
-  "languages": ["C", "C++", "Java", "C#", "Python", "JS", "TS"],
-  "frontend": ["React.js", "Angular", "HTML5", "CSS3", "Tailwind"],
-  "backend": ["Node.js", "Express.js", "Spring Boot", ".NET", "JWT"],
-  "data": ["MongoDB", "SQL", "Mongoose", "Hibernate", "JPA", "JDBC"]
+  "languages": ["Java", "C++", "Python", "JavaScript", "TypeScript"],
+  "frontend": ["React.js", "Next.js", "HTML", "CSS", "Tailwind CSS"],
+  "backend": ["Spring Boot", "Node.js", "Express.js", "REST APIs"],
+  "aiAndData": ["RAG", "Agentic AI", "PostgreSQL", "MongoDB", "SQL"]
 }`,
   },
   {
     key: 'focus',
     filename: 'current.sh',
     rawText: `$ whoami
-nb-akiranandan // mern developer & cse student
+nb-akiranandan // full-stack, java backend & ai developer
 
-$ ls ./projects
-[01] DevPilot                              (Currently Building)
-[02] Outcome-Based Curriculum Portal       (Deployed · Aditya Univ)
-[03] AVVJ Cart                             (Java · Swing · SQL/JDBC)
+$ ls ./builds
+[01] DevPilot   (Next.js + Spring Boot + PostgreSQL + RAG)
+[02] OBCPMP     (Deployed Live · curriculumportal.adityauniversity.in)
+[03] AVVJ Cart  (Java Swing + JDBC + SQL + OOP)
 
 $ status --ready
-> Open to SWE / SDE internships & full-time roles.`,
+> Seeking Software Engineering & SDE internship roles.`,
   },
 ]
 
@@ -149,7 +150,7 @@ export function HeroTerminal() {
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
             <span>workspace // ready</span>
           </span>
-          <span>UTF-8 · TypeScript</span>
+          <span>akiranandan.cv</span>
         </div>
       </div>
     </div>
@@ -180,7 +181,7 @@ function ProfileSnippet() {
       <Line num="03">
         {'  '}
         <span className="text-[#8b9590]">education:</span>{' '}
-        <span className="text-emerald-300">&quot;B.Tech CSE · 8.46 CGPA&quot;</span>,
+        <span className="text-emerald-300">&quot;B.Tech CSE (2028) · 8.46 CGPA&quot;</span>,
       </Line>
       <Line num="04">
         {'  '}
@@ -193,25 +194,25 @@ function ProfileSnippet() {
       </Line>
       <Line num="06">
         {'    '}
-        <span className="text-emerald-300">&quot;MERN Stack Web Systems&quot;</span>,
+        <span className="text-emerald-300">&quot;Full-Stack (Next.js, React, MERN)&quot;</span>,
       </Line>
       <Line num="07">
         {'    '}
-        <span className="text-emerald-300">&quot;REST APIs &amp; JWT Auth&quot;</span>,
+        <span className="text-emerald-300">&quot;Java Backend (Spring Boot, REST)&quot;</span>,
       </Line>
       <Line num="08">
         {'    '}
-        <span className="text-emerald-300">&quot;MongoDB / SQL Schema Design&quot;</span>,
+        <span className="text-emerald-300">&quot;PostgreSQL &amp; MongoDB Schemas&quot;</span>,
       </Line>
       <Line num="09">
         {'    '}
-        <span className="text-emerald-300">&quot;DSA in C++ &amp; Java&quot;</span>,
+        <span className="text-emerald-300">&quot;RAG &amp; Agentic AI Systems&quot;</span>,
       </Line>
       <Line num="10">{'  '}],</Line>
       <Line num="11">
         {'  '}
         <span className="text-[#8b9590]">seeking:</span>{' '}
-        <span className="text-emerald-300">&quot;SWE / SDE Intern &amp; Full-Time&quot;</span>
+        <span className="text-emerald-300">&quot;SWE &amp; SDE Internships&quot;</span>
       </Line>
       <Line num="12">{'}'}</Line>
     </div>
@@ -225,42 +226,41 @@ function StackSnippet() {
       <Line num="02">
         {'  '}
         <span className="text-[#8b9590]">&quot;languages&quot;</span>: [
-        <span className="text-emerald-300">&quot;C&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;C++&quot;</span>,{' '}
         <span className="text-emerald-300">&quot;Java&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;C#&quot;</span>,{' '}
+        <span className="text-emerald-300">&quot;C++&quot;</span>,{' '}
         <span className="text-emerald-300">&quot;Python&quot;</span>,{' '}
+        <span className="text-emerald-300">&quot;JS&quot;</span>,{' '}
         <span className="text-emerald-300">&quot;TS&quot;</span>],
       </Line>
       <Line num="03">
         {'  '}
         <span className="text-[#8b9590]">&quot;frontend&quot;</span>: [
         <span className="text-emerald-300">&quot;React.js&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;Angular&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;HTML5&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;CSS3&quot;</span>],
+        <span className="text-emerald-300">&quot;Next.js&quot;</span>,{' '}
+        <span className="text-emerald-300">&quot;Tailwind CSS&quot;</span>],
       </Line>
       <Line num="04">
         {'  '}
         <span className="text-[#8b9590]">&quot;backend&quot;</span>: [
+        <span className="text-emerald-300">&quot;Spring Boot&quot;</span>,{' '}
+        <span className="text-emerald-300">&quot;Node.js&quot;</span>,{' '}
+        <span className="text-emerald-300">&quot;Express.js&quot;</span>],
       </Line>
       <Line num="05">
-        {'    '}
-        <span className="text-emerald-300">&quot;Node.js&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;Express.js&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;Spring Boot&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;.NET&quot;</span>
-      </Line>
-      <Line num="06">{'  '}],</Line>
-      <Line num="07">
         {'  '}
-        <span className="text-[#8b9590]">&quot;data&quot;</span>: [
-        <span className="text-emerald-300">&quot;MongoDB&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;SQL&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;Mongoose&quot;</span>,{' '}
-        <span className="text-emerald-300">&quot;JPA/JDBC&quot;</span>]
+        <span className="text-[#8b9590]">&quot;ai&quot;</span>: [
+        <span className="text-emerald-300">&quot;RAG&quot;</span>,{' '}
+        <span className="text-emerald-300">&quot;Agentic AI&quot;</span>,{' '}
+        <span className="text-emerald-300">&quot;AI Integration&quot;</span>],
       </Line>
-      <Line num="08">{'}'}</Line>
+      <Line num="06">
+        {'  '}
+        <span className="text-[#8b9590]">&quot;databases&quot;</span>: [
+        <span className="text-emerald-300">&quot;PostgreSQL&quot;</span>,{' '}
+        <span className="text-emerald-300">&quot;MongoDB&quot;</span>,{' '}
+        <span className="text-emerald-300">&quot;SQL&quot;</span>]
+      </Line>
+      <Line num="07">{'}'}</Line>
     </div>
   )
 }
@@ -271,19 +271,19 @@ function FocusSnippet() {
       <div>
         <span className="text-emerald-400">$</span> whoami
       </div>
-      <div className="text-[#8b9590] pb-2">nb-akiranandan // mern developer &amp; cse student</div>
+      <div className="text-[#8b9590] pb-2">nb-akiranandan // full-stack, java &amp; ai developer</div>
       <div>
-        <span className="text-emerald-400">$</span> ls ./projects
+        <span className="text-emerald-400">$</span> ls ./builds
       </div>
-      <div className="text-emerald-300/90">[01] DevPilot (Currently Building)</div>
-      <div className="text-emerald-300/90">[02] Outcome-Based Curriculum Portal (Deployed)</div>
-      <div className="text-emerald-300/90 pb-2">[03] AVVJ Cart (Java · Swing · SQL/JDBC)</div>
+      <div className="text-emerald-300/90">[01] DevPilot (Next.js + Spring Boot + RAG)</div>
+      <div className="text-emerald-300/90">[02] OBCPMP (Live · curriculumportal.adityauniversity.in)</div>
+      <div className="text-emerald-300/90 pb-2">[03] AVVJ Cart (Java Swing + JDBC + SQL)</div>
       <div>
         <span className="text-emerald-400">$</span> status --ready
       </div>
       <div className="text-[#f2f5f3] flex items-center gap-1.5">
         <span className="text-emerald-400">&gt;</span>
-        <span>Open to SWE / SDE internships &amp; full-time roles.</span>
+        <span>Seeking SWE &amp; SDE internship opportunities.</span>
         <span className="inline-block w-1.5 h-3.5 bg-emerald-400 animate-pulse" />
       </div>
     </div>

@@ -2,20 +2,12 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
-import {
-  ChevronLeft,
-  ChevronRight,
-  Download,
-  FileText,
-  Maximize,
-  Minimize,
-  Minus,
-  Plus,
-  ScanLine,
-} from 'lucide-react'
+import { FileText } from 'lucide-react'
 import { useReducedMotion } from 'framer-motion'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
+import { ResumeActions } from './ResumeActions'
+import { ResumeToolbar } from './ResumeToolbar'
 
 pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs'
 
@@ -23,14 +15,18 @@ const PDF_URL = '/resume.pdf'
 const MIN_ZOOM = 0.6
 const MAX_ZOOM = 1.6
 
-const toolbarButtonClass =
-  'inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-white/[0.08] bg-[#101613] px-2.5 text-xs text-[#cbd5d0] transition duration-200 hover:scale-[1.03] hover:border-emerald-500/35 hover:bg-emerald-500/[0.08] hover:text-[#f2f5f3] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100'
-
 function LoadingDocument() {
   return (
-    <div className="grid min-h-[380px] place-items-center px-4 py-8" role="status" aria-label="Loading PDF pages">
+    <div
+      className="grid min-h-[380px] place-items-center px-4 py-8"
+      role="status"
+      aria-label="Loading PDF pages"
+    >
       <div className="resume-loading-pulse flex flex-col items-center gap-4 text-center">
-        <span className="h-10 w-10 rounded-full border-2 border-emerald-400/20 border-t-emerald-400 animate-spin" aria-hidden="true" />
+        <span
+          className="h-10 w-10 rounded-full border-2 border-emerald-400/20 border-t-emerald-400 animate-spin"
+          aria-hidden="true"
+        />
         <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#89948e]">
           Rendering your resume
         </span>
@@ -53,12 +49,12 @@ function UnavailableDocument() {
           The inline preview is unavailable
         </h3>
         <p className="mt-2 text-sm leading-relaxed text-[#9ca6a1]">
-          Open the original PDF to read the document in your browser.
+          Open or download the original PDF to read the document in your browser.
         </p>
         <a
           href={PDF_URL}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="mt-5 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/[0.08] px-4 text-sm font-medium text-emerald-200 transition hover:bg-emerald-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         >
           <FileText className="h-4 w-4" aria-hidden="true" />
@@ -81,8 +77,10 @@ export default function ResumeViewer() {
   const [fitToWidth, setFitToWidth] = useState(true)
   const [isLoading, setIsLoading] = useState(true)
   const [hasError, setHasError] = useState(false)
-  const [isFullscreen, setIsFullscreen] = useState(false)
-  const [fullscreenError, setFullscreenError] = useState(false)
+  const [isNativeFullscreen, setIsNativeFullscreen] = useState(false)
+  const [isOverlayFullscreen, setIsOverlayFullscreen] = useState(false)
+
+  const isFullscreen = isNativeFullscreen || isOverlayFullscreen
 
   useEffect(() => {
     const viewport = viewportRef.current
@@ -112,7 +110,7 @@ export default function ResumeViewer() {
       {
         root: viewport,
         threshold: [0.2, 0.45, 0.7],
-      },
+      }
     )
 
     pageRefs.current.forEach((page) => {
@@ -124,12 +122,22 @@ export default function ResumeViewer() {
 
   useEffect(() => {
     const updateFullscreenState = () => {
-      setIsFullscreen(document.fullscreenElement === shellRef.current)
+      setIsNativeFullscreen(document.fullscreenElement === shellRef.current)
+    }
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOverlayFullscreen) {
+        setIsOverlayFullscreen(false)
+      }
     }
 
     document.addEventListener('fullscreenchange', updateFullscreenState)
-    return () => document.removeEventListener('fullscreenchange', updateFullscreenState)
-  }, [])
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.removeEventListener('fullscreenchange', updateFullscreenState)
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [isOverlayFullscreen])
 
   const handleLoadSuccess = useCallback(({ numPages }: { numPages: number }) => {
     setPageCount(numPages)
@@ -147,19 +155,24 @@ export default function ResumeViewer() {
     const shell = shellRef.current
     if (!shell) return
 
-    setFullscreenError(false)
+    if (isOverlayFullscreen) {
+      setIsOverlayFullscreen(false)
+      return
+    }
+
     try {
       if (document.fullscreenElement === shell) {
         await document.exitFullscreen()
       } else if (typeof shell.requestFullscreen === 'function') {
         await shell.requestFullscreen()
       } else {
-        setFullscreenError(true)
+        setIsOverlayFullscreen(true)
       }
     } catch {
-      setFullscreenError(true)
+      // Fallback to CSS overlay fullscreen (e.g. mobile Safari or embedded frames)
+      setIsOverlayFullscreen(true)
     }
-  }, [])
+  }, [isOverlayFullscreen])
 
   const goToPage = useCallback(
     (page: number) => {
@@ -170,7 +183,7 @@ export default function ResumeViewer() {
       })
       setCurrentPage(nextPage)
     },
-    [pageCount, reduceMotion],
+    [pageCount, reduceMotion]
   )
 
   const zoomBy = (amount: number) => {
@@ -184,176 +197,50 @@ export default function ResumeViewer() {
   }
 
   const pageWidth = Math.round(
-    Math.max(240, Math.min((containerWidth || 720) - 28, 900)) * zoom,
+    Math.max(240, Math.min((containerWidth || 720) - 28, 900)) * zoom
   )
   const viewerHeightClass = isFullscreen
     ? 'min-h-0 flex-1'
-    : 'h-[min(70vh,780px)] min-h-[380px]'
+    : 'h-[min(72vh,820px)] min-h-[380px]'
 
   return (
     <div
       ref={shellRef}
       className={
         isFullscreen
-          ? 'fixed inset-0 z-[100] flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-[#060807] p-4 sm:p-6'
+          ? 'fixed inset-0 z-[100] flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-[#060807] p-3 sm:p-6'
           : 'relative flex flex-col'
       }
     >
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <a
-          href={PDF_URL}
-          download="Akira_Resume.pdf"
-          className="group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl bg-emerald-400 px-5 text-sm font-semibold text-[#04110b] shadow-[0_10px_34px_rgba(16,185,129,0.12)] transition duration-200 hover:scale-[1.02] hover:bg-emerald-300 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
-        >
-          <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" aria-hidden="true" />
-          Download Resume
-        </a>
-        <button
-          type="button"
-          onClick={toggleFullscreen}
-          className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/[0.1] bg-[#0b0f0d]/90 px-5 text-sm font-medium text-[#cbd5d0] transition duration-200 hover:scale-[1.02] hover:border-emerald-500/35 hover:bg-white/[0.04] hover:text-[#f2f5f3] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-          aria-pressed={isFullscreen}
-          title="Toggle fullscreen document view"
-        >
-          {isFullscreen ? (
-            <Minimize className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <Maximize className="h-4 w-4" aria-hidden="true" />
-          )}
-          {isFullscreen ? 'Exit Fullscreen' : 'View Fullscreen'}
-        </button>
-      </div>
+      <ResumeActions
+        pdfUrl={PDF_URL}
+        isFullscreen={isFullscreen}
+        onToggleFullscreen={toggleFullscreen}
+      />
 
       <div className="rounded-2xl bg-gradient-to-br from-emerald-400/25 via-white/[0.07] to-transparent p-px shadow-[0_28px_90px_rgba(0,0,0,0.36)]">
-        <div className="overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b0f0d]">
-          <div className="border-b border-white/[0.07] bg-[#0d120f]/95 px-3 py-3 sm:px-4">
-            <div className="flex flex-col gap-3">
-              <div className="flex min-w-0 items-center justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/[0.07] text-emerald-300">
-                    <FileText className="h-4 w-4" aria-hidden="true" />
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate font-mono text-xs font-medium text-[#e1e8e4] sm:text-[13px]">
-                      Akira_Resume.pdf
-                    </p>
-                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.13em] text-[#75817a]">
-                      {pageCount > 0
-                        ? pageCount + (pageCount === 1 ? ' page' : ' pages')
-                        : isLoading
-                          ? 'Loading document'
-                          : 'PDF document'}
-                    </p>
-                  </div>
-                </div>
-
-                <a
-                  href={PDF_URL}
-                  download="Akira_Resume.pdf"
-                  className={toolbarButtonClass}
-                  aria-label="Download Akira Resume PDF"
-                  title="Download original PDF"
-                >
-                  <Download className="h-4 w-4" aria-hidden="true" />
-                </a>
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => goToPage(currentPage - 1)}
-                    disabled={currentPage <= 1 || pageCount === 0}
-                    className={toolbarButtonClass}
-                    aria-label="Previous page"
-                    title="Previous page"
-                  >
-                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <span className="min-w-[5.5rem] text-center font-mono text-[10px] tabular-nums text-[#98a39d]" aria-live="polite">
-                    {pageCount > 0 ? currentPage + ' / ' + pageCount : '— / —'}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => goToPage(currentPage + 1)}
-                    disabled={currentPage >= pageCount || pageCount === 0}
-                    className={toolbarButtonClass}
-                    aria-label="Next page"
-                    title="Next page"
-                  >
-                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </div>
-
-                <div className="flex items-center gap-1.5">
-                  <button
-                    type="button"
-                    onClick={() => zoomBy(-0.1)}
-                    disabled={zoom <= MIN_ZOOM}
-                    className={toolbarButtonClass}
-                    aria-label="Zoom out"
-                    title="Zoom out"
-                  >
-                    <Minus className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <span className="min-w-[3.5rem] text-center font-mono text-[10px] tabular-nums text-[#98a39d]" aria-live="polite">
-                    {Math.round(zoom * 100)}%
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => zoomBy(0.1)}
-                    disabled={zoom >= MAX_ZOOM}
-                    className={toolbarButtonClass}
-                    aria-label="Zoom in"
-                    title="Zoom in"
-                  >
-                    <Plus className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={fitWidth}
-                    className={
-                      toolbarButtonClass +
-                      (fitToWidth ? ' border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-200' : '')
-                    }
-                    aria-label="Fit PDF to width"
-                    aria-pressed={fitToWidth}
-                    title="Fit to width"
-                  >
-                    <ScanLine className="h-4 w-4" aria-hidden="true" />
-                    <span className="hidden sm:inline">Fit</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleFullscreen}
-                    className={toolbarButtonClass}
-                    aria-label={isFullscreen ? 'Exit fullscreen' : 'View fullscreen'}
-                    aria-pressed={isFullscreen}
-                    title={isFullscreen ? 'Exit fullscreen' : 'View fullscreen'}
-                  >
-                    {isFullscreen ? (
-                      <Minimize className="h-4 w-4" aria-hidden="true" />
-                    ) : (
-                      <Maximize className="h-4 w-4" aria-hidden="true" />
-                    )}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {fullscreenError && (
-            <p className="border-b border-amber-400/15 bg-amber-400/[0.04] px-4 py-2 text-xs text-amber-200/80" role="status">
-              Fullscreen is unavailable in this browser. The original PDF remains available below.
-            </p>
-          )}
+        <div className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b0f0d]">
+          <ResumeToolbar
+            pdfUrl={PDF_URL}
+            pageCount={pageCount}
+            currentPage={currentPage}
+            zoom={zoom}
+            minZoom={MIN_ZOOM}
+            maxZoom={MAX_ZOOM}
+            fitToWidth={fitToWidth}
+            isLoading={isLoading}
+            isFullscreen={isFullscreen}
+            onPrevPage={() => goToPage(currentPage - 1)}
+            onNextPage={() => goToPage(currentPage + 1)}
+            onZoomOut={() => zoomBy(-0.1)}
+            onZoomIn={() => zoomBy(0.1)}
+            onFitWidth={fitWidth}
+            onToggleFullscreen={toggleFullscreen}
+          />
 
           <div
             ref={viewportRef}
-            className={
-              viewerHeightClass +
-              ' relative overflow-auto overscroll-contain bg-[#080c0a] [scrollbar-color:rgba(110,125,116,0.45)_transparent] [scrollbar-width:thin]'
-            }
+            className={`${viewerHeightClass} relative overflow-auto overscroll-contain bg-[#080c0a] [scrollbar-color:rgba(110,125,116,0.45)_transparent] [scrollbar-width:thin]`}
             role="region"
             aria-label="Interactive resume PDF pages"
             aria-busy={isLoading}
@@ -373,12 +260,12 @@ export default function ResumeViewer() {
                 <div className="flex min-h-full min-w-full flex-col items-center gap-5 px-3 py-5 sm:gap-6">
                   {Array.from({ length: pageCount }, (_, index) => (
                     <div
-                      key={'resume-page-' + (index + 1)}
+                      key={`resume-page-${index + 1}`}
                       ref={(node) => {
                         pageRefs.current[index] = node
                       }}
                       data-page={index + 1}
-                      aria-label={'Resume page ' + (index + 1)}
+                      aria-label={`Resume page ${index + 1}`}
                       className="resume-pdf-page w-fit max-w-none scroll-mt-4 overflow-hidden rounded-sm bg-white shadow-[0_18px_50px_rgba(0,0,0,0.42)]"
                     >
                       <Page
@@ -399,7 +286,11 @@ export default function ResumeViewer() {
               Original PDF · High-quality rendering
             </p>
             <p className="font-mono text-[10px] tabular-nums text-[#98a39d]" aria-live="polite">
-              {pageCount > 0 ? 'Page ' + currentPage + ' of ' + pageCount : isLoading ? 'Loading' : 'Unavailable'}
+              {pageCount > 0
+                ? `Page ${currentPage} of ${pageCount}`
+                : isLoading
+                  ? 'Loading'
+                  : 'Unavailable'}
             </p>
           </div>
         </div>

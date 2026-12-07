@@ -28,8 +28,8 @@ export function Footer() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-[#7c8781] leading-relaxed">
-              MERN Stack Developer &amp; CSE Student building role-based full-stack web applications
-              with strong foundations in OOP, DBMS, and DSA.
+              Full-Stack, Java Backend &amp; AI Systems Developer building Next.js, Spring Boot,
+              MERN, and RAG-powered software.
             </p>
           </div>
 
@@ -47,7 +47,7 @@ export function Footer() {
               Projects
             </Link>
             <Link href="/#education" className="hover:text-emerald-400 transition-colors">
-              Education
+              Experience
             </Link>
             <Link href="/#resume" className="hover:text-emerald-400 transition-colors">
               Resume

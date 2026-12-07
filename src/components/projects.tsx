@@ -45,7 +45,7 @@ export function Projects() {
               index="03"
               label="Selected Work"
               title="Featured Engineering Projects"
-              description="Current active engineering work alongside deployed MERN and Java/SQL systems built from database design to user interface."
+              description="AI-powered codebase tooling, a live production MERN portal built during my university internship, and object-oriented Java desktop engineering."
               id="projects-heading"
             />
           </div>
@@ -64,7 +64,7 @@ export function Projects() {
           </Reveal>
         </div>
 
-        {/* 01 // DevPilot — Currently Building */}
+        {/* 01 // DevPilot — AI-Powered GitHub Repository Analysis Platform */}
         {activeProject && (
           <Reveal className="mb-8">
             <article className="group relative rounded-2xl border border-emerald-500/25 bg-[#0b0f0d] p-6 sm:p-8 hover:border-emerald-500/45 transition-colors duration-300">
@@ -72,7 +72,7 @@ export function Projects() {
                 <div className="lg:col-span-7 min-w-0 space-y-4">
                   <div className="flex flex-wrap items-center gap-3">
                     <span className="font-mono text-xs text-emerald-400">
-                      {`${activeProject.index} // CURRENTLY WORKING ON`}
+                      {`${activeProject.index} // CURRENTLY BUILDING`}
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] text-emerald-300">
                       <Activity className="h-3 w-3 animate-pulse" aria-hidden="true" />
@@ -90,7 +90,7 @@ export function Projects() {
                   </div>
 
                   <p className="text-sm text-[#9ca6a1] leading-relaxed">
-                    {activeProject.problem} {activeProject.solution}
+                    {activeProject.solution}
                   </p>
 
                   <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
@@ -98,21 +98,34 @@ export function Projects() {
                       {activeProject.tech.map((t) => (
                         <span
                           key={t}
-                          className="rounded border border-white/[0.07] bg-[#060807] px-2.5 py-1 font-mono text-[11px] text-[#9ca6a1]"
+                          className="rounded border border-white/[0.07] bg-[#060807] px-2.5 py-1 font-mono text-[11px] text-[#cbd5d0]"
                         >
                           {t}
                         </span>
                       ))}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(activeProject)}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#101613] px-4 py-2 font-mono text-xs text-[#cbd5d0] hover:border-emerald-500/40 hover:text-emerald-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                    >
-                      <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                      <span>Project Status</span>
-                    </button>
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      {activeProject.github && (
+                        <a
+                          href={activeProject.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#060807] px-3.5 py-2 text-xs font-medium text-[#f2f5f3] hover:border-emerald-500/40 hover:text-emerald-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        >
+                          <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                          <span>GitHub</span>
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => setSelectedProject(activeProject)}
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-white/[0.1] bg-[#101613] px-4 py-2 font-mono text-xs text-[#cbd5d0] hover:border-emerald-500/40 hover:text-emerald-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                      >
+                        <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Architecture &amp; Specs</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 
@@ -124,7 +137,7 @@ export function Projects() {
           </Reveal>
         )}
 
-        {/* 02 // Flagship Deployed Project — Outcome-Based Curriculum Planning & Mapping Portal */}
+        {/* 02 // Flagship Deployed Project — OBCPMP */}
         <Reveal className="mb-8">
           <article className="group relative rounded-2xl border border-white/[0.09] bg-[#0b0f0d] p-6 sm:p-8 lg:p-10 hover:border-emerald-500/35 transition-colors duration-300">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
@@ -183,7 +196,7 @@ export function Projects() {
                         className="inline-flex items-center gap-2 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-[#04110b] hover:bg-emerald-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                       >
                         <ExternalLink className="h-4 w-4" aria-hidden="true" />
-                        <span>Live Portal</span>
+                        <span>Live Application</span>
                       </a>
                     )}
                     {deployedFeatured.github && (
@@ -216,7 +229,7 @@ export function Projects() {
           </article>
         </Reveal>
 
-        {/* 03 // Additional Resume Project — AVVJ Cart */}
+        {/* 03 // AVVJ Cart */}
         {otherProjects.length > 0 && (
           <div className="grid grid-cols-1 gap-8">
             {otherProjects.map((project, idx) => (
@@ -425,7 +438,7 @@ export function Projects() {
                     className="inline-flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 transition-colors"
                   >
                     <ExternalLink className="h-4 w-4" />
-                    <span>Open Live Portal</span>
+                    <span>Open Live Application</span>
                   </a>
                 )}
                 {selectedProject.github && (
