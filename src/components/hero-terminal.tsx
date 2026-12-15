@@ -13,7 +13,7 @@ const tabs: { key: TabKey; filename: string; rawText: string }[] = [
     filename: 'developer.ts',
     rawText: `export const developer = {
   name: "NB Akiranandan",
-  education: "B.Tech CSE (Expected 2028) · 8.46 CGPA",
+  education: "B.Tech CSE (Expected 2028) · 8.49 CGPA",
   internship: "Software Development Intern @ Aditya University",
   location: "Kurnool, Andhra Pradesh, India",
   focus: [
@@ -181,7 +181,7 @@ function ProfileSnippet() {
       <Line num="03">
         {'  '}
         <span className="text-[#8b9590]">education:</span>{' '}
-        <span className="text-emerald-300">&quot;B.Tech CSE (2028) · 8.46 CGPA&quot;</span>,
+        <span className="text-emerald-300">&quot;B.Tech CSE (2028) · 8.49 CGPA&quot;</span>,
       </Line>
       <Line num="04">
         {'  '}

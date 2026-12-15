@@ -57,16 +57,52 @@ export function Education() {
               </article>
             </div>
           ))}
-          <div>
-            <small>Certifications</small>
-            <article>
-              <ul className="stack">
-                {certifications.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </article>
-          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Achievements() {
+  return (
+    <section id="achievements" className="module">
+      <div className="wrap">
+        <SectionHeader
+          index="05"
+          label="Recognition & training"
+          title="Achievements"
+        />
+        <div className="milestones">
+          <article>
+            <small>Competition · 2026</small>
+            <h3>Adobe Hackathon</h3>
+            <strong>Shortlisted</strong>
+          </article>
+          <article>
+            <small>Internship · 2026</small>
+            <h3>Aditya University</h3>
+            <p>
+              Led the OBCPMP team during an in-house software development
+              internship.
+            </p>
+            <a href="#outcome-based-curriculum-portal">Explore the portal ↗</a>
+          </article>
+          <article>
+            <small>Academic record</small>
+            <h3>8.49 CGPA</h3>
+            <p>
+              B.Tech in Computer Science and Engineering, expected 2028. Scored
+              97.2% at Narayana Junior College.
+            </p>
+          </article>
+        </div>
+        <div className="awards">
+          <h3>Certifications</h3>
+          <ul className="stack">
+            {certifications.map((c) => (
+              <li key={c}>{c}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

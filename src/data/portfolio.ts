@@ -14,6 +14,10 @@ export interface ProjectItem {
   github: string | null
   live: string | null
   featured?: boolean
+  media?: Array<
+    | { kind: 'image'; src: string; alt: string; width: number; height: number }
+    | { kind: 'video'; src: string; label: string; captions: string }
+  >
 }
 
 export interface SkillCategory {
@@ -60,8 +64,6 @@ export const siteConfig = {
   initials: 'NBA',
   role: 'Software Engineer · Full-Stack & AI Systems',
   location: 'Kurnool, Andhra Pradesh, India',
-  phone: '+91 8143588196',
-  phoneHref: 'tel:+918143588196',
   email: 'akiranandan638@gmail.com',
   github: 'https://github.com/NBAkiranandan',
   githubHandle: '@NBAkiranandan',
@@ -69,12 +71,12 @@ export const siteConfig = {
   linkedin: 'https://linkedin.com/in/nb-akiranandan',
   linkedinHandle: 'nb-akiranandan',
   domain: 'akiranandan.cv',
-  siteUrl: 'https://akiranandan.cv',
+  siteUrl: 'https://www.akiranandan.cv',
   availability: [
-    'Seeking Software Engineering and SDE internship opportunities',
+    'Open to Software Engineering, Full-Stack and AI Engineering internships',
     'Full-stack web apps with React, Next.js, Node.js, and Spring Boot',
     'REST API development with PostgreSQL and MongoDB',
-    'AI-powered systems with RAG and Agentic AI workflows',
+    'Repository search and cited answers with RAG',
   ],
 }
 
@@ -82,7 +84,7 @@ export const heroRoles = [
   'Full-Stack & Java Backend Developer',
   'Computer Science Student (Expected 2028)',
   'Next.js, Spring Boot & MERN Engineer',
-  'RAG & Agentic AI Builder',
+  'Retrieval-Augmented Generation',
 ]
 
 export const engineeringPillars: EngineeringPillar[] = [
@@ -104,7 +106,7 @@ export const engineeringPillars: EngineeringPillar[] = [
   },
   {
     index: '03',
-    title: 'AI & Intelligent Systems',
+    title: 'Artificial Intelligence',
     subtitle: 'RAG · Agentic AI · Codebase Indexing',
     description:
       'Exploring Retrieval-Augmented Generation (RAG) and Agentic AI to index source repositories, retrieve relevant context, and generate code-aware developer responses.',
@@ -121,10 +123,22 @@ export const engineeringPillars: EngineeringPillar[] = [
 ]
 
 export const profileMetadata = [
-  { label: 'Education', value: 'B.Tech CSE · Aditya University (2028) · 8.46 CGPA' },
-  { label: 'Internship', value: 'Software Development Intern · Aditya University' },
-  { label: 'Backend Stack', value: 'Java, Spring Boot, Node.js, Express.js, REST APIs' },
-  { label: 'Frontend Stack', value: 'React.js, Next.js, TypeScript, Tailwind CSS' },
+  {
+    label: 'Education',
+    value: 'B.Tech CSE · Aditya University (2028) · 8.49 CGPA',
+  },
+  {
+    label: 'Internship',
+    value: 'Software Development Intern · Aditya University',
+  },
+  {
+    label: 'Backend Stack',
+    value: 'Java, Spring Boot, Node.js, Express.js, REST APIs',
+  },
+  {
+    label: 'Frontend Stack',
+    value: 'React.js, Next.js, TypeScript, Tailwind CSS',
+  },
   { label: 'AI & Data', value: 'RAG, Agentic AI, PostgreSQL, MongoDB, SQL' },
   { label: 'Location', value: 'Kurnool, Andhra Pradesh, India' },
 ]
@@ -132,10 +146,12 @@ export const profileMetadata = [
 export const skillCategories: SkillCategory[] = [
   {
     id: 'languages',
-    title: 'Languages',
-    subtitle: 'Core programming languages for backend services, DSA, and web apps',
+    title: 'Programming Languages',
+    subtitle:
+      'Core programming languages for backend services, DSA, and web apps',
     skills: [
       { name: 'Java', context: 'Spring Boot backends, Swing & OOP' },
+      { name: 'C', context: 'Procedural programming and memory fundamentals' },
       { name: 'C++', context: 'Data Structures & Algorithms' },
       { name: 'Python', context: 'Scripting & AI workflows' },
       { name: 'JavaScript', context: 'Full-stack web development' },
@@ -144,8 +160,9 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'frontend',
-    title: 'Frontend',
-    subtitle: 'Modern React and Next.js interfaces with responsive utility styling',
+    title: 'Frontend Engineering',
+    subtitle:
+      'Modern React and Next.js interfaces with responsive utility styling',
     skills: [
       { name: 'React.js', context: 'Component architecture & hooks' },
       { name: 'Next.js', context: 'Full-stack React framework' },
@@ -156,43 +173,80 @@ export const skillCategories: SkillCategory[] = [
   },
   {
     id: 'backend',
-    title: 'Backend',
+    title: 'Backend Engineering',
     subtitle: 'Production Java and JavaScript server frameworks and API design',
     skills: [
       { name: 'Spring Boot', context: 'Java REST services & architecture' },
       { name: 'Node.js', context: 'JavaScript server runtime' },
       { name: 'Express.js', context: 'REST routing, middleware & JWT auth' },
+      {
+        name: 'OAuth2',
+        context: 'GitHub sign-in and repository authorization',
+      },
       { name: 'REST APIs', context: 'Structured endpoints & contracts' },
     ],
   },
   {
     id: 'ai',
     title: 'AI & Intelligent Systems',
-    subtitle: 'Context-aware retrieval pipelines and intelligent developer tooling',
+    subtitle:
+      'Context-aware retrieval pipelines and intelligent developer tooling',
     skills: [
-      { name: 'Retrieval-Augmented Generation (RAG)', context: 'Context indexing & code-aware retrieval' },
-      { name: 'Agentic AI', context: 'Autonomous multi-step analysis workflows' },
-      { name: 'AI Integration', context: 'Embedding intelligence into full-stack apps' },
+      {
+        name: 'Retrieval-Augmented Generation (RAG)',
+        context: 'Context indexing & code-aware retrieval',
+      },
+      {
+        name: 'Spring AI',
+        context: 'Model integration and vector retrieval in DevPilot',
+      },
+      {
+        name: 'Agentic AI',
+        context: 'Learning goal · exploring multi-step workflows',
+      },
+      {
+        name: 'AI Integration',
+        context: 'Embedding intelligence into full-stack apps',
+      },
     ],
   },
   {
     id: 'databases',
     title: 'Databases',
-    subtitle: 'Relational and document persistence, schema modeling, and queries',
+    subtitle:
+      'Relational and document persistence, schema modeling, and queries',
     skills: [
-      { name: 'PostgreSQL', context: 'Relational modeling & structured queries' },
+      {
+        name: 'PostgreSQL',
+        context: 'Relational modeling & structured queries',
+      },
       { name: 'MongoDB', context: 'NoSQL schemas, Mongoose & seeding' },
+      {
+        name: 'pgvector',
+        context: 'PostgreSQL extension for similarity search',
+      },
       { name: 'SQL', context: 'Relational database operations & JDBC' },
     ],
   },
   {
     id: 'tools-cs',
-    title: 'Tools & Core CS',
+    title: 'Developer Tools and Infrastructure',
     subtitle: 'Computer science fundamentals and everyday engineering tooling',
     skills: [
       { name: 'Git', context: 'Distributed version control' },
       { name: 'GitHub', context: 'Repository hosting & collaboration' },
       { name: 'Postman', context: 'REST API inspection & testing' },
+      {
+        name: 'Docker',
+        context: 'Run PostgreSQL and pgvector with Docker Compose',
+      },
+    ],
+  },
+  {
+    id: 'cs',
+    title: 'Computer Science Fundamentals',
+    subtitle: 'Programming and systems concepts',
+    skills: [
       { name: 'OOP', context: 'Encapsulation, inheritance & modularity' },
       { name: 'DSA', context: 'Algorithmic problem solving' },
       { name: 'DBMS', context: 'Database design & transactions' },
@@ -208,8 +262,10 @@ export const experienceItems: ExperienceItem[] = [
     organization: 'Aditya University',
     type: 'In-house Internship',
     period: 'May 2026 – June 2026',
-    projectTitle: 'Outcome-Based Curriculum Planning and Mapping Portal (OBCPMP)',
-    github: 'https://github.com/NBAkiranandan/OutcomeBasedCurriculumPlanningandMappingPortal',
+    projectTitle:
+      'Outcome-Based Curriculum Planning and Mapping Portal (OBCPMP)',
+    github:
+      'https://github.com/NBAkiranandan/OutcomeBasedCurriculumPlanningandMappingPortal',
     live: 'https://curriculumportal.adityauniversity.in/',
     highlights: [
       'Led development of a role-based full-stack MERN application supporting Admin, HOD, Course Coordinator, and Faculty workflows.',
@@ -225,38 +281,47 @@ export const projects: ProjectItem[] = [
   {
     id: 'devpilot',
     index: '01',
-    title: 'DevPilot – AI-Powered GitHub Repository Analysis Platform',
-    category: 'In Progress · Full-Stack & AI',
+    title: 'DevPilot – AI-powered GitHub repository intelligence platform',
+    category: 'Featured project · In development',
     status: 'active',
     tagline:
-      'AI-powered platform indexing GitHub source code with RAG and Agentic AI to help developers understand unfamiliar codebases',
+      'Ask questions about a GitHub repository and follow citations to the relevant code.',
     problem:
-      'Onboarding onto unfamiliar GitHub repositories takes significant time when developers have to manually trace cross-file dependencies, entry points, and domain logic.',
+      'A developer joining a project might know what a feature does without knowing the filenames or symbols to search for.',
     solution:
-      'Building a full-stack platform with a Next.js/React frontend, Java Spring Boot backend, and PostgreSQL database—implementing Retrieval-Augmented Generation (RAG) to index source code and retrieve repository context while exploring Agentic AI workflows for intelligent repository analysis.',
+      'I built a repository-aware chat interface that retrieves relevant code before generating an answer. Each citation points to a file and line range so the developer can check the explanation.',
     longDescription:
-      'DevPilot is an AI-powered GitHub repository analysis platform currently in active development. It indexes GitHub source code and uses Retrieval-Augmented Generation (RAG) alongside Agentic AI exploration to retrieve relevant repository context and generate code-aware responses on top of a Next.js/React frontend, Java Spring Boot backend, and PostgreSQL database.',
-    tech: ['Next.js', 'React', 'Java', 'Spring Boot', 'PostgreSQL', 'pgvector', 'RAG', 'Agentic AI'],
+      'A Next.js and Spring Boot application that indexes GitHub repositories and streams answers grounded in retrieved code. Agentic workflows remain experimental.',
+    tech: [
+      'Next.js',
+      'TypeScript',
+      'Java',
+      'Spring Boot',
+      'Spring AI',
+      'PostgreSQL',
+      'pgvector',
+      'RAG',
+      'GitHub OAuth2',
+      'Docker',
+    ],
     features: [
-      'Indexes GitHub source code to help developers understand unfamiliar codebases',
-      'Retrieval-Augmented Generation (RAG) pipeline for relevant repository context',
-      'Code-aware AI responses grounded in indexed repository files',
-      'Exploring Agentic AI capabilities for intelligent repository analysis',
-      'Full-stack architecture with Next.js/React, Java Spring Boot, and PostgreSQL',
+      'Sign in with GitHub OAuth2 and select a repository to index.',
+      'Index eligible source files asynchronously. Compare GitHub file hashes with stored SHAs to skip unchanged files.',
+      'Embed questions, retrieve similar passages and stream cited chat responses using server-sent events.',
     ],
     architectureNotes: [
-      'Next.js & React frontend communicating with Java Spring Boot REST APIs',
-      'PostgreSQL persistence paired with RAG context retrieval & Agentic AI flows',
+      'Next.js and TypeScript handle repository selection and chat. Java and Spring Boot expose the API.',
+      'Spring AI connects model calls to the retrieval pipeline. PostgreSQL with pgvector stores embeddings. Docker Compose runs the database.',
     ],
     github: 'https://github.com/NBAkiranandan/devpilot',
     live: null,
-    featured: false,
+    featured: true,
   },
   {
     id: 'outcome-based-curriculum-portal',
     index: '02',
     title: 'Outcome-Based Curriculum Planning & Mapping Portal (OBCPMP)',
-    category: 'Live Production · In-house Internship',
+    category: 'Institutional project · Team lead',
     status: 'deployed',
     featured: true,
     tagline:
@@ -290,7 +355,8 @@ export const projects: ProjectItem[] = [
       '4-role academic RBAC enforced across Express REST APIs via JWT',
       'Built during In-house Software Development Internship (May – June 2026)',
     ],
-    github: 'https://github.com/NBAkiranandan/OutcomeBasedCurriculumPlanningandMappingPortal',
+    github:
+      'https://github.com/NBAkiranandan/OutcomeBasedCurriculumPlanningandMappingPortal',
     live: 'https://curriculumportal.adityauniversity.in/',
   },
   {
@@ -310,7 +376,7 @@ export const projects: ProjectItem[] = [
       'A Java-based desktop shopping application built with Java Swing and backed by a relational SQL database through JDBC. Implements product management, interactive shopping cart operations, and order processing workflows structured around OOP principles including encapsulation, inheritance, and modular class design.',
     tech: ['Java', 'Java Swing', 'JDBC', 'SQL', 'MySQL', 'OOP'],
     features: [
-      'Interactive Java Swing GUI for browsing products and managing cart contents',
+      'User sign-up and login, plus separate admin, supplier and customer dashboards',
       'Product management, item selection, and shopping cart operations',
       'Relational SQL database integration via JDBC',
       'OOP architecture using encapsulation, inheritance, and modular class design',
@@ -328,10 +394,10 @@ export const projects: ProjectItem[] = [
 export const educationItems: EducationItem[] = [
   {
     institution: 'Aditya University',
-    degree: 'B.Tech in Computer Science Engineering',
+    degree: 'B.Tech in Computer Science and Engineering',
     period: 'Expected 2028',
     scoreLabel: 'CGPA',
-    scoreValue: '8.46',
+    scoreValue: '8.49',
     highlights: [
       'Coursework & focus across DSA, OOP, DBMS, Operating Systems, and Computer Networks',
       'Completed in-house Software Development Internship building and deploying OBCPMP',

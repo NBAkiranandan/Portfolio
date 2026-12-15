@@ -2,7 +2,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { skillCategories, projects } from '@/data/portfolio'
 import { SectionHeader } from './motion'
-import { useInView } from 'framer-motion'
+
 import {
   Sparkles,
   Database,
@@ -68,7 +68,7 @@ const records = skillCategories.flatMap((c) =>
   })),
 )
 const relationships = [
-  ['Java', 'Spring Boot', 'REST APIs', 'PostgreSQL', 'SQL'],
+  ['OAuth2', 'Java', 'Spring Boot', 'REST APIs', 'PostgreSQL', 'SQL'],
   ['Java', 'OOP', 'SQL', 'DBMS'],
   [
     'React.js',
@@ -80,9 +80,17 @@ const relationships = [
     'JavaScript',
   ],
   ['Node.js', 'Express.js', 'REST APIs', 'MongoDB', 'DBMS'],
-  ['RAG', 'Agentic AI', 'AI Integration', 'Python', 'PostgreSQL'],
-  ['Git', 'GitHub', 'Postman', 'REST APIs', 'Computer Networks'],
-  ['C++', 'DSA', 'OOP', 'Operating Systems', 'Computer Networks'],
+  [
+    'Spring AI',
+    'pgvector',
+    'RAG',
+    'Agentic AI',
+    'AI Integration',
+    'Python',
+    'PostgreSQL',
+  ],
+  ['Docker', 'Git', 'GitHub', 'Postman', 'REST APIs', 'Computer Networks'],
+  ['C', 'C++', 'DSA', 'OOP', 'Operating Systems', 'Computer Networks'],
 ]
 function related(name: string) {
   return Array.from(
@@ -94,6 +102,7 @@ const usage: Record<string, string[]> = {
   'React.js': ['devpilot', 'outcome-based-curriculum-portal'],
   'AI Integration': ['devpilot'],
   GitHub: ['devpilot'],
+  OAuth2: ['devpilot'],
   SQL: ['devpilot', 'avvj-cart'],
 }
 export function Skills() {
@@ -121,7 +130,14 @@ export function Skills() {
     return () => preference.removeEventListener('change', update)
   }, [])
   const graph = useRef<HTMLDivElement>(null)
-  const visible = useInView(graph)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting),
+    )
+    observer.observe(graph.current!)
+    return () => observer.disconnect()
+  }, [])
   const skill = records.find((r) => r.label === selected)!
   const category = skillCategories.find((c) => c.id === skill.domain)!
   const neighbors = related(selected)
@@ -234,7 +250,10 @@ export function Skills() {
             {matches.length ? (
               matches.map((p) => (
                 <a key={p.id} href={'#' + p.id}>
-                  {p.featured ? 'OBCPMP' : p.title.split(' –')[0]} ↗
+                  {p.id === 'outcome-based-curriculum-portal'
+                    ? 'OBCPMP'
+                    : p.title.split(' –')[0]}{' '}
+                  ↗
                 </a>
               ))
             ) : (

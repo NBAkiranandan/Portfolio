@@ -11,11 +11,11 @@
 :root {
   --light: rgb(var(--aura));
 }
-html[data-mode='ultron'] .machine:not(:has(.ready)) {
-  filter: hue-rotate(165deg);
+html[data-mode='ultron'] .machine picture {
+  filter: hue-rotate(-38deg) saturate(1.55);
 }
-html[data-mode='vision'] .machine:not(:has(.ready)) {
-  filter: hue-rotate(-35deg);
+html[data-mode='vision'] .machine picture {
+  filter: hue-rotate(-116deg);
 }
 html .module :focus-visible,
 html .bridge :focus-visible,
@@ -179,7 +179,7 @@ html .system {
 }
 @keyframes deploy {
   from {
-    transform: perspective(550px) translateZ(-65px) rotateX(-22deg);
+    transform: perspective(950px) translateZ(-90px) rotateX(-10deg);
     clip-path: inset(0 0 100%);
   }
   to {
@@ -221,15 +221,15 @@ html .system {
   .timeline > div,
   .inspect p,
   .inspector a,
-  .matches a {
+  .matches :is(a, button) {
     animation: deploy 0.52s var(--curve) backwards;
   }
   .timeline > div:nth-child(2),
-  .matches a:nth-child(2) {
+  .matches :is(a, button):nth-child(2) {
     animation-delay: 0.09s;
   }
   .timeline > div:nth-child(3),
-  .matches a:nth-child(3) {
+  .matches :is(a, button):nth-child(3) {
     animation-delay: 0.18s;
   }
   .sample code,

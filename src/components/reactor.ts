@@ -150,14 +150,14 @@ export function render(canvas: HTMLCanvasElement) {
     ].map((n) => g.getUniformLocation(program, n))
     const palette = [
       [1, 0.578, 0.22],
-      [0.105, 0.665, 1],
+      [0.78, 0.39, 1],
       [1, 0.065, 0.092],
     ]
     const initial = document.documentElement.dataset.mode
     const weights = new Float32Array(
-      initial === 'vision'
+      initial === 'ultron'
         ? [0, 0, 1]
-        : initial === 'ultron'
+        : initial === 'vision'
           ? [0, 1, 0]
           : [1, 0, 0],
     )
@@ -181,7 +181,9 @@ export function render(canvas: HTMLCanvasElement) {
         Math.min(
           1350,
           Math.round(
-            canvas.clientWidth * Math.min(devicePixelRatio, 1.65) * quality,
+            canvas.clientWidth *
+              Math.min(devicePixelRatio, compact ? 1.25 : 1.65) *
+              quality,
           ),
         ),
       )
@@ -240,7 +242,7 @@ export function render(canvas: HTMLCanvasElement) {
           ? 0
           : Math.max(0, boot - dt / 1250)
       const m = document.documentElement.dataset.mode
-      const idx = m === 'ultron' ? 1 : m === 'vision' ? 2 : 0
+      const idx = m === 'ultron' ? 2 : m === 'vision' ? 1 : 0
       for (let i = 0; i < 3; i++)
         weights[i] += ((idx === i ? 1 : 0) - weights[i]) * k
       g.uniform3fv(mode, weights)

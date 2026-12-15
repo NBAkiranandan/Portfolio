@@ -2,6 +2,7 @@
 title: Setting up a MERN application
 status: published
 excerpt: Separate a React client from an Express API, connect MongoDB and check what happens when startup fails.
+category: Database Engineering
 tags: [React, Node.js, MongoDB, Fundamentals]
 ---
 

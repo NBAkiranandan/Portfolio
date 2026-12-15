@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { ArrowUp, Github, Linkedin, Mail, Phone } from 'lucide-react'
+import { ArrowUp, Github, Linkedin, Mail } from 'lucide-react'
 import { siteConfig } from '@/data/portfolio'
 
 export function Footer() {
@@ -28,8 +28,8 @@ export function Footer() {
               </span>
             </div>
             <p className="text-xs sm:text-sm text-quiet leading-relaxed">
-              Full-Stack, Java Backend &amp; AI Systems Developer building Next.js, Spring Boot,
-              MERN, and RAG-powered software.
+              Full-Stack, Java Backend &amp; AI Systems Developer building
+              Next.js, Spring Boot, MERN, and RAG-powered software.
             </p>
           </div>
 
@@ -37,25 +37,46 @@ export function Footer() {
             className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono text-quiet"
             aria-label="Footer navigation"
           >
-            <Link href="/#about" className="hover:text-accentink transition-colors">
+            <Link
+              href="/#about"
+              className="hover:text-accentink transition-colors"
+            >
               About
             </Link>
-            <Link href="/#skills" className="hover:text-accentink transition-colors">
+            <Link
+              href="/#skills"
+              className="hover:text-accentink transition-colors"
+            >
               Skills
             </Link>
-            <Link href="/#projects" className="hover:text-accentink transition-colors">
+            <Link
+              href="/#projects"
+              className="hover:text-accentink transition-colors"
+            >
               Projects
             </Link>
-            <Link href="/#education" className="hover:text-accentink transition-colors">
+            <Link
+              href="/#education"
+              className="hover:text-accentink transition-colors"
+            >
               Experience
             </Link>
-            <Link href="/#resume" className="hover:text-accentink transition-colors">
+            <Link
+              href="/#resume"
+              className="hover:text-accentink transition-colors"
+            >
               Resume
             </Link>
-            <Link href="/blog" className="hover:text-accentink transition-colors">
+            <Link
+              href="/blog"
+              className="hover:text-accentink transition-colors"
+            >
               Writing
             </Link>
-            <Link href="/#contact" className="hover:text-accentink transition-colors">
+            <Link
+              href="/#contact"
+              className="hover:text-accentink transition-colors"
+            >
               Contact
             </Link>
           </nav>
@@ -86,13 +107,7 @@ export function Footer() {
             >
               <Mail className="h-4 w-4" />
             </a>
-            <a
-              href={siteConfig.phoneHref}
-              className="p-2 rounded-md border border-ink/[0.07] bg-panel text-quiet hover:text-accentink hover:border-emerald-500/30 transition-colors"
-              aria-label="Call mobile number"
-            >
-              <Phone className="h-4 w-4" />
-            </a>
+
             <button
               type="button"
               onClick={scrollToTop}
@@ -106,8 +121,11 @@ export function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[11px] text-quiet">
-          <p>&copy; {currentYear} {siteConfig.name}. Built with Next.js, TypeScript &amp; Tailwind CSS.</p>
-          <p>{siteConfig.location} · {siteConfig.phone}</p>
+          <p>
+            &copy; {currentYear} {siteConfig.name}. Built with Next.js,
+            TypeScript &amp; Tailwind CSS.
+          </p>
+          <p>{siteConfig.location}</p>
         </div>
       </div>
     </footer>

@@ -7,14 +7,20 @@ import type { Entry } from '@/lib/blog'
 export function Archive({ posts }: { posts: Entry[] }) {
   const [term, search] = useState(''),
     [topic, choose] = useState('All')
-  const tags = ['All', ...Array.from(new Set(posts.flatMap((p) => p.tags)))]
+  const tags = ['All', ...Array.from(new Set(posts.map((p) => p.category)))]
   const matches = posts.filter(
     (p) =>
-      (topic === 'All' || p.tags.includes(topic)) &&
-      [p.title, p.excerpt, ...p.tags]
-        .join(' ')
+      (topic === 'All' || p.category === topic) &&
+      term
+        .trim()
         .toLowerCase()
-        .includes(term.trim().toLowerCase()),
+        .split(/\s+/)
+        .every((word) =>
+          [p.title, p.excerpt, p.category, ...p.tags]
+            .join(' ')
+            .toLowerCase()
+            .includes(word),
+        ),
   )
   return (
     <div className="archive">
@@ -23,7 +29,7 @@ export function Archive({ posts }: { posts: Entry[] }) {
           <Search size={16} />
           <input
             type="search"
-            placeholder="Search the index"
+            placeholder="Search topics or tags"
             aria-label="Search the journal"
             value={term}
             onChange={(e) => search(e.target.value)}
@@ -52,7 +58,9 @@ export function Archive({ posts }: { posts: Entry[] }) {
                   {p.title} <ArrowUpRight size={22} />
                 </Link>
               </h3>
-              <small>{p.tags.join('　 /　 ')}</small>
+              <small>
+                {p.category} · {p.tags.join('　 /　 ')}
+              </small>
               <details>
                 <summary>Abstract</summary>
                 <p>{p.excerpt}</p>
@@ -92,6 +100,7 @@ export function ReadingTools({ headings }: { headings: string[] }) {
     const buttons = Array.from(body.querySelectorAll('pre')).map((block) => {
       const button = document.createElement('button')
       button.textContent = 'Copy code'
+      button.setAttribute('aria-live', 'polite')
       button.onclick = async () => {
         try {
           await navigator.clipboard.writeText(

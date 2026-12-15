@@ -8,7 +8,7 @@ export function Blog() {
       <div className="wrap">
         <div className="between workhead">
           <SectionHeader
-            index="06"
+            index="07"
             label="Technical writing"
             title="Engineering journal"
           />

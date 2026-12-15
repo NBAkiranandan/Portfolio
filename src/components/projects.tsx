@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { Github, ArrowUpRight } from 'lucide-react'
 import { projects, siteConfig } from '@/data/portfolio'
 import { SectionHeader } from './motion'
@@ -6,20 +7,20 @@ import { Pipeline, Institution, Cart } from './project-visual'
 const records = [
   [
     'DevPilot',
-    'How do you find the right lines of code in a repository you’ve never seen?',
-    'I’m building a code assistant with Next.js and Spring Boot. It retrieves source passages from PostgreSQL and streams answers with citations back to files and line ranges.',
+    'AI-powered GitHub repository intelligence',
+    'Ask a question about a repository and follow the answer back to the code. I built a retrieval-augmented generation (RAG) pipeline that indexes changed files and streams answers with file and line citations.',
     Pipeline,
   ],
   [
     'OBCPMP',
-    'How can departments trace course outcomes across syllabus revisions?',
-    'I led development of Aditya University’s curriculum planning portal. Role-specific React views share a JWT-protected Express API for syllabus versions, outcome mapping and reporting.',
+    'Outcome-Based Curriculum Planning and Mapping Portal',
+    'I led the team at Aditya University and built Express APIs, JWT authentication, role permissions and MongoDB schemas. I also implemented syllabus versions and course-to-program outcome mapping.',
     Institution,
   ],
   [
     'AVVJ Cart',
-    'How do cart selections become a persistent order?',
-    'I built a Java Swing storefront with separate objects for the interface, cart and order workflow. JDBC connects those operations to MySQL.',
+    'A Java desktop storefront backed by MySQL',
+    'I separated the Swing interface from cart state and JDBC persistence. Customers browse and update quantities while suppliers and administrators use dedicated dashboards.',
     Cart,
   ],
 ] as const
@@ -71,7 +72,7 @@ export function Projects() {
               <Demo />
               <details>
                 <summary>
-                  Technical dossier <span>＋</span>
+                  Read case study · {name} <span>＋</span>
                 </summary>
                 <div>
                   <div>
@@ -85,12 +86,93 @@ export function Projects() {
                   <div>
                     <small>Architecture</small>
                     <ul>
-                      {[...p.architectureNotes, ...p.features].map((item) => (
+                      {p.architectureNotes.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
                   </div>
                 </div>
+                <div>
+                  <div>
+                    <small>Current capabilities</small>
+                    <ul>
+                      {p.features.map((f) => (
+                        <li key={f}>{f}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  {p.id === 'devpilot' ? (
+                    <>
+                      <div>
+                        <small>Engineering challenge & decision</small>
+                        <p>
+                          Re-embedding a whole repository wastes work. I compare
+                          each file’s GitHub SHA with the stored hash, skip
+                          unchanged files and keep file paths and line ranges
+                          with each chunk so results can be checked against the
+                          source.
+                        </p>
+                      </div>
+                      <div>
+                        <small>Roadmap · Experimental</small>
+                        <p>
+                          Explore agentic AI for multi-step repository
+                          questions. The current implementation uses retrieval
+                          and conversational responses. The diagram is a local
+                          simulation.
+                        </p>
+                      </div>
+                    </>
+                  ) : p.id === 'avvj-cart' ? (
+                    <div>
+                      <small>Design decision</small>
+                      <p>
+                        The quantity selector changes the cart before an order
+                        is placed. The interface can recalculate the total
+                        independently of the JDBC operation that persists the
+                        order.
+                      </p>
+                    </div>
+                  ) : (
+                    <div>
+                      <small>Team leadership</small>
+                      <p>
+                        I led development across four role-specific workflows. I
+                        implemented the shared data model, access checks and
+                        React views that connect semester planning to outcome
+                        reporting.
+                      </p>
+                    </div>
+                  )}
+                </div>
+                {p.media?.map((m) =>
+                  m.kind === 'image' ? (
+                    <Image
+                      key={m.src}
+                      src={m.src}
+                      alt={m.alt}
+                      width={m.width}
+                      height={m.height}
+                      sizes="(max-width: 850px) 90vw, 60vw"
+                    />
+                  ) : (
+                    <video
+                      key={m.src}
+                      controls
+                      playsInline
+                      preload="none"
+                      aria-label={m.label}
+                      src={m.src}
+                    >
+                      <track
+                        kind="captions"
+                        srcLang="en"
+                        src={m.captions}
+                        default
+                      />
+                    </video>
+                  ),
+                )}
               </details>
             </article>
           )

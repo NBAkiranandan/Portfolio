@@ -29,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: post.title,
     description: post.excerpt,
+    authors: [{ name: siteConfig.name }],
+    keywords: [post.category, ...post.tags],
     alternates: { canonical: '/blog/' + resolvedParams.slug },
     openGraph: {
       url: '/blog/' + resolvedParams.slug,
@@ -36,6 +38,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.excerpt,
       type: 'article',
+      section: post.category,
       publishedTime: post.date || undefined,
       authors: [siteConfig.name],
       tags: post.tags,
@@ -71,6 +74,7 @@ export default async function BlogPostPage({ params }: Props) {
           </Link>
 
           <header className="mb-10 pb-8 border-b border-ink/[0.08]">
+            <small>{post.category}</small>
             <div className="flex flex-wrap gap-2 mb-5">
               {post.tags.map((tag) => (
                 <span

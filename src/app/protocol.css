@@ -16,20 +16,20 @@
   --mono: var(--font-jetbrains-mono), monospace;
   --display: var(--font-space-grotesk), sans-serif;
 }
-[data-mode='vision'] {
+[data-mode='ultron'] {
   --page: 12 11 12;
   --panel: 26 22 23;
-  --accentink: 255 154 154;
-  --aura: 198 40 60;
+  --accentink: 255 127 118;
+  --aura: 222 31 28;
   --tempo: 0.29s;
   --curve: cubic-bezier(0.6, 0.02, 0.22, 1);
   --cut: 20px;
 }
-[data-mode='ultron'] {
-  --page: 7 12 16;
-  --panel: 16 26 34;
-  --accentink: 125 211 252;
-  --aura: 56 189 248;
+[data-mode='vision'] {
+  --page: 15 10 17;
+  --panel: 29 20 32;
+  --accentink: 218 179 255;
+  --aura: 173 75 184;
   --tempo: 1s;
   --curve: ease-in-out;
   --cut: 3px;
@@ -86,7 +86,7 @@ svg {
   inset: 0 0 auto;
   z-index: 60;
   background: rgb(var(--page) / 0.9);
-  backdrop-filter: blur(22px);
+  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--edge);
 }
 .bridge nav,
@@ -125,7 +125,7 @@ svg {
 .notation,
 .kicker,
 small,
-.guide a svg,
+.guide :is(a, button) svg,
 .guide label svg,
 .command svg,
 .primary svg,
@@ -233,8 +233,7 @@ small,
   padding: 0;
 }
 .guide::backdrop {
-  background: #000b;
-  backdrop-filter: blur(10px);
+  background: #000c;
 }
 .guide > div {
   padding: 24px;
@@ -258,7 +257,7 @@ small,
   overflow: auto;
   margin-block: 12px;
 }
-.matches a {
+.matches :is(a, button) {
   display: block;
   padding: 14px;
   border-bottom: 1px solid var(--edge);
@@ -271,7 +270,7 @@ small,
   color: var(--quiet);
   margin-top: 5px;
 }
-.matches a:is(:hover, :focus, [data-chosen='true']) {
+.matches :is(a, button):is(:hover, :focus, [data-chosen='true']) {
   background: rgb(var(--accentink) / 0.08);
 }
 .guide > div > p {
@@ -417,9 +416,11 @@ small,
   width: min(52vw, 83svh, 875px);
   transform: translate(-50%, -50%);
   aspect-ratio: 1;
-  background:
-    radial-gradient(closest-side, rgb(var(--aura) / 0.18), transparent),
-    url('/reactor.svg') center/contain no-repeat;
+  background: radial-gradient(
+    closest-side,
+    rgb(var(--aura) / 0.18),
+    transparent
+  );
 }
 .machine:has(.ready) {
   background: radial-gradient(
@@ -711,10 +712,10 @@ small,
     animation: calibrate 1.35s ease-in-out;
     pointer-events: none;
   }
-  [data-mode='vision'] .brand {
+  [data-mode='ultron'] .brand {
     animation: glitch 0.27s;
   }
-  [data-mode='vision'] .notation {
+  [data-mode='ultron'] .notation {
     color: var(--gold);
   }
 }
@@ -807,4 +808,349 @@ small,
       animation-range: entry 0% entry 55%;
     }
   }
+}
+
+.scroll-track {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 2px;
+  z-index: 61;
+  background: var(--gold);
+  transform-origin: left;
+  display: none;
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-track {
+      display: block;
+      animation: track linear both;
+      animation-timeline: scroll();
+    }
+  }
+}
+@keyframes track {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.matches button {
+  width: 100%;
+  text-align: left;
+}
+.identity .role {
+  margin: 9px 0 16px;
+}
+.identity p {
+  max-width: min(42vw, 545px);
+  line-height: 1.55;
+}
+.identity p a,
+.milestones a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.credentials {
+  margin: 22px 0 13px;
+  border-left: 2px solid var(--gold);
+  padding-left: 14px;
+  display: grid;
+  gap: 5px;
+  font-size: clamp(14px, 1.03vw, 17px);
+  line-height: 1.45;
+}
+.credentials span {
+  color: var(--quiet);
+}
+.seeking {
+  color: var(--gold);
+  font-size: clamp(14px, 1.1vw, 17px);
+}
+.identity .actions {
+  margin: 26px 0 17px;
+}
+.identity .social {
+  gap: 20px;
+  font-size: 14px;
+  color: var(--paper);
+  flex-wrap: wrap;
+}
+.identity .social a {
+  gap: 7px;
+}
+.identity .social:after {
+  display: none;
+}
+.identity .social a:hover {
+  color: var(--gold);
+}
+.actions a:focus-visible {
+  clip-path: none;
+}
+.launch {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  translate: -50%;
+  padding: 10px 14px;
+  background: rgb(var(--page));
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font: 12px var(--mono);
+  white-space: nowrap;
+}
+html .domains {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: stretch;
+}
+html .domains button {
+  width: 100%;
+  padding: 14px 10px;
+  line-height: 1.45;
+}
+.domains small {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--gold);
+}
+.history summary,
+.archive summary,
+.prose-editorial button,
+footer nav a,
+.inspector a,
+.sheet a {
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+.milestones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--edge);
+}
+.milestones article {
+  padding: 32px 24px;
+  background: linear-gradient(120deg, rgb(var(--aura) / 0.06), transparent);
+}
+.milestones article + article {
+  border-left: 1px solid var(--edge);
+}
+.milestones h3,
+.awards h3 {
+  font: 500 clamp(23px, 2vw, 36px) var(--display);
+  letter-spacing: -0.04em;
+  margin: 14px 0;
+}
+.milestones p,
+.milestones a,
+.milestones strong {
+  font-size: 15px;
+  line-height: 1.7;
+}
+.milestones p {
+  color: var(--quiet);
+}
+.milestones strong {
+  color: var(--gold);
+}
+.awards {
+  margin-top: 32px;
+}
+.system details > div + div {
+  padding-top: 24px;
+}
+.system details video,
+.system details img {
+  width: min(100%, 950px);
+  margin: 24px auto;
+}
+.prose-editorial pre {
+  tab-size: 2;
+  line-height: 1.65;
+  max-width: 100%;
+  overflow-x: auto;
+}
+.prose-editorial pre code {
+  white-space: pre;
+}
+.prose-editorial p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1250px) {
+  html .domains {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .modules {
+    gap: 13px;
+  }
+}
+@media (max-width: 850px) {
+  .identity p {
+    max-width: 540px;
+  }
+  html .system,
+  html .outcome-based-curriculum-portal {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  html .twin {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .milestones {
+    grid-template-columns: 1fr;
+  }
+  .milestones article + article {
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+  }
+  .system .diagram {
+    max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .stage {
+    padding-top: 94px;
+  }
+  .identity .role {
+    margin-bottom: 10px;
+  }
+  .identity .social {
+    gap: 13px;
+    font-size: 13px;
+  }
+  .identity .social svg {
+    width: 16px;
+  }
+  .identity .actions {
+    margin: 18px 0 8px;
+  }
+  .identity .actions a {
+    padding-inline: 10px;
+  }
+  .credentials {
+    font-size: 13px;
+    gap: 3px;
+    margin: 15px 0 10px;
+    padding-left: 10px;
+  }
+  .seeking {
+    font-size: 13px;
+  }
+  html .domains {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .receipt .between div {
+    gap: 6px;
+  }
+  .receipt {
+    font-size: 12px;
+  }
+  .launch {
+    bottom: 3%;
+  }
+  .milestones article {
+    padding: 20px 14px;
+  }
+}
+
+.machine picture,
+.machine picture img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.machine:has(.ready) picture {
+  visibility: hidden;
+}
+@media (max-width: 850px) {
+  #hero[data-boot='true'] .identity > * {
+    animation: none;
+  }
+  .identity .credentials span {
+    font-variant-numeric: tabular-nums;
+  }
+  .machine {
+    margin-block: 0;
+  }
+}
+@media (max-width: 600px) {
+  .stage {
+    padding-top: 88px;
+  }
+  .identity p {
+    font-size: 14.5px;
+  }
+  .credentials {
+    padding-left: 9px;
+  }
+  .identity .social {
+    gap: 12px;
+  }
+  .identity .social a {
+    gap: 5px;
+  }
+  .launch {
+    bottom: 0;
+  }
+}
+@media (max-width: 365px) {
+  .credentials span {
+    font-size: 12.5px;
+  }
+  .identity .social {
+    gap: 9px;
+  }
+}
+
+/* Skip painting the fixed-size diagrams outside the viewport without changing anchor positions. */
+.trace,
+.campus {
+  width: 100%;
+  content-visibility: auto;
+  overflow-clip-margin: 8px;
+}
+.system:not([data-in]) .sample,
+.system:not([data-in]) .sample code,
+.system:not([data-in]) .inspect p,
+.graph[data-visible='false'] .branch button {
+  animation: none;
+}
+@media (max-width: 850px) {
+  html body.font-sans {
+    font-family: system-ui, sans-serif;
+  }
+  html body {
+    --font-jetbrains-mono: ui-monospace;
+  }
+  .machine:not(:has(.ready)) .notation,
+  .machine:not(:has(.ready)):after {
+    animation: none !important;
+  }
+  .bridge {
+    backdrop-filter: none;
+    background: rgb(var(--page) / 0.98);
+  }
+}
+
+.knowledge > * {
+  min-width: 0;
+}
+.graph .tree {
+  width: 100%;
+}
+.guide label:focus-within {
+  border-color: var(--gold);
+}
+.machine picture {
+  transition: filter 0.4s;
 }

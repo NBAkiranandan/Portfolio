@@ -27,7 +27,7 @@ const pipeline = [
   [
     Files,
     'Index',
-    'Track files and their paths so a response can point back to the source.',
+    'Compare the GitHub file SHA to the stored hash. Skip unchanged files and index changed source with its path and line range.',
   ],
   [
     Scissors,
@@ -357,39 +357,49 @@ export function Institution() {
   )
 }
 export function Cart() {
-  const [qty, set] = useState(1),
+  const [items, setItems] = useState([1, 0]),
     [placed, place] = useState(false)
+  const products = [
+    { name: 'Notebook', price: 80 },
+    { name: 'Pen', price: 15 },
+  ]
+  const total = items.reduce((sum, n, i) => sum + n * products[i].price, 0)
   return (
     <div className="diagram cart">
-      <small>Java Swing　 /　 Local simulation</small>
+      <small>Java Swing · Sample products and prices</small>
       <div className="receipt">
         <div className="between">
           <strong>Sample order</strong>
           <code>01</code>
         </div>
-        <div className="between">
-          <span>Notebook · ₹80</span>
-          <div>
-            <button
-              disabled={placed || qty === 0}
-              aria-label="Remove item"
-              onClick={() => set(qty - 1)}
-            >
-              <Minus size={15} />
-            </button>
-            {qty}
-            <button
-              disabled={placed || qty === 9}
-              aria-label="Add item"
-              onClick={() => set(qty + 1)}
-            >
-              <Plus size={15} />
-            </button>
+        {products.map(({ name, price }, i) => (
+          <div className="between" key={name}>
+            <span>
+              {name} · ₹{price}
+            </span>
+            <div>
+              {[-1, 1].map((delta) => (
+                <div key={delta}>
+                  {delta === 1 && <span>{items[i]}</span>}
+                  <button
+                    disabled={
+                      placed || items[i] + delta < 0 || items[i] + delta > 9
+                    }
+                    aria-label={(delta === 1 ? 'Add ' : 'Remove ') + name}
+                    onClick={() =>
+                      setItems(items.map((n, j) => (i === j ? n + delta : n)))
+                    }
+                  >
+                    {delta === 1 ? <Plus size={15} /> : <Minus size={15} />}
+                  </button>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
+        ))}
         <div className="between">
           <span>Total</span>
-          <strong>₹{80 * qty}</strong>
+          <strong aria-live="polite">₹{total}</strong>
         </div>
       </div>
       <div className="route-line">
@@ -402,9 +412,9 @@ export function Cart() {
           : 'Change the quantity to update cart state, then follow the order to the database.'}
       </p>
       <button
-        disabled={!qty}
+        disabled={!total}
         onClick={() => {
-          if (placed) set(1)
+          if (placed) setItems([1, 0])
           place(!placed)
         }}
       >

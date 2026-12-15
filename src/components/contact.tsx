@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import {
   Mail,
-  Phone,
   Github,
   Linkedin,
   MapPin,
@@ -20,7 +19,6 @@ export function Contact() {
   const [subject, setSubject] = useState('')
   const [message, setMessage] = useState('')
   const [copiedEmail, setCopiedEmail] = useState(false)
-  const [copiedPhone, setCopiedPhone] = useState(false)
   const [copiedDraft, setCopiedDraft] = useState(false)
   const [handoff, setHandoff] = useState(false)
   const [validationError, setValidationError] = useState('')
@@ -54,6 +52,12 @@ export function Contact() {
     const mailtoUrl = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
       subject.trim(),
     )}&body=${encodeURIComponent(buildDraftBody())}`
+    if (mailtoUrl.length > 2000) {
+      setValidationError(
+        'This draft is too long for some email apps. Use Copy Draft and paste it into your message.',
+      )
+      return
+    }
     setHandoff(true)
     window.location.href = mailtoUrl
   }
@@ -76,10 +80,10 @@ export function Contact() {
     >
       <div className="mx-auto max-w-7xl">
         <SectionHeader
-          index="07"
+          index="08"
           label="Contact"
           title="Let's build something together."
-          description="Open to Software Engineer / SDE internships, full-time roles, and full-stack collaborations. Reach out by phone, email, or LinkedIn."
+          description="Open to Software Engineering, Full-Stack and AI Engineering internships. Reach me by email or LinkedIn."
           id="contact-heading"
         />
 
@@ -87,45 +91,6 @@ export function Contact() {
           {/* Left: Direct Channels & Availability */}
           <Reveal className="lg:col-span-5 space-y-6">
             <div className="rounded-xl border border-ink/[0.08] bg-panel divide-y divide-white/[0.06] overflow-hidden">
-              {/* Mobile Number row */}
-              <div className="p-4 sm:p-5 flex items-center justify-between gap-3">
-                <a
-                  href={siteConfig.phoneHref}
-                  className="flex items-center gap-3.5 min-w-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded"
-                >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-accentink shrink-0">
-                    <Phone className="h-4 w-4" aria-hidden="true" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="font-mono text-[11px] uppercase tracking-wider text-quiet">
-                      Mobile
-                    </p>
-                    <p className="text-sm font-medium text-ink group-hover:text-accentink transition-colors truncate">
-                      {siteConfig.phone}
-                    </p>
-                  </div>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={() => copyText(siteConfig.phone, setCopiedPhone)}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-ink/[0.08] bg-panel px-3 py-1.5 font-mono text-[11px] text-quiet hover:text-ink hover:border-emerald-500/35 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
-                  aria-label="Copy mobile number"
-                >
-                  {copiedPhone ? (
-                    <>
-                      <Check className="h-3.5 w-3.5 text-accentink" />
-                      <span className="text-accentink">Copied</span>
-                    </>
-                  ) : (
-                    <>
-                      <Copy className="h-3.5 w-3.5" />
-                      <span>Copy</span>
-                    </>
-                  )}
-                </button>
-              </div>
-
               {/* Email row */}
               <div className="p-4 sm:p-5 flex items-center justify-between gap-3">
                 <a
@@ -284,6 +249,8 @@ export function Contact() {
                   </label>
                   <input
                     id="contact-name"
+                    maxLength={80}
+                    autoComplete="name"
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
@@ -300,6 +267,7 @@ export function Contact() {
                   </label>
                   <input
                     id="contact-subject"
+                    maxLength={120}
                     type="text"
                     required
                     value={subject}
@@ -319,6 +287,7 @@ export function Contact() {
                 </label>
                 <textarea
                   id="contact-message"
+                  maxLength={2000}
                   required
                   rows={5}
                   value={message}

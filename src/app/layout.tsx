@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import font from 'next/font/local'
 import './globals.css'
 import './protocol.css'
-import { Providers } from '@/components/providers'
+
 import { siteConfig } from '@/data/portfolio'
 
 const inter = font({
@@ -23,66 +23,40 @@ const jetbrainsMono = font({
   src: './mono.woff2',
   weight: '100 800',
   variable: '--font-jetbrains-mono',
+  preload: false,
   display: 'swap',
 })
 
+const title = 'NB Akiranandan | Software Engineer · Java Full-Stack Developer'
+const description =
+  'NB Akiranandan’s developer portfolio. Explore DevPilot, a GitHub repository intelligence platform, and full-stack engineering at Aditya University. Open to AI Engineering internships.'
+const preview = {
+  title,
+  description,
+  images: [
+    {
+      url: '/share.png',
+      width: 1200,
+      height: 630,
+      alt: 'NB Akiranandan · Software Engineer',
+    },
+  ],
+}
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
-  title: {
-    default: 'NB Akiranandan — Full-Stack, Java Backend & AI Developer',
-    template: '%s | NB Akiranandan',
-  },
-  description:
-    'Portfolio of NB Akiranandan — Computer Science Engineering student skilled in Java, Spring Boot, React, Next.js, Node.js, PostgreSQL, MongoDB, RAG, and Agentic AI.',
-  keywords: [
-    'NB Akiranandan',
-    'NBAkiranandan',
-    'akiranandan.cv',
-    'Software Engineer',
-    'Java Backend Developer',
-    'Spring Boot',
-    'Next.js',
-    'React.js',
-    'TypeScript',
-    'PostgreSQL',
-    'MongoDB',
-    'RAG',
-    'Agentic AI',
-    'MERN Stack',
-  ],
+  title: { default: title, template: '%s | NB Akiranandan' },
+  description,
   authors: [{ name: siteConfig.name, url: siteConfig.github }],
   creator: siteConfig.name,
-  publisher: siteConfig.name,
-  robots: {
-    index: true,
-    follow: true,
-  },
   openGraph: {
+    ...preview,
     type: 'website',
-    images: [
-      {
-        url: '/share.png',
-        width: 1200,
-        height: 630,
-        alt: 'NB Akiranandan, Software Engineer',
-      },
-    ],
+    url: '/',
+    siteName: siteConfig.name,
     locale: 'en_US',
-    url: siteConfig.siteUrl,
-    title: 'NB Akiranandan — Full-Stack, Java Backend & AI Developer',
-    description:
-      'Computer Science Engineering student building full-stack web apps, Java Spring Boot backends, and RAG/Agentic AI systems.',
-    siteName: 'NB Akiranandan',
   },
-  twitter: {
-    card: 'summary_large_image',
-    images: ['/share.png'],
-    title: 'NB Akiranandan — Full-Stack, Java Backend & AI Developer',
-    description:
-      'Full-Stack, Java Spring Boot, Next.js, PostgreSQL, MongoDB, and RAG/Agentic AI developer.',
-  },
+  twitter: { ...preview, card: 'summary_large_image' },
 }
-
 export const viewport: Viewport = {
   themeColor: '#0b0b0c',
   colorScheme: 'dark',
@@ -111,7 +85,7 @@ export default function RootLayout({
         <link rel="manifest" href="/manifest.json" />
       </head>
       <body className="min-h-screen bg-basepage font-sans text-ink antialiased selection:bg-emerald-500/30 selection:text-accentink">
-        <Providers>{children}</Providers>
+        {children}
       </body>
     </html>
   )

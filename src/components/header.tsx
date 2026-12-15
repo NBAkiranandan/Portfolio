@@ -23,6 +23,7 @@ const links = {
   skills: 'Skills',
   projects: 'Projects',
   education: 'Experience',
+  achievements: 'Achievements',
   resume: 'Résumé',
   blog: 'Writing',
   contact: 'Contact',
@@ -30,7 +31,8 @@ const links = {
 const modes = ['jarvis', 'ultron', 'vision']
 const display = ['J.A.R.V.I.S.', 'ULTRON', 'VISION']
 const entries = [
-  ['Show DevPilot', projects[0].id, projects[0].tagline],
+  ['Show projects', 'projects', 'DevPilot · OBCPMP · AVVJ Cart'],
+  ['Open DevPilot', projects[0].id, projects[0].tagline],
   [
     'Explore technical skills',
     'skills',
@@ -44,7 +46,7 @@ const entries = [
       ' · Aditya University · ' +
       experienceItems[0].period,
   ],
-  ['Contact Akiranandan', 'contact', me.email + ' · ' + me.phone],
+  ['Contact Akiranandan', 'contact', me.email],
   [
     'Who is Akiranandan?',
     'about',
@@ -53,9 +55,15 @@ const entries = [
   [
     'Education',
     'education',
-    educationItems[0].degree + ' · Aditya University · 8.46 CGPA',
+    educationItems[0].degree + ' · Aditya University · 8.49 CGPA',
   ],
-  ['Engineering projects', 'projects', 'DevPilot, OBCPMP and AVVJ Cart'],
+  ['Achievements', 'achievements', 'Adobe Hackathon 2026 · Certifications'],
+  ['Open GitHub', me.github, me.githubHandle],
+  ...display.map((name, i) => [
+    (i === 0 ? 'Return to ' : 'Switch to ') + name,
+    'mode-' + i,
+    'Interface theme · ' + ['Champagne', 'Crimson', 'Violet'][i],
+  ]),
   ...projects.slice(1).map((p) => [p.title, p.id, p.tagline]),
   ['Technical writing', 'blog', 'Engineering journal and study notes'],
   ...skillCategories.flatMap((c) =>
@@ -67,16 +75,24 @@ function lookup(query: string) {
     s
       .toLowerCase()
       .normalize('NFD')
-      .replace(/[\u0300-\u036f]/g, '')
-  const words = query
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[\u0300-\u036f.]/g, '')
+  const input = normalize(query).trim()
+  const modePrefix = input.match(/^(?:switch|return)(?: +to)?(?: +(.*))?$/)
+  if (modePrefix) {
+    return entries.filter(
+      ([, id]) =>
+        id.startsWith('mode-') &&
+        modes[Number(id.slice(5))].startsWith(modePrefix[1] || ''),
+    )
+  }
+  const words = input
     .split(/[ ?]+/)
     .filter(
       (w) =>
         w &&
         ![
+          'switch',
+          'return',
           'the',
           'a',
           'to',
@@ -95,20 +111,15 @@ function lookup(query: string) {
     )
   if (!words.length) return entries.slice(0, 5)
   return entries
-    .filter((row) =>
-      words.every((w) =>
-        row
-          .join(' ')
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '')
-          .toLowerCase()
-          .includes(w),
-      ),
-    )
+    .filter((row) => words.every((w) => normalize(row.join(' ')).includes(w)))
     .sort(
       (a, b) =>
+        Number(b[1] === me.github && words[0] === 'github') -
+          Number(a[1] === me.github && words[0] === 'github') ||
+        Number(normalize(b[0]).endsWith(words.join(' '))) -
+          Number(normalize(a[0]).endsWith(words.join(' '))) ||
         Number(normalize(b[0]).includes(words.join(' '))) -
-        Number(normalize(a[0]).includes(words.join(' '))),
+          Number(normalize(a[0]).includes(words.join(' '))),
     )
 }
 export function Header() {
@@ -123,10 +134,11 @@ export function Header() {
   const results = lookup(query)
   function assist() {
     menu('')
+    if (dialog.current?.open) return
     setQuery('')
     choose(0)
     dialog.current?.showModal()
-    dialog.current?.querySelector('input')?.focus()
+    dialog.current?.querySelector('input')?.focus({ preventScroll: true })
   }
   function select(i: number) {
     const root = document.documentElement
@@ -215,7 +227,11 @@ export function Header() {
         )
     }
     function key(e: KeyboardEvent) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      if (
+        !e.repeat &&
+        (e.metaKey || e.ctrlKey) &&
+        e.key.toLowerCase() === 'k'
+      ) {
         e.preventDefault()
         if (!document.querySelector('[role="dialog"]')) assist()
       }
@@ -323,7 +339,7 @@ export function Header() {
                   >
                     <i
                       style={{
-                        background: ['#e8be7f', '#38bdf8', '#ff5252'][i],
+                        background: ['#e8be7f', '#ff6255', '#ce99ff'][i],
                       }}
                     />
                     {label}
@@ -353,7 +369,7 @@ export function Header() {
       >
         <div>
           <div className="between">
-            <small>Portfolio guide　 /　 Local search</small>
+            <small>J.A.R.V.I.S.　 /　 Local commands</small>
             <button
               onClick={() => dialog.current?.close()}
               aria-label="Close guide"
@@ -364,7 +380,9 @@ export function Header() {
           <label>
             <Search size={20} />
             <input
-              placeholder="Search projects, skills or contact…"
+              placeholder="Try “Open DevPilot” or “Switch to VISION”"
+              aria-controls="command-list"
+              aria-describedby="suggestion"
               aria-label="Search portfolio"
               value={query}
               onChange={(e) => {
@@ -372,9 +390,23 @@ export function Header() {
                 choose(0)
               }}
               onKeyDown={(e) => {
+                if (
+                  e.key === 'ArrowRight' &&
+                  e.currentTarget.selectionStart === query.length &&
+                  query.length &&
+                  results[index] &&
+                  query !== results[index][0]
+                ) {
+                  e.preventDefault()
+                  setQuery(results[index][0])
+                  choose(0)
+                  return
+                }
                 if (!results.length) return
                 if (e.key === 'Enter')
-                  dialog.current?.querySelectorAll('a')[index]?.click()
+                  dialog.current
+                    ?.querySelectorAll<HTMLElement>('.matches [data-chosen]')
+                    [index]?.click()
                 if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
                   e.preventDefault()
                   const next =
@@ -384,41 +416,56 @@ export function Header() {
                     results.length
                   choose(next)
                   dialog.current
-                    ?.querySelectorAll('a')
+                    ?.querySelectorAll<HTMLElement>('.matches [data-chosen]')
                     [next]?.scrollIntoView({ block: 'nearest' })
                 }
               }}
             />
           </label>
-          <div className="matches">
-            {results.map(([title, id, description], i) => (
-              <a
-                key={title}
-                href={'/#' + id}
-                data-chosen={index === i}
-                onClick={() => {
-                  if (id === 'skills') {
-                    try {
-                      sessionStorage.setItem('skill', title)
-                    } catch {}
-                    window.dispatchEvent(new Event('guide-skill'))
-                  }
-                  dialog.current?.close()
-                }}
-              >
-                <strong>{title}</strong>
-                <ArrowUpRight size={16} />
-                <p>{description}</p>
-              </a>
-            ))}
+          <span id="suggestion" role="status" className="sr-only">
+            {results.length} matches. {results[index]?.[0]}
+          </span>
+          <div className="matches" id="command-list">
+            {results.map(([title, id, description], i) =>
+              id.startsWith('mode-') ? (
+                <button
+                  key={id}
+                  data-chosen={index === i}
+                  onClick={() => {
+                    select(Number(id.slice(5)))
+                    dialog.current?.close()
+                  }}
+                >
+                  <strong>{title}</strong>
+                  <Hexagon size={16} />
+                  <p>{description}</p>
+                </button>
+              ) : (
+                <a
+                  key={title}
+                  href={id === me.github ? id : '/#' + id}
+                  data-chosen={index === i}
+                  onClick={() => {
+                    if (id === 'skills') {
+                      try {
+                        sessionStorage.setItem('skill', title)
+                      } catch {}
+                      window.dispatchEvent(new Event('guide-skill'))
+                    }
+                    dialog.current?.close()
+                  }}
+                >
+                  <strong>{title}</strong>
+                  <ArrowUpRight size={16} />
+                  <p>{description}</p>
+                </a>
+              ),
+            )}
             {!results.length && (
               <p>Try a project name, Java, education, résumé or contact.</p>
             )}
           </div>
-          <p>
-            Searches Akiranandan’s portfolio on this device. No generated
-            answers.
-          </p>
+          <p>↑ ↓ Navigate　 → Complete　 Enter Select　 Esc Close</p>
         </div>
       </dialog>
     </>

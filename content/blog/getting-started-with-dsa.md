@@ -2,6 +2,7 @@
 title: Getting started with data structures and algorithms
 status: published
 excerpt: A study sequence for arrays, maps, queues and graphs, with a worked example of finding the first repeated value.
+category: Data Structures and Algorithms
 tags: [DSA, Java, Fundamentals]
 ---
 

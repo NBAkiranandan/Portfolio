@@ -1,27 +1,10 @@
-'use client'
-
 import { ReactNode } from 'react'
-import { motion, useScroll, useSpring } from 'framer-motion'
 
 export const EASE_OUT_EXPO = [0.22, 1, 0.36, 1] as const
 
 export function ScrollProgressBar() {
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 30,
-    restDelta: 0.001,
-  })
-
-  return (
-    <motion.div
-      style={{ scaleX }}
-      className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-emerald-500/80 via-emerald-400 to-emerald-500/80 origin-left z-[60] pointer-events-none"
-      aria-hidden="true"
-    />
-  )
+  return <div className="scroll-track" aria-hidden="true" />
 }
-
 interface RevealProps {
   children: ReactNode
   className?: string
@@ -29,20 +12,9 @@ interface RevealProps {
   y?: number
 }
 
-export function Reveal({ children, className, delay = 0, y = 18 }: RevealProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay, ease: EASE_OUT_EXPO }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  )
+export function Reveal({ children, className }: RevealProps) {
+  return <div className={className}>{children}</div>
 }
-
 interface SectionHeaderProps {
   index: string
   label: string
@@ -60,7 +32,10 @@ export function SectionHeader({
   id,
   align = 'left',
 }: SectionHeaderProps) {
-  const alignment = align === 'center' ? 'text-center mx-auto items-center' : 'text-left items-start'
+  const alignment =
+    align === 'center'
+      ? 'text-center mx-auto items-center'
+      : 'text-left items-start'
 
   return (
     <Reveal className={`flex flex-col ${alignment} max-w-2xl mb-14`}>

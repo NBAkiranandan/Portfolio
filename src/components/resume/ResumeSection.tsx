@@ -32,7 +32,7 @@ export function ResumeSection() {
       <div className="wrap">
         <div className="between workhead">
           <SectionHeader
-            index="05"
+            index="06"
             label="Résumé archive"
             title="Professional dossier"
           />
@@ -92,9 +92,9 @@ export function ResumeSection() {
                     </p>
                     <p>
                       Built role-based applications and explored
-                      Retrieval-Augmented Generation (RAG) and Agentic AI
-                      through independent projects. Seeking Software Engineering
-                      and SDE internship opportunities.
+                      Retrieval-Augmented Generation (RAG) and experimental
+                      Agentic AI through independent projects. Seeking Software
+                      Engineering and SDE internship opportunities.
                     </p>
                     <small>{me.location}</small>
                   </>
@@ -171,7 +171,7 @@ export function ResumeSection() {
                     <h3>{me.name}</h3>
                     <p>{me.location}</p>
                     <a href={'mailto:' + me.email}>{me.email}</a>
-                    <a href={me.phoneHref}>{me.phone}</a>
+
                     <a href={me.linkedin}>LinkedIn ↗</a>
                     <a href={me.github}>GitHub ↗</a>
                   </>
