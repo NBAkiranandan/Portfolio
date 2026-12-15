@@ -10,15 +10,17 @@ mat2 rot(float t){float c=cos(t),s=sin(t);return mat2(c,s,-s,c);}
 void main(){
  float t=clock.x,spread=clock.y,boot=clock.z;
  float type=part.x;
- float spin=t*part.y+boot*part.z*1.7;
+ float shift=1.-dot(mode,mode);
+ float spin=t*part.y+part.z*(mode.y*.43-mode.z*.35+shift*.94)+boot*part.z*1.7;
  spin+=mode.y*.057*sin(t*2.5+part.z*7.)+mode.z*.13*sin(t+part.z*3.);
  vec3 p=pos,n=normalize(normal);
  float r=length(pos.xy);
  float a=atan(pos.y,pos.x);
  if(type<7.){
-   float blade=mode.y*.065*abs(part.z)*cos(part.w*6.);
-   p.xy*=1.+boot*.25+blade+mode.z*.037*sin(a*5.+t+part.z*2.);
-   p.z+=part.z*(spread*.67+boot*.36)+mode.y*.045*cos(part.w*4.);
+   float blade=mode.z*.055*abs(part.z)*cos(part.w*6.)+shift*.09;
+   p.xy*=1.+boot*.25+blade+mode.y*.012*sin(a*6.+t+part.z*2.);
+   p.z+=part.z*(spread*.67+boot*.36)+mode.z*.048*cos(part.w*4.)+part.z*(shift*.43+mode.y*.09);
+   if(r>1.&&r<1.066&&part.z>.7){p.z+=.076*sin(t*1.6+part.w*3.);p.xy*=1.+.045*mode.y;}
  }else if(type<8.){
    if(type>7.1){
  p.z=(fract(t*.32+part.w)*2.-1.)*.89*spread;
@@ -34,7 +36,7 @@ void main(){
  vec2 xy=p.xy*camera.z;
  if(type>7.5){xy+=pos.xy*w;info.yz=pos.xy;}
  gl_Position=vec4(xy,-p.z*.43,w);
- gl_PointSize=(1.2+1.7*fract(part.w))*clock.w;
+ gl_PointSize=(1.2+1.7*fract(part.w))*clock.w/w;
 }`
 const fragment = `
 precision highp float;
@@ -45,7 +47,8 @@ uniform vec3 mode,energy;
 uniform vec2 cursor;
 void main(){
  float type=info.x,r=info.y,a=info.z,t=clock.x;
- float power=1.-clock.z*.87;
+ float pulse=sin(t*(2.2+mode.z*1.4));
+ float power=(1.-clock.z*.87)*(1.+.075*pulse);
  if(type>7.5){
    vec2 uv=info.yz;float d=length(uv);
    float glow=.26*exp(-d*5.)+.2*exp(-d*13.);
@@ -65,21 +68,26 @@ void main(){
  float polish=.55+.45*sin(angle*3.+.55);
  float grain=.035*sin(1500.*r+sin(a*9.));
  float brightness=.135+.44*max(dot(n,light),0.)+.32*polish+grain;
- vec3 metal=type<.5?vec3(.078,.078,.084):type<1.5?vec3(.31,.305,.303):mix(vec3(.85,.69,.48),energy,.34)*.87;
+ vec3 metal=type<.5?vec3(.078,.078,.084):type<1.5?vec3(.31,.305,.303):mix(vec3(.85,.69,.48),energy,.34+.45*(1.-mode.x))*.87;
  vec3 color=metal*brightness;
  color+=vec3(.93,.93,1.)*(.45*strip+.58*pow(spec,48.))*(type<.5?.24:1.);
  color+=energy*(.052+.19*abs(n.z-1.))*power*(1.1-r);
  if(type>2.5){
    float wave=.5+.5*cos(a*4.-t*1.7);
-   color=energy*(.94+.32*wave)+vec3(.46,.39,.25)*wave;
+   color=energy*(.94+.32*wave)+mix(vec3(.46,.39,.25),vec3(.3,.44,.48),mode.y)*wave;
    if(type>3.5)color=energy*(.36+.45*wave);
-   if(type>4.5)color=energy*(.5+.5*cos(a*3.));
+   if(type>4.5)color=energy*(.46+.52*cos(a*3.-t*(1.4+mode.y*2.)));
+   if(type<5.5){
+     float packet=fract(a*.477465-t*.49-r*.8);
+     color+=energy*(.35+mode.y*.6)*smoothstep(.76,1.,packet);
+   }
    if(type>5.5){
      float cell=.5+.5*cos(a*24.+sin(r*85.-t*2.));
      color=energy*(.68+cell*.35+.25*sin(r*110.-t*3.));
      color+=vec3(1.,.93,.81)*(.17+1.64*exp(-r*r*58.)+.2*wave);
    }
    color*=power;
+   color+=energy*mode.y*.6*smoothstep(.95,1.,fract(P.y*.56-t*.54));
  }
  gl_FragColor=vec4(color,1.);
 }`
@@ -142,10 +150,17 @@ export function render(canvas: HTMLCanvasElement) {
     ].map((n) => g.getUniformLocation(program, n))
     const palette = [
       [1, 0.578, 0.22],
-      [1, 0.075, 0.045],
-      [0.78, 0.39, 1],
+      [0.105, 0.665, 1],
+      [1, 0.065, 0.092],
     ]
-    const weights = new Float32Array([1, 0, 0])
+    const initial = document.documentElement.dataset.mode
+    const weights = new Float32Array(
+      initial === 'vision'
+        ? [0, 0, 1]
+        : initial === 'ultron'
+          ? [0, 1, 0]
+          : [1, 0, 0],
+    )
     let visible = false,
       frame = 0,
       deadline = 0,
@@ -212,7 +227,9 @@ export function render(canvas: HTMLCanvasElement) {
           : still
             ? 0
             : Math.min(1, scrollY / (innerHeight * 0.68))
-      explode += (target - explode) * k
+      explode +=
+        (target - explode) * (still ? 1 : 1 - Math.exp(-Math.min(64, dt) / 230))
+      const travel = explode * explode * (3 - 2 * explode)
       if (!still) {
         time += Math.min(dt, 55) / 1000
         x += (tx - x) * k
@@ -233,12 +250,12 @@ export function render(canvas: HTMLCanvasElement) {
         palette[2][i] * weights[2]
       g.uniform3f(energy, channel(0), channel(1), channel(2))
       g.uniform2f(cursor, x, y)
-      g.uniform4f(clock, time, explode, boot * boot, canvas.width / 720)
+      g.uniform4f(clock, time, travel, boot * boot, canvas.width / 720)
       g.uniform3f(
         camera,
-        -0.405 + x * 0.22 - 0.85 * explode + 0.06 * Math.sin(time * 0.48),
-        -0.19 + y * 0.19 + 0.13 * explode,
-        0.663 - 0.088 * explode,
+        -0.405 + x * 0.22 - 0.85 * travel + 0.06 * Math.sin(time * 0.48),
+        -0.19 + y * 0.19 + 0.13 * travel,
+        0.663 - 0.088 * travel,
       )
       g.clear(g.COLOR_BUFFER_BIT | g.DEPTH_BUFFER_BIT)
       g.enable(g.DEPTH_TEST)

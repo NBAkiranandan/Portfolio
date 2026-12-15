@@ -1,0 +1,28 @@
+---
+status: draft
+title: How DevPilot connects a question to a line of code
+excerpt: Follow one illustrative question through repository indexing, vector search, context assembly and a cited answer.
+tags: [DevPilot, RAG, PostgreSQL, Spring Boot]
+---
+
+Suppose a developer asks “Where does tax enter the order total?” The relevant method might be called `calculateAmount`. A search for the words in the question could miss it. DevPilot uses retrieval-augmented generation to supply a language model with selected passages of source code. The order example here is illustrative.
+
+## Make the source addressable
+
+DevPilot starts indexing asynchronously. It reads the repository tree through the GitHub API and filters files by criteria including extension and size. Eligible source is split into passages. Each passage gets an embedding, a numeric representation used for similarity search.
+
+The important part for a developer is the address stored alongside the vector. A repository identifier keeps the search scoped. The path and line range let a reader inspect the particular passage behind a claim.
+
+## Retrieve evidence for the question
+
+At query time the question gets an embedding too. PostgreSQL with pgvector can find nearby vectors. Imagine the results include a method that adds tax and a second method that formats an amount for display. Both concern money, but only the first supports a claim about arithmetic.
+
+A useful way to review the retrieval step is to hide the generated answer. Can a reader answer the original question from the returned passages alone? If the results only show formatting, a fluent explanation of tax calculation would still be unsupported.
+
+## Keep citations attached
+
+DevPilot builds context from the retrieved passages and streams the response using server-sent events. A citation should take the developer back to the relevant expression. In the example, check whether the cited line actually adds tax or simply forwards a total calculated elsewhere.
+
+The distinction matters when debugging. Missing source suggests checking eligibility and chunk boundaries. Relevant source that never reaches the prompt suggests checking retrieval. A correct passage paired with an incorrect explanation calls for a closer look at how the answer uses the evidence.
+
+[DevPilot implementation notes](https://github.com/NBAkiranandan/devpilot#readme)

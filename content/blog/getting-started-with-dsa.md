@@ -1,43 +1,40 @@
 ---
-title: 'Getting Started with Data Structures and Algorithms'
-date: '2024-12-15'
-excerpt: 'A beginner-friendly guide to starting your DSA journey. Covers essential concepts, recommended resources, and a structured learning path.'
-tags: ['DSA', 'Beginner', 'Learning', 'Interview Prep']
-readTime: '5 min read'
+title: Getting started with data structures and algorithms
+status: published
+excerpt: A study sequence for arrays, maps, queues and graphs, with a worked example of finding the first repeated value.
+tags: [DSA, Java, Fundamentals]
 ---
 
-# Getting Started with Data Structures and Algorithms
+A useful starting point for a data structure is the question it makes cheap to answer. Take a sequence of course codes. Which code appears a second time first?
 
-Starting your DSA journey can feel overwhelming. Here's a structured approach that worked for me.
+## Start with an array
 
-## Why DSA Matters
+Walk through `[CS2, CS1, CS1, CS2]` from left to right. At each position, scan the earlier entries for the same code. At the third position the answer is CS1. CS2 appeared earlier, but its second occurrence comes later.
 
-Data Structures and Algorithms are the foundation of efficient problem-solving in software development. They help you:
-- Write optimized code
-- Ace technical interviews
-- Understand how libraries work under the hood
+This approach needs very little extra storage. If every code is different, the final lookup checks all previous codes. Across the array that adds up to roughly half the square of its length.
 
-## Recommended Learning Path
+## Trade memory for lookup time
 
-1. **Arrays & Strings** - Start with the basics
-2. **Linked Lists** - Understand pointers and memory
-3. **Stacks & Queues** - LIFO and FIFO structures
-4. **Trees & Graphs** - Hierarchical and network data
-5. **Dynamic Programming** - Optimization techniques
-6. **Advanced Topics** - Tries, Heaps, Segment Trees
+The next question is whether a code has appeared before. A set records precisely that information. In Java, adding an existing value to a set returns false.
 
-## Resources I Recommend
+```java
+static Optional<String> firstRepeat(List<String> codes) {
+    Set<String> seen = new HashSet<>();
+    for (String code : codes) {
+        if (!seen.add(code)) {
+            return Optional.of(code);
+        }
+    }
+    return Optional.empty();
+}
+```
 
-- **LeetCode** - Practice problems with discussions
-- **GeeksforGeeks** - Detailed explanations
-- **NeetCode** - Structured roadmap
-- **"Cracking the Coding Interview"** - Classic book
+This example uses types from `java.util` and assumes non-null codes. With well-distributed hashes, the pass takes linear time on average. The set may store every distinct code. If the question changes to *where did this code first appear?*, keep a map from code to first index instead.
 
-## My Tips
+## Choose the next exercise
 
-- **Consistency > Intensity**: Solve 1-2 problems daily
-- **Understand patterns**: Don't just memorize solutions
-- **Explain aloud**: Teaching reinforces learning
-- **Track progress**: Use a spreadsheet or Notion
+1. Try an empty input, two adjacent duplicates and an input with no duplicates. Write down the expected result before running the code.
+2. Replace the set with a map and return both positions. Check that a third occurrence cannot overwrite the first index.
+3. Move to a queue for requests waiting in arrival order. Then use a queue to visit neighboring nodes in a graph one level at a time.
 
-Happy coding! 🚀
+For each exercise, describe what the structure remembers after one iteration. That statement gives you a way to check the next iteration and explain why the algorithm works.

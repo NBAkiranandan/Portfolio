@@ -90,7 +90,7 @@ export default function ResumeViewer() {
   // A new callback on each render rebuilds the text layer and clears search matches.
   const textReady = useCallback(() => rendered((v) => v + 1), [])
   const fullscreen = full || overlay
-  const w = Math.max(160, dimensions[0] - 36)
+  const w = Math.max(160, dimensions[0] - 26)
   const pageWidth = Math.round(
     fit === 'page'
       ? Math.min(w, (dimensions[1] - 38) * ratio)
@@ -129,7 +129,12 @@ export default function ResumeViewer() {
     const target = matches[hit < 0 ? 0 : hit % matches.length]
     if (target) {
       target.classList.add('found')
-      target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+      const view = viewport.current!
+      const box = view.getBoundingClientRect(),
+        match = target.getBoundingClientRect()
+      view.scrollTop += match.top - box.top - box.height / 2
+      if (match.left < box.left || match.right > box.right)
+        view.scrollLeft += match.left - box.left - 16
     }
   }, [query, hit, layer])
   async function toggle() {
@@ -153,20 +158,29 @@ export default function ResumeViewer() {
   }
   return (
     <div ref={shell} className={'pdf-lab ' + (fullscreen ? 'full' : '')}>
-      <div className="pdf-tools">
+      <div className="pdf-tools" role="group" aria-label="PDF controls">
+        <span className="sr-only" role="status">
+          {query &&
+            (count ? 'Match ' + (hit + 1) + ' of ' + count : 'No matches')}
+        </span>
         <label>
           <Search size={16} />
           <input
             type="search"
             aria-label="Search PDF"
             placeholder="Find text"
+            title="Enter for next, Shift + Enter for previous"
             value={query}
             onChange={(e) => {
               search(e.target.value)
               setHit(0)
             }}
             onKeyDown={(e) => {
-              if (e.key === 'Enter') setHit((i) => (i + 1) % Math.max(1, count))
+              if (e.key === 'Enter')
+                setHit(
+                  (i) =>
+                    (i + (e.shiftKey ? -1 : 1) + count) % Math.max(1, count),
+                )
             }}
           />
         </label>
@@ -174,6 +188,7 @@ export default function ResumeViewer() {
           <button
             onClick={() => setHit((i) => (i + 1) % Math.max(1, count))}
             aria-label="Next match"
+            disabled={!count}
           >
             {count ? hit + 1 : 0}/{count} ↓
           </button>
@@ -247,7 +262,7 @@ export default function ResumeViewer() {
                 devicePixelRatio={Math.min(
                   devicePixelRatio,
                   2,
-                  3600 / pageWidth,
+                  3000 / pageWidth,
                 )}
               />
             </div>

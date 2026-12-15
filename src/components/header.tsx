@@ -28,7 +28,7 @@ const links = {
   contact: 'Contact',
 }
 const modes = ['jarvis', 'ultron', 'vision']
-const display = ['J.A.R.V.I.S.', 'Ultron', 'Vision']
+const display = ['J.A.R.V.I.S.', 'ULTRON', 'VISION']
 const entries = [
   ['Show DevPilot', projects[0].id, projects[0].tagline],
   [
@@ -57,7 +57,7 @@ const entries = [
   ],
   ['Engineering projects', 'projects', 'DevPilot, OBCPMP and AVVJ Cart'],
   ...projects.slice(1).map((p) => [p.title, p.id, p.tagline]),
-  ['Technical writing', 'blog', 'Engineering guides and articles'],
+  ['Technical writing', 'blog', 'Engineering journal and study notes'],
   ...skillCategories.flatMap((c) =>
     c.skills.map((s) => [s.name, 'skills', s.context]),
   ),
@@ -129,7 +129,36 @@ export function Header() {
     dialog.current?.querySelector('input')?.focus()
   }
   function select(i: number) {
-    document.documentElement.dataset.mode = modes[i]
+    const root = document.documentElement
+    if (
+      root.dataset.mode !== modes[i] &&
+      !matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      root
+        .getAnimations()
+        .filter((a) => a.id === 'reconfigure')
+        .forEach((a) => a.cancel())
+      const style = getComputedStyle(root)
+      const from = {
+        '--gold': style.getPropertyValue('--gold'),
+        '--light': style.getPropertyValue('--light'),
+      }
+      root.dataset.mode = modes[i]
+      root.animate(
+        [
+          from,
+          {
+            '--gold': style.getPropertyValue('--gold'),
+            '--light': style.getPropertyValue('--light'),
+          },
+        ],
+        {
+          duration: 650,
+          easing: 'cubic-bezier(.2,.65,.24,1)',
+          id: 'reconfigure',
+        },
+      )
+    } else root.dataset.mode = modes[i]
     setMode(i)
     menu('')
     try {
@@ -140,13 +169,47 @@ export function Header() {
     setMode(
       Math.max(0, modes.indexOf(document.documentElement.dataset.mode || '')),
     )
+    // The reduced-motion list can change section heights after the browser's
+    // first fragment jump. Align once after hydration and local font layout.
+    const fragment = location.hash
+    const navigation = performance.getEntriesByType('navigation')[0] as
+      | PerformanceNavigationTiming
+      | undefined
+    let alignFrame = 0
+    const cancelAlignment = () => {
+      cancelAnimationFrame(alignFrame)
+      alignFrame = 0
+    }
+    const inputs = ['wheel', 'touchstart', 'pointerdown', 'keydown']
+    if (home && fragment && navigation?.type !== 'back_forward') {
+      inputs.forEach((type) =>
+        window.addEventListener(type, cancelAlignment, {
+          passive: true,
+          once: true,
+        }),
+      )
+      alignFrame = requestAnimationFrame(() => {
+        void document.fonts.ready.then(() => {
+          if (!alignFrame) return
+          alignFrame = requestAnimationFrame(() => {
+            if (location.hash === fragment)
+              document
+                .getElementById(fragment.slice(1))
+                ?.scrollIntoView({ behavior: 'instant' })
+          })
+        })
+      })
+    }
     const sections = Object.keys(links).map((id) => document.getElementById(id))
     function scroll() {
       if (home)
         mark(
           sections
             .filter(
-              (el) => el && el.getBoundingClientRect().top < innerHeight * 0.36,
+              (el) =>
+                el &&
+                el.getBoundingClientRect().top <
+                  Math.max(115, innerHeight * 0.32),
             )
             .pop()?.id || 'hero',
         )
@@ -169,12 +232,27 @@ export function Header() {
     window.addEventListener('portfolio-guide', assist)
     window.addEventListener('keydown', key)
     window.addEventListener('scroll', scroll)
+    window.addEventListener('resize', scroll)
     document.addEventListener('pointerdown', outside)
+    const observer = new IntersectionObserver((entries) =>
+      entries.forEach((entry) =>
+        entry.target.toggleAttribute('data-in', entry.isIntersecting),
+      ),
+    )
+    document
+      .querySelectorAll('.system,.machine')
+      .forEach((node) => observer.observe(node))
     scroll()
     return () => {
+      cancelAlignment()
+      inputs.forEach((type) =>
+        window.removeEventListener(type, cancelAlignment),
+      )
+      observer.disconnect()
       window.removeEventListener('portfolio-guide', assist)
       window.removeEventListener('keydown', key)
       window.removeEventListener('scroll', scroll)
+      window.removeEventListener('resize', scroll)
       document.removeEventListener('pointerdown', outside)
     }
   }, [home])
@@ -199,7 +277,8 @@ export function Header() {
             aria-label={me.name + ' home'}
           >
             <svg width="46" viewBox="0 0 52 40" fill="currentColor" aria-hidden>
-              <path d="M1 36 20 3h8L9 36Zm13 0 16-28 20 28H39L29 20l-3 6h4l4 6H22l-2 4Z" />
+              <path d="M1 36 20 3h8L9 36Z" />
+              <path d="M14 36 30 8 50 36H39L29 20l-3 6h4l4 6H22l-2 4Z" />
             </svg>
             <span>Akiranandan</span>
           </a>
@@ -244,7 +323,7 @@ export function Header() {
                   >
                     <i
                       style={{
-                        background: ['#e8be7f', '#f45c54', '#c7a2ff'][i],
+                        background: ['#e8be7f', '#38bdf8', '#ff5252'][i],
                       }}
                     />
                     {label}

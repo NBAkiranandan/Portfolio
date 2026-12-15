@@ -1,7 +1,7 @@
 import { Github, ArrowUpRight } from 'lucide-react'
 import { projects, siteConfig } from '@/data/portfolio'
 import { SectionHeader } from './motion'
-import { Pipeline, Matrix, Cart } from './project-visual'
+import { Pipeline, Institution, Cart } from './project-visual'
 
 const records = [
   [
@@ -14,7 +14,7 @@ const records = [
     'OBCPMP',
     'How can departments trace course outcomes across syllabus revisions?',
     'I led development of Aditya University’s curriculum planning portal. Role-specific React views share a JWT-protected Express API for syllabus versions, outcome mapping and reporting.',
-    Matrix,
+    Institution,
   ],
   [
     'AVVJ Cart',

@@ -23,12 +23,18 @@ export function Education() {
               </small>
               <h3>{job.role}</h3>
               <p>{job.projectTitle}</p>
-              <ul>
-                {job.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
+              <details>
+                <summary>Internship contributions</summary>
+                <ul>
+                  {job.highlights.map((h) => (
+                    <li key={h}>{h}</li>
+                  ))}
+                </ul>
+              </details>
               <div className="work-links">
+                <a href="#outcome-based-curriculum-portal">
+                  Explore architecture ↗
+                </a>
                 <a href={job.live}>Live application ↗</a>
                 <a href={job.github}>GitHub ↗</a>
               </div>

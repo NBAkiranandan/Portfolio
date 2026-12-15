@@ -22,6 +22,7 @@ export function Contact() {
   const [copiedEmail, setCopiedEmail] = useState(false)
   const [copiedPhone, setCopiedPhone] = useState(false)
   const [copiedDraft, setCopiedDraft] = useState(false)
+  const [handoff, setHandoff] = useState(false)
   const [validationError, setValidationError] = useState('')
 
   const copyText = async (value: string, setter: (v: boolean) => void) => {
@@ -30,7 +31,9 @@ export function Contact() {
       setter(true)
       setTimeout(() => setter(false), 2000)
     } catch {
-      setValidationError('Clipboard unavailable. Select and copy the text manually.')
+      setValidationError(
+        'Clipboard unavailable. Select and copy the text manually.',
+      )
     }
   }
 
@@ -42,13 +45,16 @@ export function Contact() {
   const handleOpenMailClient = (e: React.FormEvent) => {
     e.preventDefault()
     if (!subject.trim() || !message.trim()) {
-      setValidationError('Please enter both a subject and a message before opening your mail client.')
+      setValidationError(
+        'Please enter both a subject and a message before opening your mail client.',
+      )
       return
     }
     setValidationError('')
     const mailtoUrl = `mailto:${siteConfig.email}?subject=${encodeURIComponent(
-      subject.trim()
+      subject.trim(),
     )}&body=${encodeURIComponent(buildDraftBody())}`
+    setHandoff(true)
     window.location.href = mailtoUrl
   }
 
@@ -173,7 +179,9 @@ export function Contact() {
                     <p className="font-mono text-[11px] uppercase tracking-wider text-quiet">
                       GitHub
                     </p>
-                    <p className="text-sm font-medium text-ink">{siteConfig.githubHandle}</p>
+                    <p className="text-sm font-medium text-ink">
+                      {siteConfig.githubHandle}
+                    </p>
                   </div>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-quiet group-hover:text-accentink transition-colors" />
@@ -193,7 +201,9 @@ export function Contact() {
                     <p className="font-mono text-[11px] uppercase tracking-wider text-quiet">
                       LinkedIn
                     </p>
-                    <p className="text-sm font-medium text-ink">{siteConfig.linkedinHandle}</p>
+                    <p className="text-sm font-medium text-ink">
+                      {siteConfig.linkedinHandle}
+                    </p>
                   </div>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-quiet group-hover:text-accentink transition-colors" />
@@ -207,7 +217,9 @@ export function Contact() {
                   <p className="font-mono text-[11px] uppercase tracking-wider text-quiet">
                     Location
                   </p>
-                  <p className="text-sm font-medium text-ink">{siteConfig.location}</p>
+                  <p className="text-sm font-medium text-ink">
+                    {siteConfig.location}
+                  </p>
                 </div>
               </div>
             </div>
@@ -215,12 +227,18 @@ export function Contact() {
             {/* Availability card */}
             <div className="rounded-xl border border-ink/[0.08] bg-panel p-5 space-y-3">
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-accentink">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
+                <span
+                  className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+                  aria-hidden="true"
+                />
                 <span>Current Focus &amp; Availability</span>
               </div>
               <ul className="space-y-2">
                 {siteConfig.availability.map((item) => (
-                  <li key={item} className="flex items-start gap-2.5 text-xs sm:text-sm text-quiet">
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-quiet"
+                  >
                     <span className="mt-2 h-1 w-1 rounded-full bg-emerald-400/70 shrink-0" />
                     <span>{item}</span>
                   </li>
@@ -232,6 +250,7 @@ export function Contact() {
           {/* Right: Honest Direct Mail Composer */}
           <Reveal delay={0.1} className="lg:col-span-7">
             <form
+              onInput={() => setHandoff(false)}
               onSubmit={handleOpenMailClient}
               className="rounded-2xl border border-ink/[0.09] bg-panel p-6 sm:p-8 space-y-5"
               noValidate
@@ -242,8 +261,12 @@ export function Contact() {
                     Compose a Direct Email
                   </h3>
                   <p className="text-xs text-quiet mt-0.5">
-                    Draft your message here to launch your email client pre-addressed to{' '}
-                    <span className="font-mono text-ink">{siteConfig.email}</span>.
+                    Draft your message here to launch your email client
+                    pre-addressed to{' '}
+                    <span className="font-mono text-ink">
+                      {siteConfig.email}
+                    </span>
+                    .
                   </p>
                 </div>
                 <span className="font-mono text-[11px] rounded border border-ink/[0.08] bg-basepage px-2.5 py-1 text-quiet">
@@ -305,6 +328,12 @@ export function Contact() {
                 />
               </div>
 
+              {handoff && !validationError && (
+                <p role="status">
+                  Finish sending in your email app. If it didn’t open, copy the
+                  draft below.
+                </p>
+              )}
               {validationError && (
                 <p className="font-mono text-xs text-amber-400" role="alert">
                   {validationError}

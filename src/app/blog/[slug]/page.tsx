@@ -1,12 +1,14 @@
 import { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
-import Image from 'next/image'
-import { Calendar, Clock, ChevronLeft } from 'lucide-react'
+import { ReadingTools } from '@/components/journal'
+import { siteConfig } from '@/data/portfolio'
+import { Clock, ChevronLeft } from 'lucide-react'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
-import { getPostData, getAllPostSlugs } from '@/lib/blog'
+import { getPostData, getAllPostSlugs, getSortedPostsData } from '@/lib/blog'
 
+export const dynamicParams = false
 interface Props {
   params: Promise<{ slug: string }>
 }
@@ -34,7 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: post.title,
       description: post.excerpt,
       type: 'article',
-      publishedTime: post.date,
+      publishedTime: post.date || undefined,
+      authors: [siteConfig.name],
       tags: post.tags,
     },
     twitter: {
@@ -85,17 +88,8 @@ export default async function BlogPostPage({ params }: Props) {
 
             <div className="mt-5 flex flex-wrap items-center gap-5 font-mono text-xs text-quiet">
               <span className="inline-flex items-center gap-1.5">
-                <Calendar
-                  className="h-3.5 w-3.5 text-accentink/80"
-                  aria-hidden="true"
-                />
-                <time dateTime={post.date}>
-                  {new Date(post.date).toLocaleDateString('en-US', {
-                    month: 'long',
-                    day: 'numeric',
-                    year: 'numeric',
-                  })}
-                </time>
+                {siteConfig.name}
+                {post.date && <time dateTime={post.date}>{post.date}</time>}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Clock
@@ -107,23 +101,29 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
           </header>
 
-          {post.coverImage && (
-            <div className="mb-10 rounded-xl overflow-hidden border border-ink/[0.08]">
-              <Image
-                src={post.coverImage}
-                alt={post.title}
-                width={1200}
-                height={630}
-                className="w-full h-auto"
-              />
-            </div>
-          )}
+          <ReadingTools headings={post.headings} />
 
           <div
             className="prose-editorial"
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
 
+          {getSortedPostsData()
+            .filter(
+              (p) =>
+                p.slug !== post.slug &&
+                p.tags.some((t) => post.tags.includes(t)),
+            )
+            .slice(0, 2)
+            .map((p) => (
+              <Link
+                className="related-log"
+                key={p.slug}
+                href={'/blog/' + p.slug}
+              >
+                Related · {p.title} ↗
+              </Link>
+            ))}
           <hr className="my-12 border-ink/[0.08]" />
 
           <nav

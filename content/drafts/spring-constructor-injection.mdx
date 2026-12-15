@@ -1,0 +1,49 @@
+---
+status: draft
+title: Who builds the dependency in Spring Boot?
+excerpt: Use a small course lookup to separate constructor injection from the work of the Spring container.
+tags: [Java, Spring Boot, Fundamentals]
+---
+
+A course lookup needs a way to read titles. If the lookup creates a database client inside its method, even a simple test of its missing-title behavior may require a database. Move that decision into the constructor and the test gets much smaller.
+
+## Describe the dependency
+
+```java
+interface Titles {
+    Optional<String> find(String code);
+}
+
+@Service
+class CourseLookup {
+    private final Titles titles;
+
+    CourseLookup(Titles titles) {
+        this.titles = titles;
+    }
+
+    String display(String code) {
+        return titles.find(code).orElse("Unknown course");
+    }
+}
+```
+
+The example uses Java’s Optional and Spring’s Service annotation. The caller supplies a Titles implementation. That is constructor injection. The lookup owns the display rule and knows nothing about where titles are stored.
+
+## Try it without the container
+
+```java
+Titles empty = code -> Optional.empty();
+CourseLookup lookup = new CourseLookup(empty);
+assertEquals("Unknown course", lookup.display("CS101"));
+```
+
+Inside a JUnit test, a lambda is enough because Titles has one abstract method. A second test can return a known title and verify that the fallback does not overwrite it.
+
+## What Spring changes
+
+In a Spring Boot application, component scanning can register CourseLookup as a bean. With a single constructor, Spring can resolve its parameter without an explicit Autowired annotation. A matching Titles bean still has to exist. For example, a configuration class could supply one through a Bean method.
+
+This shift in responsibility for assembling objects is an example of inversion of control. If two candidate beans implement Titles, give Spring a reason to choose one, such as a qualifier. A passing unit test alone cannot tell you whether the application context can resolve that choice.
+
+[Spring reference on dependency injection](https://docs.spring.io/spring-framework/reference/core/beans/dependencies/factory-collaborators.html)

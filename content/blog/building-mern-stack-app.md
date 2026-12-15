@@ -1,87 +1,54 @@
 ---
-title: 'Building a Full-Stack MERN Application from Scratch'
-date: '2024-11-28'
-excerpt: 'Complete walkthrough of building a production-ready MERN stack application with authentication, database design, and deployment.'
-tags: ['MERN', 'Full-Stack', 'React', 'Node.js', 'MongoDB']
-readTime: '8 min read'
+title: Setting up a MERN application
+status: published
+excerpt: Separate a React client from an Express API, connect MongoDB and check what happens when startup fails.
+tags: [React, Node.js, MongoDB, Fundamentals]
 ---
 
-# Building a Full-Stack MERN Application from Scratch
+The first useful milestone for a MERN application is a page that can request one record from a local API. The browser needs a URL for that API. Only the server needs the database connection string.
 
-In this post, I'll walk you through building a complete MERN (MongoDB, Express, React, Node.js) application.
+## Split the project
 
-## Project Structure
-
-```
-mern-app/
-├── client/          # React frontend
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── hooks/
-│   │   └── utils/
-│   └── package.json
-├── server/          # Node.js/Express backend
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   ├── middleware/
-│   └── package.json
-└── package.json     # Root package.json for scripts
-```
-
-## Backend Setup
-
-### 1. Initialize and Install Dependencies
-
-```bash
-mkdir server && cd server
-npm init -y
-npm install express mongoose cors dotenv jsonwebtoken bcryptjs
-npm install -D nodemon typescript @types/node @types/express
-```
-
-### 2. Database Connection
-
-```typescript
-// server/config/db.ts
-import mongoose from 'mongoose'
-
-export const connectDB = async () => {
-  try {
-    await mongoose.connect(process.env.MONGO_URI!)
-    console.log('MongoDB connected')
-  } catch (error) {
-    console.error('DB connection error:', error)
-    process.exit(1)
-  }
-}
-```
-
-## Frontend Setup
-
-### 1. Create React App with Vite
+Keep the React project under `client/` and the Express application under `server/`. Inside the server, put database setup in one module and routes in another. This gives the two processes independent dependencies and makes it easier to identify which process produced an error.
 
 ```bash
 npm create vite@latest client -- --template react-ts
-cd client
-npm install
-npm install axios react-router-dom @tanstack/react-query
+mkdir server
+cd server
+npm init -y
+npm install express mongoose
 ```
 
-## Key Features to Implement
+The server example below uses a Node.js ES module. Save it as `server/index.mjs` and provide a MongoDB connection string through the server environment.
 
-- **Authentication**: JWT-based auth with refresh tokens
-- **Protected Routes**: Role-based access control
-- **Error Handling**: Centralized error handling middleware
-- **Validation**: Input validation with Zod or Joi
-- **Testing**: Unit tests with Jest, integration tests with Supertest
+## Connect before listening
 
-## Deployment
+```javascript
+import express from 'express'
+import mongoose from 'mongoose'
 
-- **Frontend**: Vercel or Netlify
-- **Backend**: Railway, Render, or AWS
-- **Database**: MongoDB Atlas
-- **Environment Variables**: Configure in platform dashboards
+const uri = process.env.MONGO_URI
+if (!uri) throw new Error('Missing MONGO_URI')
+await mongoose.connect(uri)
 
-This architecture scales well and follows industry best practices.
+const app = express()
+const Course = mongoose.model('Course', { title: String })
+app.get('/api/course', async (req, res, next) => {
+  try {
+    const course = await Course.findOne().select('title').lean()
+    if (!course) return res.status(404).json({ error: 'No course' })
+    res.json(course)
+  } catch (error) {
+    next(error)
+  }
+})
+app.listen(3000, '127.0.0.1')
+```
+
+Run `node index.mjs` from the server directory. Waiting for the initial connection before listening separates a startup failure from a successful query that found no records. The example reads one arbitrary document. A real course selector would need a specific identifier.
+
+## Check each boundary
+
+First open `http://127.0.0.1:3000/api/course` directly. An empty collection should give a 404 response with the message above. Add a sample course to the local courses collection and repeat the request.
+
+For the React client, configure the Vite development proxy to forward `/api` to the local server. Fetch `/api/course` and check the response status before displaying the title. Keep the loading, empty and failed states distinct. Otherwise an unavailable server can look like a perfectly valid empty course list.

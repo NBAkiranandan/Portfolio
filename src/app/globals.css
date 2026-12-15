@@ -131,11 +131,11 @@
 .prose-editorial code {
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 0.875em;
-  background: rgba(220, 170, 91, 0.1);
+  background: rgb(var(--aura) / .1);
   color: var(--gold);
   padding: 0.15rem 0.4rem;
   border-radius: 0.25rem;
-  border: 1px solid rgba(220, 170, 91, 0.2);
+  border: 1px solid rgb(var(--aura) / .2);
 }
 
 .prose-editorial pre {

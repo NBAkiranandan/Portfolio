@@ -59,7 +59,11 @@ export function ResumeSection() {
             <PDF />
           ) : (
             <div className="doc-body">
-              <div className="doc-nav">
+              <div
+                className="doc-nav"
+                role="group"
+                aria-label="Dossier sections"
+              >
                 {tabs.map((t, i) => (
                   <button
                     key={t}
@@ -111,7 +115,9 @@ export function ResumeSection() {
                       <h4>
                         {exp.role} · {exp.organization}
                       </h4>
-                      <p>{exp.projectTitle}</p>
+                      <a href="#outcome-based-curriculum-portal">
+                        {exp.projectTitle} ↗
+                      </a>
                       <ul>
                         {exp.highlights.map((h) => (
                           <li key={h}>{h}</li>
@@ -124,7 +130,22 @@ export function ResumeSection() {
                   skillCategories.map((c) => (
                     <div key={c.id}>
                       <h4>{c.title}</h4>
-                      <p>{c.skills.map((s) => s.name).join(' · ')}</p>
+                      <div className="skill-links">
+                        {c.skills.map((s) => (
+                          <a
+                            key={s.name}
+                            href="#skills"
+                            onClick={() => {
+                              try {
+                                sessionStorage.setItem('skill', s.name)
+                              } catch {}
+                              window.dispatchEvent(new Event('guide-skill'))
+                            }}
+                          >
+                            {s.name}
+                          </a>
+                        ))}
+                      </div>
                     </div>
                   ))}
                 {tab === 3 &&
@@ -134,6 +155,7 @@ export function ResumeSection() {
                         <a href={'#' + p.id}>{p.title} ↗</a>
                       </h4>
                       <p>{p.longDescription}</p>
+                      <small>{p.tech.join(' · ')}</small>
                     </div>
                   ))}
                 {tab === 4 && (

@@ -197,6 +197,7 @@ export function Skills() {
                     className={'branch ' + (left ? 'left' : 'right')}
                     style={{ top: level + '%' }}
                     data-active={selected === n.label}
+                    data-linked={neighbors.includes(n.label)}
                   >
                     <button
                       onClick={() => select(n.label)}
@@ -212,7 +213,7 @@ export function Skills() {
                   </div>
                 )
               })}
-              <div className="junction" aria-hidden>
+              <div key={selected} className="junction" aria-hidden>
                 <Mark name={selected} />
               </div>
             </div>

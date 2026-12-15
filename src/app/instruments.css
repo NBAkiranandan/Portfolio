@@ -195,77 +195,6 @@ main.pt-28 [class*='rounded'] {
   color: var(--gold);
   line-height: 1.65;
 }
-.stages {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 27px 16px;
-  margin: 30px 0;
-}
-.stages button {
-  position: relative;
-  min-width: 0;
-  padding: 20px 8px 12px;
-  text-align: left;
-  border: 1px solid var(--edge);
-  background: rgb(var(--page));
-  font: 12px var(--mono);
-}
-.stages button svg {
-  margin-bottom: 12px;
-}
-.stages button sup {
-  position: absolute;
-  right: 8px;
-  top: 13px;
-  font-size: 10px;
-  color: var(--quiet);
-}
-.stages button:nth-child(n + 5) {
-  grid-row: 2;
-}
-.stages button:nth-child(5) {
-  grid-column: 4;
-}
-.stages button:nth-child(6) {
-  grid-column: 3;
-}
-.stages button:nth-child(7) {
-  grid-column: 2;
-}
-.stages button:nth-child(8) {
-  grid-column: 1;
-}
-.stages button:not(:last-child):after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  width: 18px;
-  height: 1px;
-  background: var(--edge);
-}
-.stages button:nth-child(n + 5):after {
-  left: auto;
-  right: 100%;
-}
-.stages button:nth-child(4):after {
-  left: 50%;
-  top: 100%;
-  width: 1px;
-  height: 29px;
-}
-.stages button[data-past='true']:after,
-.stages button[aria-pressed='true']:after {
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  background-size: 200% 100%;
-  animation: stream 1.25s linear 3;
-}
-.stages button:nth-child(n + 5):after {
-  animation-direction: reverse;
-}
-.stages button:nth-child(4):after {
-  background: var(--gold);
-}
 .readout {
   min-height: 122px;
 }
@@ -285,7 +214,7 @@ main.pt-28 [class*='rounded'] {
 .outcome-based-curriculum-portal {
   grid-template-columns: minmax(0, 1fr) 42%;
 }
-.matrix {
+.twin {
   grid-row: 1;
   grid-column: 1;
   background: repeating-linear-gradient(
@@ -311,29 +240,6 @@ main.pt-28 [class*='rounded'] {
   border-bottom: 1px solid var(--edge);
   font-size: 13px;
   padding: 10px 12px;
-}
-.mapping {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 4px;
-  margin-bottom: 20px;
-}
-.mapping > * {
-  padding: 9px 0;
-  text-align: center;
-  color: var(--quiet);
-  font: 12px var(--mono);
-}
-.mapping button {
-  background: rgb(var(--ink) / 0.05);
-  border: 1px solid transparent;
-}
-.mapping button[data-line='true'] {
-  background: rgb(var(--accentink) / 0.11);
-  color: var(--gold);
-}
-.mapping button[aria-pressed='true'] {
-  border-color: var(--gold);
 }
 .receipt {
   padding: 18px 0;
@@ -675,7 +581,7 @@ main.pt-28 [class*='rounded'] {
   height: 16px;
 }
 .pdf-window .found {
-  background: #ffb21d99;
+  background: rgb(var(--aura) / 0.46);
 }
 @keyframes stream {
   to {
@@ -708,20 +614,6 @@ main.pt-28 [class*='rounded'] {
   .diagram {
     padding: 20px;
   }
-  .stages {
-    gap: 18px 10px;
-  }
-  .stages button {
-    font-size: 11px;
-    padding-inline: 4px;
-  }
-  .stages button:not(:last-child):after {
-    width: 12px;
-  }
-  .stages button:nth-child(4):after {
-    width: 1px;
-    height: 20px;
-  }
   .branch button {
     font-size: 12px;
     padding: 11px 8px;
@@ -741,7 +633,7 @@ main.pt-28 [class*='rounded'] {
     grid-template-columns: 1fr;
     gap: 24px;
   }
-  .matrix {
+  .twin {
     grid-row: auto;
   }
   .diagram {
@@ -852,27 +744,6 @@ main.pt-28 [class*='rounded'] {
   .diagram small,
   .record small {
     font-size: 10px;
-  }
-  .stages {
-    gap: 16px 6px;
-  }
-  .stages button {
-    font-size: 10px;
-    padding: 12px 3px;
-  }
-  .stages button sup {
-    font-size: 8px;
-    right: 4px;
-  }
-  .stages button svg {
-    width: 17px;
-  }
-  .stages button:not(:last-child):after {
-    width: 7px;
-  }
-  .stages button:nth-child(4):after {
-    width: 1px;
-    height: 17px;
   }
   .role-keys {
     gap: 4px;
