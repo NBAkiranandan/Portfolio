@@ -1,12 +1,12 @@
 {
   "name": "NBAkiranandan Portfolio",
   "short_name": "NBA",
-  "description": "Portfolio of NBAkiranandan — Full-stack MERN developer, DSA practitioner, and Flutter explorer.",
+  "description": "Portfolio of NBAkiranandan — Full-stack web apps, Java backends and AI systems.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#060807",
-  "theme_color": "#10b981",
-  "orientation": "portrait-primary",
+  "background_color": "#0b0b0c",
+  "theme_color": "#0b0b0c",
+
   "categories": ["portfolio", "developer", "technology"],
   "lang": "en",
   "dir": "ltr"

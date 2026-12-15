@@ -236,7 +236,7 @@ export const projects: ProjectItem[] = [
       'Building a full-stack platform with a Next.js/React frontend, Java Spring Boot backend, and PostgreSQL database—implementing Retrieval-Augmented Generation (RAG) to index source code and retrieve repository context while exploring Agentic AI workflows for intelligent repository analysis.',
     longDescription:
       'DevPilot is an AI-powered GitHub repository analysis platform currently in active development. It indexes GitHub source code and uses Retrieval-Augmented Generation (RAG) alongside Agentic AI exploration to retrieve relevant repository context and generate code-aware responses on top of a Next.js/React frontend, Java Spring Boot backend, and PostgreSQL database.',
-    tech: ['Next.js', 'React', 'Java', 'Spring Boot', 'PostgreSQL', 'RAG', 'Agentic AI'],
+    tech: ['Next.js', 'React', 'Java', 'Spring Boot', 'PostgreSQL', 'pgvector', 'RAG', 'Agentic AI'],
     features: [
       'Indexes GitHub source code to help developers understand unfamiliar codebases',
       'Retrieval-Augmented Generation (RAG) pipeline for relevant repository context',
@@ -248,7 +248,7 @@ export const projects: ProjectItem[] = [
       'Next.js & React frontend communicating with Java Spring Boot REST APIs',
       'PostgreSQL persistence paired with RAG context retrieval & Agentic AI flows',
     ],
-    github: 'https://github.com/NBAkiranandan',
+    github: 'https://github.com/NBAkiranandan/devpilot',
     live: null,
     featured: false,
   },
@@ -308,7 +308,7 @@ export const projects: ProjectItem[] = [
       'Developed a Java Swing desktop application integrated with a relational SQL database via JDBC, applying Object-Oriented Programming principles—encapsulation, inheritance, and modular class design—to support product browsing, cart management, and order processing workflows.',
     longDescription:
       'A Java-based desktop shopping application built with Java Swing and backed by a relational SQL database through JDBC. Implements product management, interactive shopping cart operations, and order processing workflows structured around OOP principles including encapsulation, inheritance, and modular class design.',
-    tech: ['Java', 'Java Swing', 'JDBC', 'SQL', 'OOP'],
+    tech: ['Java', 'Java Swing', 'JDBC', 'SQL', 'MySQL', 'OOP'],
     features: [
       'Interactive Java Swing GUI for browsing products and managing cart contents',
       'Product management, item selection, and shopping cart operations',

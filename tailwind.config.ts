@@ -11,22 +11,37 @@ const config: Config = {
     extend: {
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        display: ['var(--font-space-grotesk)', 'var(--font-inter)', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+        display: [
+          'var(--font-space-grotesk)',
+          'var(--font-inter)',
+          'system-ui',
+          'sans-serif',
+        ],
+        mono: [
+          'var(--font-jetbrains-mono)',
+          'ui-monospace',
+          'SFMono-Regular',
+          'monospace',
+        ],
       },
       colors: {
+        basepage: 'rgb(var(--page) / <alpha-value>)',
+        panel: 'rgb(var(--panel) / <alpha-value>)',
+        ink: 'rgb(var(--ink) / <alpha-value>)',
+        quiet: 'var(--quiet)',
+        accentink: 'rgb(var(--accentink) / <alpha-value>)',
         obsidian: '#060807',
         surface: {
           1: '#0B0F0D',
           2: '#101613',
           3: '#151D19',
         },
-        emerald: {
-          350: '#5eead4',
-          400: '#34d399',
-          500: '#10b981',
-          600: '#059669',
-        },
+        emerald: Object.fromEntries(
+          [50, 100, 200, 300, 350, 400, 500, 600, 700, 800, 900].map((n) => [
+            n,
+            'rgb(var(--accentink) / <alpha-value>)',
+          ]),
+        ),
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',

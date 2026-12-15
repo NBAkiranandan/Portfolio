@@ -1,166 +1,247 @@
 'use client'
+import { useState, useRef, useEffect } from 'react'
+import { skillCategories, projects } from '@/data/portfolio'
+import { SectionHeader } from './motion'
+import { useInView } from 'framer-motion'
+import {
+  Sparkles,
+  Database,
+  Network,
+  Workflow,
+  Bot,
+  Boxes,
+  Braces,
+  Monitor,
+  Layers,
+} from 'lucide-react'
 
-import { useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Code2, Globe, Server, Sparkles, Database, Cpu } from 'lucide-react'
-import { skillCategories } from '@/data/portfolio'
-import { SectionHeader, Reveal, EASE_OUT_EXPO } from './motion'
-
-const categoryIcons: Record<string, React.ComponentType<{ className?: string }>> = {
-  languages: Code2,
-  frontend: Globe,
-  backend: Server,
-  ai: Sparkles,
-  databases: Database,
-  'tools-cs': Cpu,
+const logos: Record<string, string> = {
+  Java: 'openjdk',
+  'C++': 'cplusplus',
+  Python: 'python',
+  JavaScript: 'javascript',
+  TypeScript: 'typescript',
+  'React.js': 'react',
+  'Next.js': 'nextdotjs',
+  HTML: 'html5',
+  CSS: 'css3',
+  'Tailwind CSS': 'tailwindcss',
+  'Spring Boot': 'springboot',
+  'Node.js': 'nodedotjs',
+  'Express.js': 'express',
+  PostgreSQL: 'postgresql',
+  MongoDB: 'mongodb',
+  Git: 'git',
+  GitHub: 'github',
+  Postman: 'postman',
+}
+function Mark({ name }: { name: string }) {
+  const glyph = logos[name]
+  if (glyph)
+    return (
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+        <use href={'/technologies.svg#' + glyph} />
+      </svg>
+    )
+  const Icon =
+    (
+      {
+        SQL: Database,
+        DBMS: Database,
+        'REST APIs': Workflow,
+        'Agentic AI': Bot,
+        'AI Integration': Sparkles,
+        'Operating Systems': Monitor,
+        'Computer Networks': Network,
+        OOP: Boxes,
+        DSA: Braces,
+      } as Record<string, typeof Network>
+    )[name] || Layers
+  return <Icon aria-hidden="true" />
 }
 
-const shortLabels: Record<string, string> = {
-  languages: 'Languages',
-  frontend: 'Frontend',
-  backend: 'Backend',
-  ai: 'AI & RAG',
-  databases: 'Databases',
-  'tools-cs': 'Tools & CS',
+const records = skillCategories.flatMap((c) =>
+  c.skills.map((s) => ({
+    ...s,
+    domain: c.id,
+    label: s.name.includes('(RAG)') ? 'RAG' : s.name,
+  })),
+)
+const relationships = [
+  ['Java', 'Spring Boot', 'REST APIs', 'PostgreSQL', 'SQL'],
+  ['Java', 'OOP', 'SQL', 'DBMS'],
+  [
+    'React.js',
+    'Next.js',
+    'TypeScript',
+    'Tailwind CSS',
+    'CSS',
+    'HTML',
+    'JavaScript',
+  ],
+  ['Node.js', 'Express.js', 'REST APIs', 'MongoDB', 'DBMS'],
+  ['RAG', 'Agentic AI', 'AI Integration', 'Python', 'PostgreSQL'],
+  ['Git', 'GitHub', 'Postman', 'REST APIs', 'Computer Networks'],
+  ['C++', 'DSA', 'OOP', 'Operating Systems', 'Computer Networks'],
+]
+function related(name: string) {
+  return Array.from(
+    new Set(relationships.filter((g) => g.includes(name)).flat()),
+  ).filter((n) => n !== name)
 }
-
+const usage: Record<string, string[]> = {
+  'REST APIs': ['devpilot', 'outcome-based-curriculum-portal'],
+  'React.js': ['devpilot', 'outcome-based-curriculum-portal'],
+  'AI Integration': ['devpilot'],
+  GitHub: ['devpilot'],
+  SQL: ['devpilot', 'avvj-cart'],
+}
 export function Skills() {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all')
-
-  const visibleCategories =
-    selectedCategory === 'all'
-      ? skillCategories
-      : skillCategories.filter((cat) => cat.id === selectedCategory)
-
+  const [selected, select] = useState('Spring Boot')
+  useEffect(() => {
+    function jump() {
+      try {
+        const query = sessionStorage.getItem('skill')
+        sessionStorage.removeItem('skill')
+        const match = records.find((r) => r.name === query)
+        if (match) select(match.label)
+      } catch {}
+    }
+    jump()
+    window.addEventListener('guide-skill', jump)
+    return () => window.removeEventListener('guide-skill', jump)
+  }, [])
+  const [list, toggle] = useState(false)
+  const [reduced, setReduced] = useState(false)
+  useEffect(() => {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)')
+    const update = () => setReduced(preference.matches)
+    update()
+    preference.addEventListener('change', update)
+    return () => preference.removeEventListener('change', update)
+  }, [])
+  const graph = useRef<HTMLDivElement>(null)
+  const visible = useInView(graph)
+  const skill = records.find((r) => r.label === selected)!
+  const category = skillCategories.find((c) => c.id === skill.domain)!
+  const neighbors = related(selected)
+  const matches = projects.filter(
+    (p) => p.tech.includes(selected) || usage[selected]?.includes(p.id),
+  )
+  const cluster = records.filter((r) => r.domain === category.id)
+  const simple = list || reduced
   return (
-    <section
-      id="skills"
-      className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 border-t border-white/[0.06] bg-[#0b0f0d]/50"
-      aria-labelledby="skills-heading"
-    >
-      <div className="mx-auto max-w-7xl">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-14">
-          <div className="[&>div]:mb-0">
-            <SectionHeader
-              index="02"
-              label="Technical Skills"
-              title="Languages, Frameworks, AI & Databases"
-              description="Technologies and computer science fundamentals across Next.js/React, Java Spring Boot, Node.js, RAG & Agentic AI, PostgreSQL, and MongoDB."
-              id="skills-heading"
-            />
-          </div>
-
-          <Reveal
-            delay={0.1}
-            className="flex flex-wrap gap-1.5 rounded-xl border border-white/[0.08] bg-[#060807] p-1.5 self-start"
+    <section className="module" id="skills">
+      <div className="wrap">
+        <div className="between workhead">
+          <SectionHeader
+            index="02"
+            label="Engineering intelligence"
+            title="Knowledge map"
+          />
+          <button
+            className="line-btn"
+            aria-pressed={!!simple}
+            disabled={!!reduced}
+            onClick={() => toggle(!list)}
           >
-            <FilterButton
-              active={selectedCategory === 'all'}
-              onClick={() => setSelectedCategory('all')}
-              label="All"
-            />
-            {skillCategories.map((cat) => (
-              <FilterButton
-                key={cat.id}
-                active={selectedCategory === cat.id}
-                onClick={() => setSelectedCategory(cat.id)}
-                label={shortLabels[cat.id] || cat.title}
-              />
-            ))}
-          </Reveal>
+            {reduced ? 'List view' : simple ? 'Show map' : 'Show list'}　⇄
+          </button>
         </div>
-
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={selectedCategory}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.25, ease: EASE_OUT_EXPO }}
-            className="space-y-6"
-          >
-            {visibleCategories.map((category) => {
-              const Icon = categoryIcons[category.id] || Code2
-
-              return (
-                <div
-                  key={category.id}
-                  className="rounded-xl border border-white/[0.08] bg-[#060807]/90 p-6 sm:p-7"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-5 mb-6 border-b border-white/[0.07]">
-                    <div className="flex items-center gap-3.5">
-                      <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-emerald-500/25 bg-emerald-500/10 text-emerald-400">
-                        <Icon className="h-4 w-4" aria-hidden="true" />
-                      </div>
-                      <div>
-                        <h3 className="font-display text-lg font-semibold text-[#f2f5f3]">
-                          {category.title}
-                        </h3>
-                        <p className="text-xs sm:text-sm text-[#7c8781]">{category.subtitle}</p>
-                      </div>
-                    </div>
-                    <span className="font-mono text-xs text-[#64706a] self-start sm:self-center">
-                      {category.skills.length} items
-                    </span>
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-                    {category.skills.map((skill) => (
-                      <div
-                        key={skill.name}
-                        className="group flex flex-col justify-between rounded-lg border border-white/[0.06] bg-[#0b0f0d] px-4 py-3.5 hover:border-emerald-500/35 hover:bg-[#101613] transition-colors duration-200"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-medium text-sm text-[#f2f5f3] group-hover:text-emerald-300 transition-colors">
-                            {skill.name}
-                          </span>
-                          <span
-                            className="h-1.5 w-1.5 rounded-full bg-white/15 group-hover:bg-emerald-400 transition-colors shrink-0"
-                            aria-hidden="true"
-                          />
-                        </div>
-                        <span className="mt-1.5 font-mono text-[11px] text-[#7c8781] leading-snug">
-                          {skill.context}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
+        <div
+          className="domains"
+          role="group"
+          aria-label="Engineering disciplines"
+        >
+          {skillCategories.map((c, i) => (
+            <button
+              key={c.id}
+              aria-pressed={c.id === skill.domain}
+              onClick={() =>
+                select(records.find((r) => r.domain === c.id)!.label)
+              }
+            >
+              <small>0{i + 1}</small>
+              {c.title}
+            </button>
+          ))}
+        </div>
+        <div className="knowledge">
+          <div
+            ref={graph}
+            className={'graph ' + (simple ? 'simple' : '')}
+            data-visible={visible}
+            onPointerMove={(e) => {
+              if (simple || e.pointerType !== 'mouse') return
+              const b = e.currentTarget.getBoundingClientRect()
+              e.currentTarget.style.setProperty(
+                '--turn',
+                ((e.clientX - b.left - b.width / 2) / b.width) * 9 + 'deg',
               )
-            })}
-          </motion.div>
-        </AnimatePresence>
+            }}
+            onPointerLeave={(e) =>
+              e.currentTarget.style.removeProperty('--turn')
+            }
+          >
+            <div key={category.id} className="tree">
+              {cluster.map((n, i) => {
+                const count = Math.ceil(cluster.length / 2),
+                  left = i < count
+                const y = left
+                  ? ((i + 0.5) / count) * 100
+                  : ((i - count + 0.5) / (cluster.length - count)) * 100
+                const level = Math.round(y * 10) / 10
+                return (
+                  <div
+                    key={n.name}
+                    className={'branch ' + (left ? 'left' : 'right')}
+                    style={{ top: level + '%' }}
+                    data-active={selected === n.label}
+                  >
+                    <button
+                      onClick={() => select(n.label)}
+                      aria-pressed={selected === n.label}
+                      title={n.name}
+                    >
+                      <Mark name={n.label} />
+                      <span>
+                        {n.label}
+                        {simple && <em>{n.context}</em>}
+                      </span>
+                    </button>
+                  </div>
+                )
+              })}
+              <div className="junction" aria-hidden>
+                <Mark name={selected} />
+              </div>
+            </div>
+          </div>
+          <aside className="inspector" aria-live="polite">
+            <small>{category.title}</small>
+            <h3>{selected}</h3>
+            <p>{skill.context}</p>
+            <small>Connected knowledge</small>
+            <div className="tags">
+              {neighbors.map((n) => (
+                <button key={n} onClick={() => select(n)}>
+                  {n}
+                </button>
+              ))}
+            </div>
+            <small>{matches.length ? 'Project records' : 'Discipline'}</small>
+            {matches.length ? (
+              matches.map((p) => (
+                <a key={p.id} href={'#' + p.id}>
+                  {p.featured ? 'OBCPMP' : p.title.split(' –')[0]} ↗
+                </a>
+              ))
+            ) : (
+              <p>{category.subtitle}</p>
+            )}
+          </aside>
+        </div>
       </div>
     </section>
-  )
-}
-
-function FilterButton({
-  active,
-  onClick,
-  label,
-}: {
-  active: boolean
-  onClick: () => void
-  label: string
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className={`relative px-3 py-1.5 rounded-lg font-mono text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${
-        active ? 'text-emerald-300' : 'text-[#8b9590] hover:text-[#f2f5f3]'
-      }`}
-    >
-      {active && (
-        <motion.span
-          layoutId="skills-filter-pill"
-          transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-          className="absolute inset-0 rounded-lg bg-emerald-500/12 border border-emerald-500/30"
-          aria-hidden="true"
-        />
-      )}
-      <span className="relative z-10">{label}</span>
-    </button>
   )
 }

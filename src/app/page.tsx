@@ -10,9 +10,10 @@ import { Contact } from '@/components/contact'
 import { Footer } from '@/components/footer'
 import { ScrollProgressBar } from '@/components/motion'
 
+export const metadata = { alternates: { canonical: '/' } }
 export default function Home() {
   return (
-    <div className="relative min-h-screen bg-[#060807]">
+    <div className="relative min-h-screen bg-basepage">
       <ScrollProgressBar />
       <Header />
       <main id="main-content">

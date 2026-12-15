@@ -23,22 +23,22 @@ export function ResumeInfo() {
       viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: reduceMotion ? 0 : 0.7, delay: reduceMotion ? 0 : 0.16, ease: EASE_OUT_EXPO }}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0b0f0d]/90 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.22)] backdrop-blur sm:p-6">
+      <div className="relative overflow-hidden rounded-2xl border border-ink/[0.08] bg-panel/90 p-5 shadow-[0_24px_70px_rgba(0,0,0,0.22)] backdrop-blur sm:p-6">
         <div
           className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-emerald-400/[0.06] blur-3xl"
           aria-hidden="true"
         />
 
-        <div className="relative flex items-center justify-between border-b border-white/[0.07] pb-4">
+        <div className="relative flex items-center justify-between border-b border-ink/[0.07] pb-4">
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-emerald-400/80">
+            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-accentink/80">
               Dossier / 01
             </p>
-            <h3 className="mt-1.5 font-display text-lg font-medium text-[#f2f5f3]">
+            <h3 className="mt-1.5 font-display text-lg font-medium text-ink">
               Document Record
             </h3>
           </div>
-          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/[0.07] text-emerald-300">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/[0.07] text-accentink">
             <FileText className="h-[18px] w-[18px]" aria-hidden="true" />
           </span>
         </div>
@@ -57,17 +57,17 @@ export function ResumeInfo() {
               }}
               className="flex items-start justify-between gap-3 py-4 first:pt-5"
             >
-              <dt className="font-mono text-[10px] uppercase tracking-[0.15em] text-[#78837d]">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.15em] text-quiet">
                 {detail.label}
               </dt>
-              <dd className="text-right text-xs font-medium text-[#d4ddd8]">{detail.value}</dd>
+              <dd className="text-right text-xs font-medium text-ink">{detail.value}</dd>
             </motion.div>
           ))}
         </dl>
 
-        <p className="relative mt-1 border-t border-white/[0.07] pt-4 text-xs leading-relaxed text-[#7f8a84]">
+        <p className="relative mt-1 border-t border-ink/[0.07] pt-4 text-xs leading-relaxed text-quiet">
           The original document is available to inspect inline and download in full quality as{' '}
-          <span className="font-mono text-[#cbd5d0]">Akira_Resume.pdf</span>.
+          <span className="font-mono text-ink">Akira_Resume.pdf</span>.
         </p>
       </div>
     </motion.aside>

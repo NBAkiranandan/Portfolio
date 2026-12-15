@@ -1,118 +1,162 @@
 'use client'
-
+import { useState } from 'react'
 import dynamic from 'next/dynamic'
-import { motion, useReducedMotion } from 'framer-motion'
-import { ResumeInfo } from './ResumeInfo'
-import { EASE_OUT_EXPO } from '@/components/motion'
-
-const ResumeViewer = dynamic(() => import('./ResumeViewer'), {
+import { Download } from 'lucide-react'
+import {
+  siteConfig as me,
+  educationItems,
+  experienceItems,
+  certifications,
+  projects,
+  skillCategories,
+} from '@/data/portfolio'
+import { SectionHeader } from '../motion'
+const PDF = dynamic(() => import('./ResumeViewer'), {
   ssr: false,
-  loading: () => (
-    <div
-      className="grid min-h-[520px] place-items-center rounded-2xl border border-white/[0.08] bg-[#0b0f0d]"
-      role="status"
-      aria-label="Loading resume viewer"
-    >
-      <div className="resume-loading-pulse flex flex-col items-center gap-4 text-center">
-        <span
-          className="h-10 w-10 rounded-full border-2 border-emerald-400/20 border-t-emerald-400 animate-spin"
-          aria-hidden="true"
-        />
-        <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#8b9590]">
-          Preparing document
-        </span>
-      </div>
-    </div>
-  ),
+  loading: () => <p role="status">Loading PDF inspector…</p>,
 })
-
+const tabs = [
+  'Identity',
+  'Timeline',
+  'Competencies',
+  'Projects',
+  'Certifications',
+  'Contact',
+]
 export function ResumeSection() {
-  const reduceMotion = useReducedMotion() ?? false
-  const revealTransition = {
-    duration: reduceMotion ? 0 : 0.7,
-    ease: EASE_OUT_EXPO,
-  }
-
+  const [pdf, show] = useState(false),
+    [tab, select] = useState(0)
+  const exp = experienceItems[0]
   return (
-    <section
-      id="resume"
-      className="relative isolate scroll-mt-20 overflow-hidden border-t border-white/[0.06] bg-[#060807] px-4 py-24 sm:px-6 sm:py-32 lg:px-8"
-      aria-labelledby="resume-heading"
-    >
-      <motion.div
-        className="pointer-events-none absolute -top-24 left-[42%] h-[28rem] w-[28rem] rounded-full bg-emerald-500/[0.07] blur-[120px]"
-        aria-hidden="true"
-        animate={
-          reduceMotion
-            ? undefined
-            : { opacity: [0.45, 0.8, 0.45], scale: [0.96, 1.04, 0.96] }
-        }
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
-      />
-
-      <div className="relative mx-auto max-w-7xl">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <motion.div
-            className="lg:col-span-8"
-            initial={reduceMotion ? false : { opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.18 }}
-            transition={revealTransition}
+    <section id="resume" className="module">
+      <div className="wrap">
+        <div className="between workhead">
+          <SectionHeader
+            index="05"
+            label="Résumé archive"
+            title="Professional dossier"
+          />
+          <a
+            href="/resume.pdf"
+            download="NB_Akiranandan_Resume.pdf"
+            className="line-btn"
           >
-            <p className="mb-4 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-emerald-400/90">
-              <span className="text-emerald-500/70">05</span>
-              <span className="h-px w-6 bg-emerald-500/40" aria-hidden="true" />
-              <span>MY PROFESSIONAL PROFILE</span>
-            </p>
-
-            <h2
-              id="resume-heading"
-              className="font-display text-3xl font-semibold leading-[1.12] tracking-[-0.035em] text-[#f2f5f3] sm:text-4xl lg:text-[2.9rem]"
-            >
-              Beyond the Code.
-            </h2>
-
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#9ca6a1] sm:text-[1.0625rem]">
-              A closer look at my journey, technical expertise, projects, and the experiences
-              shaping my development career.
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="lg:col-span-4 lg:justify-self-end"
-            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ ...revealTransition, delay: reduceMotion ? 0 : 0.12 }}
-          >
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/20 bg-emerald-500/[0.06] px-3.5 py-2">
-              <motion.span
-                className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_12px_rgba(52,211,153,0.55)]"
-                aria-hidden="true"
-                animate={
-                  reduceMotion ? undefined : { opacity: [0.7, 1, 0.7], scale: [0.9, 1.12, 0.9] }
-                }
-                transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
-              />
-              <span className="font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-emerald-200/90 sm:text-[11px]">
-                AVAILABLE FOR OPPORTUNITIES
-              </span>
-            </div>
-          </motion.div>
+            <Download size={16} />
+            Download PDF
+          </a>
         </div>
-
-        <div className="mt-12 grid items-start gap-6 lg:grid-cols-12 lg:gap-7">
-          <motion.div
-            className="min-w-0 lg:col-span-9"
-            initial={reduceMotion ? false : { opacity: 0, y: 24, scale: 0.985 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true, amount: 0.08 }}
-            transition={{ ...revealTransition, delay: reduceMotion ? 0 : 0.08 }}
-          >
-            <ResumeViewer />
-          </motion.div>
-
-          <ResumeInfo />
+        <div className="dossier">
+          <div className="doc-mode">
+            <button aria-pressed={!pdf} onClick={() => show(false)}>
+              Interactive dossier
+            </button>
+            <button aria-pressed={pdf} onClick={() => show(true)}>
+              Original PDF
+            </button>
+            <small>NB　 /　 CV–01</small>
+          </div>
+          {pdf ? (
+            <PDF />
+          ) : (
+            <div className="doc-body">
+              <div className="doc-nav">
+                {tabs.map((t, i) => (
+                  <button
+                    key={t}
+                    onClick={() => select(i)}
+                    aria-pressed={tab === i}
+                  >
+                    <small>0{i + 1}</small>
+                    {t}
+                  </button>
+                ))}
+              </div>
+              <div className="sheet" key={tab} aria-live="polite">
+                <small>
+                  Record　0{tab + 1}　/　{tabs[tab]}
+                </small>
+                {tab === 0 && (
+                  <>
+                    <h3>{me.name}</h3>
+                    <h4>{me.role}</h4>
+                    <p>
+                      Computer Science Engineering student with hands-on
+                      experience in full-stack development, Java backend
+                      development, and AI-powered application development.
+                      Skilled in Java, Spring Boot, React, Next.js, and REST API
+                      development with PostgreSQL and MongoDB.
+                    </p>
+                    <p>
+                      Built role-based applications and explored
+                      Retrieval-Augmented Generation (RAG) and Agentic AI
+                      through independent projects. Seeking Software Engineering
+                      and SDE internship opportunities.
+                    </p>
+                    <small>{me.location}</small>
+                  </>
+                )}
+                {tab === 1 && (
+                  <div className="timeline">
+                    {educationItems.map((e) => (
+                      <div key={e.institution}>
+                        <small>{e.period || 'Junior college'}</small>
+                        <h4>{e.institution}</h4>
+                        <p>
+                          {e.degree} · {e.scoreValue} {e.scoreLabel}
+                        </p>
+                      </div>
+                    ))}
+                    <div>
+                      <small>{exp.period}</small>
+                      <h4>
+                        {exp.role} · {exp.organization}
+                      </h4>
+                      <p>{exp.projectTitle}</p>
+                      <ul>
+                        {exp.highlights.map((h) => (
+                          <li key={h}>{h}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                )}
+                {tab === 2 &&
+                  skillCategories.map((c) => (
+                    <div key={c.id}>
+                      <h4>{c.title}</h4>
+                      <p>{c.skills.map((s) => s.name).join(' · ')}</p>
+                    </div>
+                  ))}
+                {tab === 3 &&
+                  projects.map((p) => (
+                    <div key={p.id}>
+                      <h4>
+                        <a href={'#' + p.id}>{p.title} ↗</a>
+                      </h4>
+                      <p>{p.longDescription}</p>
+                    </div>
+                  ))}
+                {tab === 4 && (
+                  <>
+                    <h3>Certifications</h3>
+                    {certifications.map((c) => (
+                      <h4 key={c}>{c}</h4>
+                    ))}
+                  </>
+                )}
+                {tab === 5 && (
+                  <>
+                    <h3>{me.name}</h3>
+                    <p>{me.location}</p>
+                    <a href={'mailto:' + me.email}>{me.email}</a>
+                    <a href={me.phoneHref}>{me.phone}</a>
+                    <a href={me.linkedin}>LinkedIn ↗</a>
+                    <a href={me.github}>GitHub ↗</a>
+                  </>
+                )}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -31,7 +31,7 @@ interface ResumeToolbarProps {
 }
 
 const toolbarButtonClass =
-  'inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-white/[0.08] bg-[#101613] px-2.5 text-xs text-[#cbd5d0] transition duration-200 hover:scale-[1.03] hover:border-emerald-500/35 hover:bg-emerald-500/[0.08] hover:text-[#f2f5f3] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100'
+  'inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg border border-ink/[0.08] bg-panel px-2.5 text-xs text-ink transition duration-200 hover:scale-[1.03] hover:border-emerald-500/35 hover:bg-emerald-500/[0.08] hover:text-ink active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:scale-100'
 
 export function ResumeToolbar({
   pdfUrl,
@@ -51,18 +51,18 @@ export function ResumeToolbar({
   onToggleFullscreen,
 }: ResumeToolbarProps) {
   return (
-    <div className="border-b border-white/[0.07] bg-[#0d120f]/95 px-3 py-3 backdrop-blur-md sm:px-4">
+    <div className="border-b border-ink/[0.07] bg-panel/95 px-3 py-3 backdrop-blur-md sm:px-4">
       <div className="flex flex-col gap-3">
         <div className="flex min-w-0 items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/[0.07] text-emerald-300">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-emerald-500/20 bg-emerald-500/[0.07] text-accentink">
               <FileText className="h-4 w-4" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="truncate font-mono text-xs font-medium text-[#e1e8e4] sm:text-[13px]">
+              <p className="truncate font-mono text-xs font-medium text-ink sm:text-[13px]">
                 Akira_Resume.pdf
               </p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.13em] text-[#75817a]">
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.13em] text-quiet">
                 {pageCount > 0
                   ? `${pageCount} ${pageCount === 1 ? 'page' : 'pages'}`
                   : isLoading
@@ -83,7 +83,7 @@ export function ResumeToolbar({
           </a>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] pt-3">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-ink/[0.06] pt-3">
           <div className="flex items-center gap-1.5">
             <button
               type="button"
@@ -96,7 +96,7 @@ export function ResumeToolbar({
               <ChevronLeft className="h-4 w-4" aria-hidden="true" />
             </button>
             <span
-              className="min-w-[5rem] text-center font-mono text-[10px] tabular-nums text-[#98a39d]"
+              className="min-w-[5rem] text-center font-mono text-[10px] tabular-nums text-quiet"
               aria-live="polite"
             >
               {pageCount > 0 ? `${currentPage} / ${pageCount}` : '— / —'}
@@ -125,7 +125,7 @@ export function ResumeToolbar({
               <Minus className="h-4 w-4" aria-hidden="true" />
             </button>
             <span
-              className="min-w-[3.25rem] text-center font-mono text-[10px] tabular-nums text-[#98a39d]"
+              className="min-w-[3.25rem] text-center font-mono text-[10px] tabular-nums text-quiet"
               aria-live="polite"
             >
               {Math.round(zoom * 100)}%
@@ -144,7 +144,7 @@ export function ResumeToolbar({
               type="button"
               onClick={onFitWidth}
               className={`${toolbarButtonClass}${
-                fitToWidth ? ' border-emerald-500/25 bg-emerald-500/[0.08] text-emerald-200' : ''
+                fitToWidth ? ' border-emerald-500/25 bg-emerald-500/[0.08] text-accentink' : ''
               }`}
               aria-label="Fit PDF to width"
               aria-pressed={fitToWidth}

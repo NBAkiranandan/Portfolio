@@ -64,19 +64,19 @@ export function SectionHeader({
 
   return (
     <Reveal className={`flex flex-col ${alignment} max-w-2xl mb-14`}>
-      <div className="inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-emerald-400/90 mb-4">
-        <span className="text-emerald-500/70">{index}</span>
+      <div className="chapter inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-accentink/90 mb-4">
+        <span className="text-accentink/70">{index}</span>
         <span className="h-px w-6 bg-emerald-500/40" aria-hidden="true" />
         <span>{label}</span>
       </div>
       <h2
         id={id}
-        className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.025em] text-[#f2f5f3] leading-[1.12]"
+        className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-[-0.025em] text-ink leading-[1.12]"
       >
         {title}
       </h2>
       {description && (
-        <p className="mt-4 text-base sm:text-[1.0625rem] text-[#9ca6a1] leading-relaxed">
+        <p className="mt-4 text-base sm:text-[1.0625rem] text-quiet leading-relaxed">
           {description}
         </p>
       )}

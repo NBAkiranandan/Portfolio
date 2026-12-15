@@ -2,18 +2,22 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Document, Page, pdfjs } from 'react-pdf'
-import { FileText } from 'lucide-react'
-import { useReducedMotion } from 'framer-motion'
+import {
+  FileText,
+  Maximize,
+  Minimize,
+  Minus,
+  Plus,
+  MoveHorizontal,
+  Scan,
+  Search,
+} from 'lucide-react'
 import 'react-pdf/dist/Page/AnnotationLayer.css'
 import 'react-pdf/dist/Page/TextLayer.css'
-import { ResumeActions } from './ResumeActions'
-import { ResumeToolbar } from './ResumeToolbar'
 
 pdfjs.GlobalWorkerOptions.workerSrc = '/pdf.worker.min.mjs'
 
 const PDF_URL = '/resume.pdf'
-const MIN_ZOOM = 0.6
-const MAX_ZOOM = 1.6
 
 function LoadingDocument() {
   return (
@@ -27,7 +31,7 @@ function LoadingDocument() {
           className="h-10 w-10 rounded-full border-2 border-emerald-400/20 border-t-emerald-400 animate-spin"
           aria-hidden="true"
         />
-        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#89948e]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-quiet">
           Rendering your resume
         </span>
         <span className="h-1 w-36 overflow-hidden rounded-full bg-white/[0.06]">
@@ -40,22 +44,26 @@ function LoadingDocument() {
 
 function UnavailableDocument() {
   return (
-    <div className="grid min-h-[380px] place-items-center px-5 py-10 text-center" role="alert">
+    <div
+      className="grid min-h-[380px] place-items-center px-5 py-10 text-center"
+      role="alert"
+    >
       <div className="max-w-sm">
         <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-amber-400/20 bg-amber-400/[0.06] text-amber-300">
           <FileText className="h-5 w-5" aria-hidden="true" />
         </span>
-        <h3 className="mt-4 font-display text-lg font-medium text-[#f2f5f3]">
+        <h3 className="mt-4 font-display text-lg font-medium text-ink">
           The inline preview is unavailable
         </h3>
-        <p className="mt-2 text-sm leading-relaxed text-[#9ca6a1]">
-          Open or download the original PDF to read the document in your browser.
+        <p className="mt-2 text-sm leading-relaxed text-quiet">
+          Open or download the original PDF to read the document in your
+          browser.
         </p>
         <a
           href={PDF_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-5 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/[0.08] px-4 text-sm font-medium text-emerald-200 transition hover:bg-emerald-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+          className="mt-5 inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-emerald-500/30 bg-emerald-500/[0.08] px-4 text-sm font-medium text-accentink transition hover:bg-emerald-500/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
         >
           <FileText className="h-4 w-4" aria-hidden="true" />
           Open original PDF
@@ -66,234 +74,185 @@ function UnavailableDocument() {
 }
 
 export default function ResumeViewer() {
-  const reduceMotion = useReducedMotion() ?? false
-  const shellRef = useRef<HTMLDivElement>(null)
-  const viewportRef = useRef<HTMLDivElement>(null)
-  const pageRefs = useRef<Array<HTMLDivElement | null>>([])
-  const [containerWidth, setContainerWidth] = useState(0)
-  const [pageCount, setPageCount] = useState(0)
-  const [currentPage, setCurrentPage] = useState(1)
-  const [zoom, setZoom] = useState(1)
-  const [fitToWidth, setFitToWidth] = useState(true)
-  const [isLoading, setIsLoading] = useState(true)
-  const [hasError, setHasError] = useState(false)
-  const [isNativeFullscreen, setIsNativeFullscreen] = useState(false)
-  const [isOverlayFullscreen, setIsOverlayFullscreen] = useState(false)
-
-  const isFullscreen = isNativeFullscreen || isOverlayFullscreen
-
+  const shell = useRef<HTMLDivElement>(null),
+    viewport = useRef<HTMLDivElement>(null)
+  const [full, setFull] = useState(false),
+    [overlay, setOverlay] = useState(false)
+  const [dimensions, size] = useState([0, 0]),
+    [ratio, aspect] = useState(595.28 / 841.89)
+  const [fit, setFit] = useState<'page' | 'width' | 'custom'>('page'),
+    [zoom, setZoom] = useState(1)
+  const [ready, loaded] = useState(false),
+    [query, search] = useState(''),
+    [hit, setHit] = useState(-1),
+    [count, total] = useState(0)
+  const [layer, rendered] = useState(0)
+  // A new callback on each render rebuilds the text layer and clears search matches.
+  const textReady = useCallback(() => rendered((v) => v + 1), [])
+  const fullscreen = full || overlay
+  const w = Math.max(160, dimensions[0] - 36)
+  const pageWidth = Math.round(
+    fit === 'page'
+      ? Math.min(w, (dimensions[1] - 38) * ratio)
+      : w * (fit === 'width' ? 1 : zoom),
+  )
   useEffect(() => {
-    const viewport = viewportRef.current
-    if (!viewport) return
-
-    const observer = new ResizeObserver((entries) => {
-      const entry = entries[0]
-      if (entry) setContainerWidth(entry.contentRect.width)
-    })
-
-    observer.observe(viewport)
-    return () => observer.disconnect()
-  }, [])
-
-  useEffect(() => {
-    const viewport = viewportRef.current
-    if (!viewport || pageCount < 1) return
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visiblePage = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
-        const nextPage = Number(visiblePage?.target.getAttribute('data-page'))
-        if (nextPage > 0) setCurrentPage(nextPage)
-      },
-      {
-        root: viewport,
-        threshold: [0.2, 0.45, 0.7],
-      }
+    const ro = new ResizeObserver(([entry]) =>
+      size([entry.contentRect.width, entry.contentRect.height]),
     )
-
-    pageRefs.current.forEach((page) => {
-      if (page) observer.observe(page)
-    })
-
-    return () => observer.disconnect()
-  }, [pageCount])
-
-  useEffect(() => {
-    const updateFullscreenState = () => {
-      setIsNativeFullscreen(document.fullscreenElement === shellRef.current)
+    ro.observe(viewport.current!)
+    const update = () => setFull(document.fullscreenElement === shell.current)
+    const close = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOverlay(false)
     }
-
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOverlayFullscreen) {
-        setIsOverlayFullscreen(false)
-      }
-    }
-
-    document.addEventListener('fullscreenchange', updateFullscreenState)
-    window.addEventListener('keydown', onKeyDown)
+    document.addEventListener('fullscreenchange', update)
+    window.addEventListener('keydown', close)
     return () => {
-      document.removeEventListener('fullscreenchange', updateFullscreenState)
-      window.removeEventListener('keydown', onKeyDown)
+      ro.disconnect()
+      document.removeEventListener('fullscreenchange', update)
+      window.removeEventListener('keydown', close)
     }
-  }, [isOverlayFullscreen])
-
-  const handleLoadSuccess = useCallback(({ numPages }: { numPages: number }) => {
-    setPageCount(numPages)
-    setCurrentPage(1)
-    setIsLoading(false)
-    setHasError(false)
   }, [])
-
-  const handleLoadError = useCallback(() => {
-    setIsLoading(false)
-    setHasError(true)
-  }, [])
-
-  const toggleFullscreen = useCallback(async () => {
-    const shell = shellRef.current
-    if (!shell) return
-
-    if (isOverlayFullscreen) {
-      setIsOverlayFullscreen(false)
+  useEffect(() => {
+    const spans = Array.from(
+      viewport.current!.querySelectorAll<HTMLElement>(
+        '.react-pdf__Page__textContent span[role="presentation"]',
+      ),
+    )
+    const matches = spans.filter(
+      (s) =>
+        query.trim() &&
+        s.textContent?.toLowerCase().includes(query.trim().toLowerCase()),
+    )
+    spans.forEach((s) => s.classList.remove('found'))
+    total(matches.length)
+    const target = matches[hit < 0 ? 0 : hit % matches.length]
+    if (target) {
+      target.classList.add('found')
+      target.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+    }
+  }, [query, hit, layer])
+  async function toggle() {
+    if (overlay) {
+      setOverlay(false)
       return
     }
-
-    try {
-      if (document.fullscreenElement === shell) {
-        await document.exitFullscreen()
-      } else if (typeof shell.requestFullscreen === 'function') {
-        await shell.requestFullscreen()
-      } else {
-        setIsOverlayFullscreen(true)
-      }
-    } catch {
-      // Fallback to CSS overlay fullscreen (e.g. mobile Safari or embedded frames)
-      setIsOverlayFullscreen(true)
+    if (full) {
+      await document.exitFullscreen()
+      return
     }
-  }, [isOverlayFullscreen])
-
-  const goToPage = useCallback(
-    (page: number) => {
-      const nextPage = Math.min(pageCount, Math.max(1, page))
-      pageRefs.current[nextPage - 1]?.scrollIntoView({
-        behavior: reduceMotion ? 'auto' : 'smooth',
-        block: 'start',
-      })
-      setCurrentPage(nextPage)
-    },
-    [pageCount, reduceMotion]
-  )
-
-  const zoomBy = (amount: number) => {
-    setFitToWidth(false)
-    setZoom((value) => Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, Number((value + amount).toFixed(2)))))
+    try {
+      await shell.current!.requestFullscreen()
+    } catch {
+      setOverlay(true)
+    }
   }
-
-  const fitWidth = () => {
-    setFitToWidth(true)
-    setZoom(1)
+  const change = (delta: number) => {
+    setFit('custom')
+    setZoom(Math.min(3, Math.max(0.25, pageWidth / w + delta)))
   }
-
-  const pageWidth = Math.round(
-    Math.max(240, Math.min((containerWidth || 720) - 28, 900)) * zoom
-  )
-  const viewerHeightClass = isFullscreen
-    ? 'min-h-0 flex-1'
-    : 'h-[min(72vh,820px)] min-h-[380px]'
-
   return (
-    <div
-      ref={shellRef}
-      className={
-        isFullscreen
-          ? 'fixed inset-0 z-[100] flex h-[100dvh] min-h-0 flex-col overflow-hidden bg-[#060807] p-3 sm:p-6'
-          : 'relative flex flex-col'
-      }
-    >
-      <ResumeActions
-        pdfUrl={PDF_URL}
-        isFullscreen={isFullscreen}
-        onToggleFullscreen={toggleFullscreen}
-      />
-
-      <div className="rounded-2xl bg-gradient-to-br from-emerald-400/25 via-white/[0.07] to-transparent p-px shadow-[0_28px_90px_rgba(0,0,0,0.36)]">
-        <div className="flex min-h-0 flex-col overflow-hidden rounded-2xl border border-white/[0.07] bg-[#0b0f0d]">
-          <ResumeToolbar
-            pdfUrl={PDF_URL}
-            pageCount={pageCount}
-            currentPage={currentPage}
-            zoom={zoom}
-            minZoom={MIN_ZOOM}
-            maxZoom={MAX_ZOOM}
-            fitToWidth={fitToWidth}
-            isLoading={isLoading}
-            isFullscreen={isFullscreen}
-            onPrevPage={() => goToPage(currentPage - 1)}
-            onNextPage={() => goToPage(currentPage + 1)}
-            onZoomOut={() => zoomBy(-0.1)}
-            onZoomIn={() => zoomBy(0.1)}
-            onFitWidth={fitWidth}
-            onToggleFullscreen={toggleFullscreen}
+    <div ref={shell} className={'pdf-lab ' + (fullscreen ? 'full' : '')}>
+      <div className="pdf-tools">
+        <label>
+          <Search size={16} />
+          <input
+            type="search"
+            aria-label="Search PDF"
+            placeholder="Find text"
+            value={query}
+            onChange={(e) => {
+              search(e.target.value)
+              setHit(0)
+            }}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter') setHit((i) => (i + 1) % Math.max(1, count))
+            }}
           />
-
-          <div
-            ref={viewportRef}
-            className={`${viewerHeightClass} relative overflow-auto overscroll-contain bg-[#080c0a] [scrollbar-color:rgba(110,125,116,0.45)_transparent] [scrollbar-width:thin]`}
-            role="region"
-            aria-label="Interactive resume PDF pages"
-            aria-busy={isLoading}
+        </label>
+        {query && (
+          <button
+            onClick={() => setHit((i) => (i + 1) % Math.max(1, count))}
+            aria-label="Next match"
           >
-            {hasError ? (
-              <UnavailableDocument />
-            ) : (
-              <Document
-                file={PDF_URL}
-                className="min-h-full"
-                onLoadSuccess={handleLoadSuccess}
-                onLoadError={handleLoadError}
-                onSourceError={handleLoadError}
-                loading={<LoadingDocument />}
+            {count ? hit + 1 : 0}/{count} ↓
+          </button>
+        )}
+        <button
+          aria-label="Zoom out"
+          disabled={!ready || pageWidth / w <= 0.251}
+          onClick={() => change(-0.15)}
+        >
+          <Minus />
+        </button>
+        <span>{Math.round((pageWidth / w) * 100)}%</span>
+        <button
+          aria-label="Zoom in"
+          disabled={!ready || pageWidth / w >= 2.999}
+          onClick={() => change(0.15)}
+        >
+          <Plus />
+        </button>
+        <button
+          aria-label="Fit PDF to width"
+          aria-pressed={fit === 'width'}
+          onClick={() => setFit('width')}
+        >
+          <MoveHorizontal />
+          Width
+        </button>
+        <button
+          aria-label="Fit to page"
+          aria-pressed={fit === 'page'}
+          onClick={() => setFit('page')}
+        >
+          <Scan />
+          Page
+        </button>
+        <button
+          aria-label={fullscreen ? 'Exit fullscreen' : 'View fullscreen'}
+          onClick={toggle}
+        >
+          {fullscreen ? <Minimize /> : <Maximize />}
+        </button>
+        <a href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+          Open ↗
+        </a>
+      </div>
+      <div
+        ref={viewport}
+        className="pdf-window"
+        role="region"
+        aria-label="Original résumé"
+        tabIndex={0}
+      >
+        <Document
+          file={PDF_URL}
+          loading={<LoadingDocument />}
+          error={<UnavailableDocument />}
+        >
+          {pageWidth > 0 && (
+            <div className="resume-pdf-page" style={{ width: pageWidth }}>
+              <Page
+                width={pageWidth}
+                pageNumber={1}
+                onLoadSuccess={(p) => {
+                  aspect(p.originalWidth / p.originalHeight)
+                  loaded(true)
+                }}
+                onRenderTextLayerSuccess={textReady}
+                renderAnnotationLayer
+                renderTextLayer
                 error={<UnavailableDocument />}
-              >
-                <div className="flex min-h-full min-w-full flex-col items-center gap-5 px-3 py-5 sm:gap-6">
-                  {Array.from({ length: pageCount }, (_, index) => (
-                    <div
-                      key={`resume-page-${index + 1}`}
-                      ref={(node) => {
-                        pageRefs.current[index] = node
-                      }}
-                      data-page={index + 1}
-                      aria-label={`Resume page ${index + 1}`}
-                      className="resume-pdf-page w-fit max-w-none scroll-mt-4 overflow-hidden rounded-sm bg-white shadow-[0_18px_50px_rgba(0,0,0,0.42)]"
-                    >
-                      <Page
-                        pageNumber={index + 1}
-                        width={pageWidth}
-                        renderTextLayer
-                        renderAnnotationLayer
-                      />
-                    </div>
-                  ))}
-                </div>
-              </Document>
-            )}
-          </div>
-
-          <div className="flex min-h-10 flex-wrap items-center justify-between gap-2 border-t border-white/[0.06] bg-[#0d120f]/80 px-3 py-2.5 sm:px-4">
-            <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#6f7b74]">
-              Original PDF · High-quality rendering
-            </p>
-            <p className="font-mono text-[10px] tabular-nums text-[#98a39d]" aria-live="polite">
-              {pageCount > 0
-                ? `Page ${currentPage} of ${pageCount}`
-                : isLoading
-                  ? 'Loading'
-                  : 'Unavailable'}
-            </p>
-          </div>
-        </div>
+                devicePixelRatio={Math.min(
+                  devicePixelRatio,
+                  2,
+                  3600 / pageWidth,
+                )}
+              />
+            </div>
+          )}
+        </Document>
       </div>
     </div>
   )

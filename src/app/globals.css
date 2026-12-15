@@ -32,14 +32,14 @@
   }
 
   body {
-    background-color: #060807;
+    background-color: #090909;
     color: #f2f5f3;
     font-feature-settings: "rlig" 1, "calt" 1;
     overflow-x: hidden;
   }
 
   ::selection {
-    background-color: rgba(16, 185, 129, 0.28);
+    background-color: rgba(220, 170, 91, 0.28);
     color: #ecfdf5;
   }
 }
@@ -98,7 +98,7 @@
   font-size: 1.1875rem;
   margin-top: 1.75rem;
   margin-bottom: 0.625rem;
-  color: #34d399;
+  color: var(--gold);
 }
 
 .prose-editorial p {
@@ -131,15 +131,15 @@
 .prose-editorial code {
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 0.875em;
-  background: rgba(16, 185, 129, 0.1);
-  color: #6ee7b7;
+  background: rgba(220, 170, 91, 0.1);
+  color: var(--gold);
   padding: 0.15rem 0.4rem;
   border-radius: 0.25rem;
-  border: 1px solid rgba(16, 185, 129, 0.2);
+  border: 1px solid rgba(220, 170, 91, 0.2);
 }
 
 .prose-editorial pre {
-  background: #0b0f0d;
+  background: #151414;
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 0.625rem;
   padding: 1.25rem;
@@ -157,13 +157,13 @@
 }
 
 .prose-editorial a {
-  color: #34d399;
+  color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 4px;
 }
 
 .prose-editorial blockquote {
-  border-left: 2px solid #10b981;
+  border-left: 2px solid var(--gold);
   padding-left: 1rem;
   color: #9ca6a1;
   font-style: italic;

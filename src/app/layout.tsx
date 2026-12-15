@@ -1,23 +1,27 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter, Space_Grotesk, JetBrains_Mono } from 'next/font/google'
+import font from 'next/font/local'
 import './globals.css'
+import './protocol.css'
 import { Providers } from '@/components/providers'
 import { siteConfig } from '@/data/portfolio'
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = font({
+  src: './inter.woff2',
+  weight: '100 900',
   variable: '--font-inter',
   display: 'swap',
 })
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
+const spaceGrotesk = font({
+  src: './space.woff2',
+  weight: '300 700',
   variable: '--font-space-grotesk',
   display: 'swap',
 })
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
+const jetbrainsMono = font({
+  src: './mono.woff2',
+  weight: '100 800',
   variable: '--font-jetbrains-mono',
   display: 'swap',
 })
@@ -55,6 +59,14 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
+    images: [
+      {
+        url: '/share.png',
+        width: 1200,
+        height: 630,
+        alt: 'NB Akiranandan, Software Engineer',
+      },
+    ],
     locale: 'en_US',
     url: siteConfig.siteUrl,
     title: 'NB Akiranandan — Full-Stack, Java Backend & AI Developer',
@@ -64,6 +76,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    images: ['/share.png'],
     title: 'NB Akiranandan — Full-Stack, Java Backend & AI Developer',
     description:
       'Full-Stack, Java Spring Boot, Next.js, PostgreSQL, MongoDB, and RAG/Agentic AI developer.',
@@ -71,11 +84,10 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#060807',
+  themeColor: '#0b0b0c',
   colorScheme: 'dark',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 5,
 }
 
 export default function RootLayout({
@@ -90,9 +102,15 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{document.documentElement.dataset.mode=['ultron','vision'].includes(localStorage.interface)?localStorage.interface:'jarvis'}catch{}",
+          }}
+        />
         <link rel="manifest" href="/manifest.json" />
       </head>
-      <body className="min-h-screen bg-[#060807] font-sans text-[#f2f5f3] antialiased selection:bg-emerald-500/30 selection:text-emerald-50">
+      <body className="min-h-screen bg-basepage font-sans text-ink antialiased selection:bg-emerald-500/30 selection:text-accentink">
         <Providers>{children}</Providers>
       </body>
     </html>
