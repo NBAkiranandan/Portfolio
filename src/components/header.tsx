@@ -1,4 +1,5 @@
 'use client'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import {
@@ -47,6 +48,7 @@ const entries = [
       experienceItems[0].period,
   ],
   ['Contact Akiranandan', 'contact', me.email],
+  ['Rate my portfolio', 'feedback', 'Feedback · comments and suggestions'],
   [
     'Who is Akiranandan?',
     'about',
@@ -286,7 +288,7 @@ export function Header() {
           Skip to content
         </a>
         <nav aria-label="Primary">
-          <a
+          <Link
             className="brand"
             href="/#hero"
             onClick={() => menu('')}
@@ -297,7 +299,7 @@ export function Header() {
               <path d="M14 36 30 8 50 36H39L29 20l-3 6h4l4 6H22l-2 4Z" />
             </svg>
             <span>Akiranandan</span>
-          </a>
+          </Link>
           <button
             className="burger"
             aria-label="Menu"

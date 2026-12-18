@@ -1,3 +1,4 @@
+import { Feedback } from '@/components/feedback'
 import { Header } from '@/components/header'
 import { Hero } from '@/components/hero'
 import { About } from '@/components/about'
@@ -64,6 +65,7 @@ export default function Home() {
         <ResumeSection />
         <Blog />
         <Contact />
+        <Feedback />
       </main>
       <Footer />
     </div>

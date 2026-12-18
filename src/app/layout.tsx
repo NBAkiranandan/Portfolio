@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import font from 'next/font/local'
 import './globals.css'
 import './protocol.css'
+import './feedback.css'
 
 import { siteConfig } from '@/data/portfolio'
 

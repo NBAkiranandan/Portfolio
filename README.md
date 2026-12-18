@@ -13,6 +13,10 @@ A modern, responsive developer portfolio built with **Next.js, TypeScript, and T
 
 ---
 
+## Visitor feedback
+
+See [Supabase setup, Vercel configuration and testing](FEEDBACK.md) before enabling the form at `/#feedback` and moderation at `/admin/feedback`.
+
 ## ✨ Features
 
 - 🎨 Modern UI with smooth animations and transitions.
@@ -34,7 +38,7 @@ A modern, responsive developer portfolio built with **Next.js, TypeScript, and T
 
 | Technology | Purpose |
 |---|---|
-| Next.js 14 | React framework and application routing |
+| Next.js 15 | React framework and application routing |
 | TypeScript | Type-safe development |
 | Tailwind CSS | Utility-first styling |
 | Lucide React | Icon library |
@@ -52,7 +56,7 @@ Follow these steps to run the project locally.
 
 ### Prerequisites
 
-- Node.js 18.17 or later
+- Node.js 22 LTS recommended
 - npm
 - Git
 

@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { Archive } from '@/components/journal'
@@ -22,7 +23,7 @@ export default function Journal() {
     <>
       <Header />
       <main id="main-content" className="wrap journal">
-        <a href="/#blog">← Portfolio</a>
+        <Link href="/#blog">← Portfolio</Link>
         <h1>{title}</h1>
         <Archive posts={getSortedPostsData()} />
       </main>
